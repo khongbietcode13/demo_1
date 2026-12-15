@@ -10,18 +10,18 @@ if(NOT EXISTS "C:/ESP32-env/frameworks/esp-idf-v5.4.4/components/bootloader/subp
   file(MAKE_DIRECTORY "C:/ESP32-env/frameworks/esp-idf-v5.4.4/components/bootloader/subproject")
 endif()
 file(MAKE_DIRECTORY
-  "D:/emberded/demo_1/build/bootloader"
-  "D:/emberded/demo_1/build/bootloader-prefix"
-  "D:/emberded/demo_1/build/bootloader-prefix/tmp"
-  "D:/emberded/demo_1/build/bootloader-prefix/src/bootloader-stamp"
-  "D:/emberded/demo_1/build/bootloader-prefix/src"
-  "D:/emberded/demo_1/build/bootloader-prefix/src/bootloader-stamp"
+  "D:/nhom1_iot/code/demo_1/build/bootloader"
+  "D:/nhom1_iot/code/demo_1/build/bootloader-prefix"
+  "D:/nhom1_iot/code/demo_1/build/bootloader-prefix/tmp"
+  "D:/nhom1_iot/code/demo_1/build/bootloader-prefix/src/bootloader-stamp"
+  "D:/nhom1_iot/code/demo_1/build/bootloader-prefix/src"
+  "D:/nhom1_iot/code/demo_1/build/bootloader-prefix/src/bootloader-stamp"
 )
 
 set(configSubDirs )
 foreach(subDir IN LISTS configSubDirs)
-    file(MAKE_DIRECTORY "D:/emberded/demo_1/build/bootloader-prefix/src/bootloader-stamp/${subDir}")
+    file(MAKE_DIRECTORY "D:/nhom1_iot/code/demo_1/build/bootloader-prefix/src/bootloader-stamp/${subDir}")
 endforeach()
 if(cfgdir)
-  file(MAKE_DIRECTORY "D:/emberded/demo_1/build/bootloader-prefix/src/bootloader-stamp${cfgdir}") # cfgdir has leading slash
+  file(MAKE_DIRECTORY "D:/nhom1_iot/code/demo_1/build/bootloader-prefix/src/bootloader-stamp${cfgdir}") # cfgdir has leading slash
 endif()

@@ -1,4 +1,4 @@
-# Install script for directory: D:/emberded/demo_1/components/bmi160
+# Install script for directory: D:/nhom1_iot/code/demo_1/components/bmi160
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
