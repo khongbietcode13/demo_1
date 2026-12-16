@@ -7,7 +7,7 @@ Dự án xây dựng firmware nhúng thời gian thực trên nền tảng **ESP
 ## 1. Tính Năng Chính
 
 * **Thu thập dữ liệu đa luồng (FreeRTOS):**
-  * **Âm thanh (I2S Micro):** Lấy mẫu ở tần số **16 kHz** (16-bit PCM), xuất dữ liệu theo từng khối 256 mẫu (16 ms).
+  * **Âm thanh (I2S Micro - INMP441 / ICS-43434):** Lấy mẫu ở tần số **16 kHz** (16-bit PCM), xuất dữ liệu theo từng khối 256 mẫu (16 ms).
   * **Chuyển động (Bosch BMI160):** Giao tiếp I2C tốc độ cao (400 kHz), tự động nhận diện địa chỉ (`0x68` / `0x69`) và kiểm tra `CHIP_ID` (`0xD1`), đọc dữ liệu gia tốc ($\pm 2g$) và con quay hồi chuyển ($\pm 2000\text{ dps}$) ở tần số **100 Hz** trên Core 0.
 * **Pipeline Trích Xuất Đặc Trưng Âm Thanh (MFCC - `esp-dsp`):**
   * Khử trôi DC bằng bộ lọc thông cao IIR và lọc nhấn mạnh tần số cao Pre-emphasis ($\alpha = 0.97$).
