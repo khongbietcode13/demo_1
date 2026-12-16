@@ -9,7 +9,7 @@ Firmware ESP-IDF thu thập dữ liệu chuyển động từ **BMI160 (I2C)** v
 
 ## 1. Kiến trúc hệ thống
 
-![Sơ đồ kiến trúc firmware](docs/architecture.svg)
+![Sơ đồ kiến trúc firmware](architecture.svg)
 
 Luồng dữ liệu:
 
