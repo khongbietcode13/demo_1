@@ -1,78 +1,46 @@
+# Hệ Thống Thu Thập Đa Cảm Biến & Tiền Xử Lý Edge AI trên ESP32 (ESP-IDF)
 
-# Hướng dẫn kết nối và sử dụng Cảm biến (BMI160 + INMP441)
-
-Dự án sử dụng kiến trúc RTOS Task chạy ngầm trên ESP32 (ESP-IDF) để tự động thu thập dữ liệu từ cảm biến quán tính **BMI160** (I2C) và micro **INMP441** (I2S DMA) vào chung một biến `data`, sẵn sàng cho bước tiền xử lý (DSP/FFT).
-
----
-
-## 1. Sơ đồ nối dây phần cứng (Pinout)
-
-Không cần cấu hình chân thủ công trong `main.c`. Các chân mặc định được định nghĩa sẵn trong `bmi160.h` và `mic.h` (có thể thay đổi trực tiếp trong 2 file này nếu dùng mạch khác).
-
-### Cảm biến IMU BMI160 (Giao tiếp I2C)
-| Chân BMI160 | Chân ESP32 | Ghi chú |
-| :--- | :--- | :--- |
-| **VCC** | `3.3V` | Nguồn 3.3V |
-| **GND** | `GND` | Mass |
-| **SDA** | `GPIO 21` | Cấu hình tại `BMI160_I2C_SDA_PIN` |
-| **SCL** | `GPIO 22` | Cấu hình tại `BMI160_I2C_SCL_PIN` |
-| **CS** | `3.3V` | **Bắt buộc** kéo lên 3.3V để khóa chế độ I2C |
-| **SAO / SDO** | `GND` hoặc `3.3V` | `GND` = `0x68`, `3.3V` = `0x69` (Thư viện tự dò cả 2) |
-
-### Micro INMP441 (Giao tiếp I2S)
-| Chân INMP441 | Chân ESP32 | Ghi chú |
-| :--- | :--- | :--- |
-| **VDD** | `3.3V` | Nguồn 3.3V |
-| **GND** | `GND` | Mass |
-| **SCK / BCK** | `GPIO 4` | Cấu hình tại `MIC_I2S_BCK_PIN` |
-| **WS / LRCK** | `GPIO 5` | Cấu hình tại `MIC_I2S_WS_PIN` |
-| **SD / DATA** | `GPIO 18` | Cấu hình tại `MIC_I2S_DATA_PIN` |
-| **L/R** | `GND` | **Bắt buộc** nối GND để chọn kênh trái (Left Channel) |
+Dự án xây dựng firmware nhúng thời gian thực trên nền tảng **ESP-IDF** phục vụ thu thập đồng bộ dữ liệu đa cảm biến (**Âm thanh I2S** + **Quán tính 6 trục IMU BMI160**), tiền xử lý tín hiệu số tối ưu hóa SIMD (`esp-dsp`) và lượng tử hóa `int8` để đưa vào suy luận mạng nơ-ron (`esp-nn`) trực tiếp trên vi điều khiển ESP32 / ESP32-S3.
 
 ---
 
-## 2. Cấu hình Build (`main/CMakeLists.txt`)
+## 1. Tính Năng Chính
 
-Đảm bảo khai báo đầy đủ các file nguồn trong `CMakeLists.txt`:
-
-```cmake
-idf_component_register(
-    SRCS "main.c" "bmi160.c" "mic.c" "sensor_hub.c"
-    INCLUDE_DIRS "."
-)
-```
+* **Thu thập dữ liệu đa luồng (FreeRTOS):**
+  * **Âm thanh (I2S Micro):** Lấy mẫu ở tần số **16 kHz** (16-bit PCM), xuất dữ liệu theo từng khối 256 mẫu (16 ms).
+  * **Chuyển động (Bosch BMI160):** Giao tiếp I2C tốc độ cao (400 kHz), tự động nhận diện địa chỉ (`0x68` / `0x69`) và kiểm tra `CHIP_ID` (`0xD1`), đọc dữ liệu gia tốc ($\pm 2g$) và con quay hồi chuyển ($\pm 2000\text{ dps}$) ở tần số **100 Hz** trên Core 0.
+* **Pipeline Trích Xuất Đặc Trưng Âm Thanh (MFCC - `esp-dsp`):**
+  * Khử trôi DC bằng bộ lọc thông cao IIR và lọc nhấn mạnh tần số cao Pre-emphasis ($\alpha = 0.97$).
+  * Giám sát năng lượng khung tín hiệu để cảnh báo lỗi mất kết nối / đứt dây micro theo thời gian thực.
+  * Phân khung 512 mẫu (32 ms) với độ chồng lấp 50% (bước nhảy 256 mẫu / 16 ms), nhân cửa sổ Hamming/Hann, biến đổi FFT 512 điểm, lọc qua 26 kênh Mel Filterbank, nén logarit và biến đổi DCT-II để trích xuất **13 hệ số MFCC**.
+  * Tích lũy cửa sổ trượt **62 khung** (~1 giây, trượt mỗi 31 khung ~0.5 giây), chuẩn hóa Z-score và lượng tử hóa sang mảng `int8_t` kích thước `[62 × 13]` (**806 bytes**).
+* **Sẵn sàng suy luận mạng nơ-ron (`esp-nn`):**
+  * Tích hợp thư viện nhân tính toán mạng nơ-ron lượng tử hóa `int8` (Conv2D, DepthwiseConv2D, FullyConnected, Pooling, Softmax, ReLU6, HardSwish) hỗ trợ tập lệnh vector SIMD trên ESP32-S3 / ESP32-P4.
 
 ---
 
-## 3. Cách sử dụng trong `main.c`
+## 2. Cấu Trúc Thư Mục Dự Án
 
-Chỉ cần `#include "sensor_hub.h"` và gọi macro `SENSOR_INIT(data);` một lần duy nhất để khởi chạy cả 2 cảm biến:
-
-```c
-#include "freertos/FreeRTOS.h"
-#include "freertos/task.h"
-#include "sensor_hub.h"
-
-void app_main(void)
-{
-    // Khai báo biến `data` và khởi chạy task đọc ngầm BMI160 + Mic
-    SENSOR_INIT(data);
-
-    while (1) {
-        // 1. Lấy dữ liệu âm thanh (512 mẫu PCM 24-bit/gói) khi sẵn sàng
-        if (data.mic_ready) {
-            data.mic_ready = false;
-            // Đưa mảng data.mic_buf[0..MIC_BUFFER_SIZE-1] vào tiền xử lý / FFT
-        }
-
-        // 2. Lấy dữ liệu gia tốc & con quay hồi chuyển (100Hz) khi sẵn sàng
-        if (data.bmi_ready) {
-            data.bmi_ready = false;
-            // Dữ liệu vật lý: data.accel_g (x, y, z) và data.gyro_dps (x, y, z)
-            // Dữ liệu thô:    data.accel_raw (x, y, z) và data.gyro_raw (x, y, z)
-        }
-
-        vTaskDelay(pdMS_TO_TICKS(5));
-    }
-}
-```
+```text
+demo_1/
+├── CMakeLists.txt                  # Cấu hình build cấp dự án ESP-IDF
+├── README.md                       # Tài liệu hướng dẫn dự án
+├── main/
+│   ├── CMakeLists.txt              # Khai báo phụ thuộc các component cho main
+│   └── main.c                      # Vòng lặp điều phối chính (DSP & chuẩn bị tensor đầu vào)
+└── components/
+    ├── audio/                      # Tiền xử lý âm thanh & trích xuất MFCC (esp-dsp)
+    │   ├── CMakeLists.txt
+    │   ├── audio_preprocess.h
+    │   └── audio_preprocess.c
+    ├── bmi160/                     # Driver I2C cho cảm biến IMU 6 trục BMI160
+    │   ├── CMakeLists.txt
+    │   ├── bmi160.h
+    │   └── bmi160.c
+    ├── data_sensor/                # Trung tâm quản lý & đồng bộ dữ liệu cảm biến
+    │   ├── CMakeLists.txt
+    │   ├── sensor_hub.h
+    │   └── sensor_hub.c
+    ├── mic/                        # Driver I2S thu âm từ micro
+    ├── imu_preprocess/             # Tiền xử lý chuỗi dữ liệu gia tốc & con quay hồi chuyển
+    └── espnn/                      # Thư viện nhân mạng nơ-ron lượng tử hóa int8 (ESP-NN)
