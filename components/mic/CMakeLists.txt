@@ -1,5 +1,5 @@
 idf_component_register(
     SRCS "mic.c"
     INCLUDE_DIRS "."
-    REQUIRES driver
+    REQUIRES driver esp_timer freertos
 )

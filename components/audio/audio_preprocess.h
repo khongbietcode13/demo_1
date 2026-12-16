@@ -25,6 +25,7 @@ esp_err_t audio_preprocess_init(void);
 audio_status_t audio_preprocess_push_samples(const int16_t *samples, size_t num_samples, bool *window_ready);
 
 void audio_preprocess_quantize(int8_t *mfcc_out, float input_scale, int32_t input_zero_point);
+void audio_preprocess_get_features(float *mfcc_out, size_t output_length);
 
 #ifdef __cplusplus
 }
