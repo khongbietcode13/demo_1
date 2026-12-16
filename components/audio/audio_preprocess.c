@@ -3,7 +3,7 @@
 #include <string.h>
 #include "esp_timer.h"
 #include "esp_log.h"
-#include "dsps_fft2r.h"
+#include "esp_dsp.h"
 
 static const char *TAG = "AUDIO_PREPROC";
 
@@ -29,10 +29,9 @@ _Static_assert(MIC_N_MFCC == AUDIO_NUM_MFCC, "mic_norm.h khong khop AUDIO_NUM_MF
 #endif
 
 /* ================== TRẠNG THÁI NỘI BỘ BỘ TIỀN XỬ LÝ ================== */
-// Bộ đệm trượt miền thời gian [512]
-static float s_filtered_ring[AUDIO_FRAME_LEN];
+__attribute__((aligned(16))) static float s_filtered_ring[AUDIO_FRAME_LEN];
+__attribute__((aligned(16))) static float s_windowed_buf[AUDIO_FRAME_LEN];
 
-// Lịch sử các khung MFCC [62 x 13] và timestamp
 static float   s_mfcc_hist[AUDIO_FRAMES_PER_WINDOW][AUDIO_NUM_MFCC];
 static int64_t s_ts_hist[AUDIO_FRAMES_PER_WINDOW];
 static int     s_hist_head   = 0;
@@ -51,28 +50,22 @@ static int         s_warmup_left = AUDIO_WARMUP_HOPS;
 static int           s_fault_hop_cnt = 0;
 static volatile bool s_hw_fault_flag = false;
 
-// Bảng tra tính sẵn (Lookup Tables)
-static float s_hamming_win[AUDIO_FRAME_LEN];
-static float s_mel_filterbank[AUDIO_NUM_MEL_FILTERS][AUDIO_FFT_BINS];
+// Bảng tra tính sẵn (căn chỉnh 16-byte tối ưu cho SIMD esp-dsp)
+__attribute__((aligned(16))) static float s_hamming_win[AUDIO_FRAME_LEN];
+__attribute__((aligned(16))) static float s_mel_filterbank[AUDIO_NUM_MEL_FILTERS][AUDIO_FFT_BINS];
 static int   s_mel_start[AUDIO_NUM_MEL_FILTERS];
 static int   s_mel_end[AUDIO_NUM_MEL_FILTERS];
-static float s_dct_table[AUDIO_NUM_MFCC][AUDIO_NUM_MEL_FILTERS];
+__attribute__((aligned(16))) static float s_dct_table[AUDIO_NUM_MFCC][AUDIO_NUM_MEL_FILTERS];
 
-// Vùng nhớ căn chỉnh 16-byte cho esp-dsp FFT
+// Vùng nhớ căn chỉnh 16-byte cho esp-dsp FFT & phổ công suất
 __attribute__((aligned(16))) static float s_fft_work[AUDIO_FRAME_LEN * 2];
-static float s_power_spec[AUDIO_FFT_BINS];
+__attribute__((aligned(16))) static float s_power_spec[AUDIO_FFT_BINS];
 
 /* ============================================================================
  * KHỞI TẠO CÁC BẢNG TRA TOÁN HỌC (HAMMING, MEL FILTERBANK, DCT-II)
  * ============================================================================ */
 static inline float hz_to_mel(float hz)  { return 2595.0f * log10f(1.0f + hz / 700.0f); }
 static inline float mel_to_hz(float mel) { return 700.0f * (powf(10.0f, mel / 2595.0f) - 1.0f); }
-
-static void build_hamming_window(void) {
-    for (int i = 0; i < AUDIO_FRAME_LEN; i++) {
-        s_hamming_win[i] = 0.54f - 0.46f * cosf(2.0f * (float)M_PI * i / (AUDIO_FRAME_LEN - 1));
-    }
-}
 
 static void build_dct_table(void) {
     for (int c = 0; c < AUDIO_NUM_MFCC; c++) {
@@ -119,12 +112,9 @@ static void build_mel_filterbank(void) {
 
 /* ============================================================================
  * KHỐI 1: LỌC MIỀN THỜI GIAN (KHỬ DC IIR + PRE-EMPHASIS FIR) & GIÁM SÁT LỖI MIC
- * Input : raw_in[256] (int32_t từ biến `data`)
- * Output: filtered_out[256] (float chuẩn hóa [-1.0, 1.0])
  * ============================================================================ */
 static void block1_dc_remove_and_preemphasis(const int32_t raw_in[AUDIO_HOP_LEN],
                                              float filtered_out[AUDIO_HOP_LEN]) {
-    // Khởi tạo giá trị DC ban đầu từ trung bình hop đầu tiên để tránh quá độ dài
     if (!s_dc_inited) {
         double sum = 0.0;
         for (int i = 0; i < AUDIO_HOP_LEN; i++) {
@@ -136,22 +126,17 @@ static void block1_dc_remove_and_preemphasis(const int32_t raw_in[AUDIO_HOP_LEN]
 
     float energy_sum = 0.0f;
     for (int i = 0; i < AUDIO_HOP_LEN; i++) {
-        // Dịch phải 8 bit lấy đúng 24-bit có dấu -> đưa về [-1.0, 1.0)
         float sample = (float)(raw_in[i] >> 8) / 8388608.0f;
 
-        // 1a. Khử thành phần một chiều (DC offset removal)
         s_dc_offset += s_dc_alpha * (sample - s_dc_offset);
         float sample_no_dc = sample - s_dc_offset;
 
-        // Tích lũy năng lượng sau khử DC để kiểm tra tình trạng mic
         energy_sum += sample_no_dc * sample_no_dc;
 
-        // 1b. Bộ lọc thông cao Pre-emphasis: y[n] = x[n] - 0.97 * x[n-1]
         filtered_out[i] = sample_no_dc - s_hp_alpha * s_hp_prev_in;
         s_hp_prev_in = sample_no_dc;
     }
 
-    // Nhánh phụ: Kiểm tra ngưỡng năng lượng phát hiện mất tín hiệu / đứt dây mic
     float avg_energy = energy_sum / (float)AUDIO_HOP_LEN;
     if (avg_energy < AUDIO_HW_FAULT_ENERGY_THR) {
         if (s_fault_hop_cnt < AUDIO_HW_FAULT_MAX_HOPS) s_fault_hop_cnt++;
@@ -167,8 +152,6 @@ static void block1_dc_remove_and_preemphasis(const int32_t raw_in[AUDIO_HOP_LEN]
 
 /* ============================================================================
  * KHỐI 2: CỬA SỔ TRƯỢT CHỒNG LẤN 50% (SLIDING RING BUFFER)
- * Input : new_hop[256] (float)
- * Output: s_filtered_ring[512] (256 mẫu cũ + 256 mẫu mới)
  * ============================================================================ */
 static void block2_update_sliding_ring(const float new_hop[AUDIO_HOP_LEN]) {
     memmove(s_filtered_ring,
@@ -181,21 +164,20 @@ static void block2_update_sliding_ring(const float new_hop[AUDIO_HOP_LEN]) {
 }
 
 /* ============================================================================
- * KHỐI 3: CỬA SỔ HÓA HAMMING & NẠP BUFFER PHỨC CHO FFT
- * Input : s_filtered_ring[512]
- * Output: s_fft_work[1024] (xen kẽ Re, Im=0)
+ * KHỐI 3: CỬA SỔ HÓA HAMMING (ESP-DSP SIMD) & NẠP BUFFER PHỨC CHO FFT
  * ============================================================================ */
 static void block3_apply_hamming_window(void) {
+    // Nhân vector phần cứng: s_windowed_buf = s_filtered_ring * s_hamming_win
+    dsps_mul_f32(s_filtered_ring, s_hamming_win, s_windowed_buf, AUDIO_FRAME_LEN, 1, 1, 1);
+
+    memset(s_fft_work, 0, sizeof(s_fft_work));
     for (int i = 0; i < AUDIO_FRAME_LEN; i++) {
-        s_fft_work[2 * i]     = s_filtered_ring[i] * s_hamming_win[i];
-        s_fft_work[2 * i + 1] = 0.0f;
+        s_fft_work[2 * i] = s_windowed_buf[i];
     }
 }
 
 /* ============================================================================
  * KHỐI 4: BIẾN ĐỔI FFT 512 ĐIỂM -> PHỔ CÔNG SUẤT |X[k]|^2
- * Input : s_fft_work[1024]
- * Output: s_power_spec[257] (từ 0 Hz đến 8000 Hz)
  * ============================================================================ */
 static void block4_compute_fft_power_spectrum(void) {
     dsps_fft2r_fc32(s_fft_work, AUDIO_FRAME_LEN);
@@ -209,33 +191,27 @@ static void block4_compute_fft_power_spectrum(void) {
 }
 
 /* ============================================================================
- * KHỐI 5: NGÂN HÀNG LỌC MEL (26 DẢI) + NÉN LOGARIT TỰ NHIÊN
- * Input : s_power_spec[257]
- * Output: log_mel[26]
+ * KHỐI 5: NGÂN HÀNG LỌC MEL (ESP-DSP DOTPROD) + NÉN LOGARIT TỰ NHIÊN
  * ============================================================================ */
 static void block5_mel_filterbank_and_log(float log_mel[AUDIO_NUM_MEL_FILTERS]) {
     for (int m = 0; m < AUDIO_NUM_MEL_FILTERS; m++) {
         float sum = 0.0f;
-        for (int k = s_mel_start[m]; k < s_mel_end[m]; k++) {
-            sum += s_power_spec[k] * s_mel_filterbank[m][k];
+        int start = s_mel_start[m];
+        int len   = s_mel_end[m] - start;
+        if (len > 0) {
+            dsps_dotprod_f32(&s_power_spec[start], &s_mel_filterbank[m][start], &sum, len);
         }
         log_mel[m] = logf(sum + AUDIO_LOG_EPS);
     }
 }
 
 /* ============================================================================
- * KHỐI 6: BIẾN ĐỔI COSINE RỜI RẠC (DCT-II) -> 13 HỆ SỐ MFCC
- * Input : log_mel[26]
- * Output: mfcc_out[13]
+ * KHỐI 6: BIẾN ĐỔI COSINE RỜI RẠC (ESP-DSP DOTPROD) -> 13 HỆ SỐ MFCC
  * ============================================================================ */
 static void block6_dct_to_mfcc(const float log_mel[AUDIO_NUM_MEL_FILTERS],
                                float mfcc_out[AUDIO_NUM_MFCC]) {
     for (int c = 0; c < AUDIO_NUM_MFCC; c++) {
-        float sum = 0.0f;
-        for (int m = 0; m < AUDIO_NUM_MEL_FILTERS; m++) {
-            sum += log_mel[m] * s_dct_table[c][m];
-        }
-        mfcc_out[c] = sum;
+        dsps_dotprod_f32(log_mel, s_dct_table[c], &mfcc_out[c], AUDIO_NUM_MEL_FILTERS);
     }
 }
 
@@ -252,7 +228,6 @@ static bool block7_accumulate_and_emit_window(const float mfcc_frame[AUDIO_NUM_M
     if (s_hist_filled < AUDIO_FRAMES_PER_WINDOW) s_hist_filled++;
     s_since_emit++;
 
-    // Đủ 62 khung và trượt đủ bước nhảy (stride = 31 khung) -> đóng gói ma trận đầu ra
     if (s_hist_filled == AUDIO_FRAMES_PER_WINDOW && s_since_emit >= AUDIO_WINDOW_STRIDE_FRAMES) {
         s_since_emit = 0;
         if (out_window != NULL) {
@@ -275,13 +250,13 @@ void audio_preprocess_reset(void) {
     memset(s_filtered_ring, 0, sizeof(s_filtered_ring));
     memset(s_mfcc_hist, 0, sizeof(s_mfcc_hist));
     memset(s_ts_hist, 0, sizeof(s_ts_hist));
-    s_hist_head   = 0;
-    s_hist_filled = 0;
-    s_since_emit  = 0;
-    s_dc_offset   = 0.0f;
-    s_dc_inited   = false;
-    s_hp_prev_in  = 0.0f;
-    s_warmup_left = AUDIO_WARMUP_HOPS;
+    s_hist_head     = 0;
+    s_hist_filled   = 0;
+    s_since_emit    = 0;
+    s_dc_offset     = 0.0f;
+    s_dc_inited     = false;
+    s_hp_prev_in    = 0.0f;
+    s_warmup_left   = AUDIO_WARMUP_HOPS;
     s_fault_hop_cnt = 0;
     s_hw_fault_flag = false;
 }
@@ -291,12 +266,14 @@ bool audio_preprocess_init(void) {
         ESP_LOGE(TAG, "Khoi tao esp-dsp FFT that bai");
         return false;
     }
-    build_hamming_window();
+    // Dùng hàm chuẩn esp-dsp thay cho vòng lặp cosf() thủ công
+    dsps_wind_hamming_f32(s_hamming_win, AUDIO_FRAME_LEN);
+
     build_dct_table();
     build_mel_filterbank();
     audio_preprocess_reset();
 
-    ESP_LOGI(TAG, "Audio Preprocess (256 hop -> MFCC 62x13) da san sang.");
+    ESP_LOGI(TAG, "Audio Preprocess (esp-dsp SIMD, 256 hop -> MFCC 62x13) da san sang.");
     return true;
 }
 
@@ -305,34 +282,22 @@ bool audio_preprocess_push_hop(const int32_t raw_hop_256[AUDIO_HOP_LEN], AudioFe
     if (raw_hop_256 == NULL) return false;
 
     float new_filtered[AUDIO_HOP_LEN];
-    float log_mel[AUDIO_NUM_MEL_FILTERS];
-    float mfcc_frame[AUDIO_NUM_MFCC];
+    __attribute__((aligned(16))) float log_mel[AUDIO_NUM_MEL_FILTERS];
+    __attribute__((aligned(16))) float mfcc_frame[AUDIO_NUM_MFCC];
 
-    // Khối 1: Khử DC + Pre-emphasis + Kiểm tra năng lượng mic
     block1_dc_remove_and_preemphasis(raw_hop_256, new_filtered);
-
-    // Khối 2: Cập nhật Ring Buffer 512 mẫu (overlap 50%)
     block2_update_sliding_ring(new_filtered);
 
-    // Bỏ qua các hop khởi động chờ bộ lọc DC hội tụ
     if (s_warmup_left > 0) {
         s_warmup_left--;
         return false;
     }
 
-    // Khối 3: Cửa sổ hóa Hamming
     block3_apply_hamming_window();
-
-    // Khối 4: FFT 512 điểm -> Phổ công suất 257 bins
     block4_compute_fft_power_spectrum();
-
-    // Khối 5: Mel Filterbank (26 dải) + Logarit
     block5_mel_filterbank_and_log(log_mel);
-
-    // Khối 6: DCT-II -> 13 hệ số MFCC
     block6_dct_to_mfcc(log_mel, mfcc_frame);
 
-    // Khối 7: Gom 62 khung thành ma trận [62 x 13]
     return block7_accumulate_and_emit_window(mfcc_frame, esp_timer_get_time(), out_window);
 }
 
@@ -340,23 +305,5 @@ bool audio_preprocess_is_faulted(void) {
     return s_hw_fault_flag;
 }
 
-// Khối 8 (Tùy chọn): Chuẩn hóa Z-score & lượng tử hóa int8 cho CNN
-bool audio_preprocess_quantize(const AudioFeatureWindow_t *w, int8_t *out_int8) {
-#if HAVE_MODEL_HEADERS
-    if (!w || !out_int8) return false;
-    for (int f = 0; f < AUDIO_FRAMES_PER_WINDOW; f++) {
-        for (int c = 0; c < AUDIO_NUM_MFCC; c++) {
-            float x = (w->mfcc_window[f][c] - MFCC_MEAN[c]) / MFCC_STD[c];
-            long q = lroundf(x / MIC_IN_SCALE + (float)MIC_IN_ZP);
-            if (q > 127) q = 127;
-            if (q < -128) q = -128;
-            out_int8[f * AUDIO_NUM_MFCC + c] = (int8_t)q;
-        }
-    }
-    return true;
-#else
-    (void)w;
-    (void)out_int8;
-    return false;
-#endif
-}
+// Khối 8: Chuẩn hóa Z-score & lượng tử hóa int8 (tối ưu bỏ phép chia float trong vòng lặp)
+bool audio_preprocess_quantize(
