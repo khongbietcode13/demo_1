@@ -1,0 +1,10 @@
+[0/1] Re-running CMake...
+-- Component directory D:/nhom1_iot/code/demo_1/components/main_ai does not contain a CMakeLists.txt file. No component will be added
+-- ccache will be used for faster recompilation
+-- Building ESP-IDF components for target esp32s3
+NOTICE: Processing 2 dependencies:
+NOTICE: [1/2] espressif/esp-dsp (1.8.2)
+NOTICE: [2/2] idf (5.4.4)
+-- Configuring incomplete, errors occurred!
+FAILED: build.ninja 
+C:\ESP32-env\tools\cmake\3.30.2\bin\cmake.exe --regenerate-during-build -SD:\nhom1_iot\code\demo_1 -BD:\nhom1_iot\code\demo_1\build

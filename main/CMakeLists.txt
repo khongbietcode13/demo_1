@@ -1,5 +1,5 @@
 idf_component_register(
     SRCS "main.c"
     INCLUDE_DIRS "."
-    REQUIRES data_sensor bmi160 mic audio imu esp-dsp
+    REQUIRES data_buffer data_sensor app_tasks audio imu esp-dsp log
 )

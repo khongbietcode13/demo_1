@@ -1,0 +1,54 @@
+[0;33m--- Warning: GDB cannot open serial ports accessed as COMx[0m
+[0;33m--- Using \\.\COM3 instead...[0m
+[0;33m--- esp-idf-monitor 1.9.0 on \\.\COM3 115200[0m
+[0;33m--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H[0m
+[0m--- 0x4037839e: [0;33mesp_crosscore_isr[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/esp_system/crosscore_int.c[0m[0m:[1;31m73[0m
+[0m--- 0x4037745d: [0;33m_xt_lowint1[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/xtensa/xtensa_vectors.S[0m[0m:[1;31m1240[0m
+[0m--- 0x400559dd: [0;33m_xtos_set_intlevel[0m[0m in [0;32mROM[0m
+[0m--- 0x4037bef6: [0;33mvPortClearInterruptMaskFromISR[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h[0m[0m:[1;31m560[0m
+[0m--- (inlined by) [0;33mvPortExitCritical[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c[0m[0m:[1;31m514[0m
+[0m--- 0x4037b92a: [0;33mxQueueReceive[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/freertos/FreeRTOS-Kernel/queue.c[0m[0m:[1;31m1590[0m
+[0m--- 0x4200a9bc: [0;33mpreprocess_and_infer_task[0m[0m at [0;32mD:/nhom1_iot/code/demo_1/components/app_tasks/app_tasks.c[0m[0m:[1;31m23[0m
+[0m--- 0x4037bb95: [0;33mvPortTaskWrapper[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c[0m[0m:[1;31m139[0m
+[0m--- 0x4037839e: [0;33mesp_crosscore_isr[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/esp_system/crosscore_int.c[0m[0m:[1;31m73[0m
+[0m--- 0x4037745d: [0;33m_xt_lowint1[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/xtensa/xtensa_vectors.S[0m[0m:[1;31m1240[0m
+[0m--- 0x4200aa5d: [0;33mpreprocess_and_infer_task[0m[0m at [0;32mD:/nhom1_iot/code/demo_1/components/app_tasks/app_tasks.c[0m[0m:[1;31m50[0m
+[0m--- 0x4037bb95: [0;33mvPortTaskWrapper[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c[0m[0m:[1;31m139[0m
+[1;31m--- Error: GetOverlappedResult failed (PermissionError(13, 'Access is denied.', None, 5))[0m
+[0;33m--- Waiting for the device to reconnect[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m[0m
+[1;31m--- Error: GetOverlappedResult failed (PermissionError(13, 'Access is denied.', None, 5))[0m
+[0;33m--- Waiting for the device to reconnect[0m[0;33m[0m
+[1;31m--- Error: GetOverlappedResult failed (PermissionError(13, 'Access is denied.', None, 5))[0m
+[0;33m--- Waiting for the device to reconnect[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m[0m
+[1;31m--- Error: GetOverlappedResult failed (PermissionError(13, 'Access is denied.', None, 5))[0m
+[0;33m--- Waiting for the device to reconnect[0m[0;33m[0m
+[1;31m--- Error: GetOverlappedResult failed (PermissionError(13, 'Access is denied.', None, 5))[0m
+[0;33m--- Waiting for the device to reconnect[0m[0;33m.[0m[0;33m[0m
+[0m--- 0x4037839e: [0;33mesp_crosscore_isr[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/esp_system/crosscore_int.c[0m[0m:[1;31m73[0m
+[0m--- 0x4037745d: [0;33m_xt_lowint1[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/xtensa/xtensa_vectors.S[0m[0m:[1;31m1240[0m
+[0m--- 0x400559dd: [0;33m_xtos_set_intlevel[0m[0m in [0;32mROM[0m
+[0m--- 0x4037bef6: [0;33mvPortClearInterruptMaskFromISR[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h[0m[0m:[1;31m560[0m
+[0m--- (inlined by) [0;33mvPortExitCritical[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c[0m[0m:[1;31m514[0m
+[0m--- 0x4037abc8: [0;33mprvReceiveGeneric[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/esp_ringbuf/ringbuf.c[0m[0m:[1;31m893[0m
+[0m--- 0x4037ad01: [0;33mxRingbufferReceive[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/esp_ringbuf/ringbuf.c[0m[0m:[1;31m1119[0m
+[0m--- 0x4200a9d3: [0;33mpreprocess_and_infer_task[0m[0m at [0;32mD:/nhom1_iot/code/demo_1/components/app_tasks/app_tasks.c[0m[0m:[1;31m33[0m
+[0m--- 0x4037bb95: [0;33mvPortTaskWrapper[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c[0m[0m:[1;31m139[0m
+[0m--- 0x4037839e: [0;33mesp_crosscore_isr[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/esp_system/crosscore_int.c[0m[0m:[1;31m73[0m
+[0m--- 0x4037745d: [0;33m_xt_lowint1[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/xtensa/xtensa_vectors.S[0m[0m:[1;31m1240[0m
+[0m--- 0x4200aa5d: [0;33mpreprocess_and_infer_task[0m[0m at [0;32mD:/nhom1_iot/code/demo_1/components/app_tasks/app_tasks.c[0m[0m:[1;31m50[0m
+[0m--- 0x4037bb95: [0;33mvPortTaskWrapper[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c[0m[0m:[1;31m139[0m
+[1;31m--- Error: GetOverlappedResult failed (PermissionError(13, 'Access is denied.', None, 5))[0m
+[0;33m--- Waiting for the device to reconnect[0m[0;33m.[0m[0;33m[0m
+[1;31m--- Error: GetOverlappedResult failed (PermissionError(13, 'Access is denied.', None, 5))[0m
+[0;33m--- Waiting for the device to reconnect[0m[0;33m[0m
+[1;31m--- Error: GetOverlappedResult failed (PermissionError(13, 'Access is denied.', None, 5))[0m
+[0;33m--- Waiting for the device to reconnect[0m[0;33m[0m
+[0m--- 0x4037839e: [0;33mesp_crosscore_isr[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/esp_system/crosscore_int.c[0m[0m:[1;31m73[0m
+[0m--- 0x4037745d: [0;33m_xt_lowint1[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/xtensa/xtensa_vectors.S[0m[0m:[1;31m1240[0m
+[0m--- 0x4200aa5d: [0;33mpreprocess_and_infer_task[0m[0m at [0;32mD:/nhom1_iot/code/demo_1/components/app_tasks/app_tasks.c[0m[0m:[1;31m50[0m
+[0m--- 0x4037bb95: [0;33mvPortTaskWrapper[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c[0m[0m:[1;31m139[0m
+[0m--- 0x4037839e: [0;33mesp_crosscore_isr[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/esp_system/crosscore_int.c[0m[0m:[1;31m73[0m
+[0m--- 0x4037745d: [0;33m_xt_lowint1[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/xtensa/xtensa_vectors.S[0m[0m:[1;31m1240[0m
+[0m--- 0x4200aa5d: [0;33mpreprocess_and_infer_task[0m[0m at [0;32mD:/nhom1_iot/code/demo_1/components/app_tasks/app_tasks.c[0m[0m:[1;31m50[0m
+[0m--- 0x4037bb95: [0;33mvPortTaskWrapper[0m[0m at [0;32mC:/ESP32-env/frameworks/esp-idf-v5.4.4/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c[0m[0m:[1;31m139[0m
+[0m

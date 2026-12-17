@@ -1,0 +1,314 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2810,len:0x1564
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xd24
+load:0x403cb700,len:0x2ed4
+entry 0x403c8928
+[0;32mI (27) boot: ESP-IDF v5.4.4-dirty 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 17 2026 11:40:42[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (28) boot: chip revision: v0.2[0m
+[0;32mI (30) boot: efuse block revision: v1.3[0m
+[0;32mI (34) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (38) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (42) boot.esp32s3: SPI Flash Size : 2MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (50) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (59) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (65) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (72) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (78) boot: End of partition table[0m
+[0;32mI (82) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=117f4h ( 71668) map[0m
+[0;32mI (102) esp_image: segment 1: paddr=0002181c vaddr=3fc93e00 size=02f60h ( 12128) load[0m
+[0;32mI (104) esp_image: segment 2: paddr=00024784 vaddr=40374000 size=0b894h ( 47252) load[0m
+[0;32mI (116) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=1e140h (123200) map[0m
+[0;32mI (138) esp_image: segment 4: paddr=0004e168 vaddr=4037f894 size=044cch ( 17612) load[0m
+[0;32mI (142) esp_image: segment 5: paddr=0005263c vaddr=50000000 size=0001ch (    28) load[0m
+[0;32mI (148) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (149) boot: Disabling RNG early entropy source...[0m
+[0;32mI (163) cpu_start: Multicore app[0m
+[0;32mI (172) cpu_start: GPIO 44 and 43 are used as console UART I/O pins[0m
+[0;32mI (172) cpu_start: Pro cpu start user code[0m
+[0;32mI (173) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (174) app_init: Application information:[0m
+[0;32mI (178) app_init: Project name:     demo_1[0m
+[0;32mI (182) app_init: App version:      944a582-dirty[0m
+[0;32mI (186) app_init: Compile time:     Dec 17 2026 11:51:33[0m
+[0;32mI (191) app_init: ELF file SHA256:  ad59e3ae7...[0m
+[0;32mI (196) app_init: ESP-IDF:          v5.4.4-dirty[0m
+[0;32mI (200) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (204) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (208) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (212) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (218) heap_init: At 3FCA3EA0 len 00045870 (278 KiB): RAM[0m
+[0;32mI (223) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (228) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (233) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (240) spi_flash: detected chip: boya[0m
+[0;32mI (242) spi_flash: flash io: dio[0m
+[0;33mW (245) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (257) i2s(legacy): legacy i2s driver is deprecated, please migrate to use driver/i2s_std.h, driver/i2s_pdm.h or driver/i2s_tdm.h[0m
+[0;32mI (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (275) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (282) main_task: Started on CPU0[0m
+[0;32mI (292) main_task: Calling app_main()[0m
+[0;32mI (292) AUDIO_DSP: Khá»Ÿi táº¡o Audio DSP thÃ nh cÃ´ng (16kHz, 62x13 MFCC)[0m
+[0;32mI (292) DATA_BUFFER: Data buffers initialized (IMU queue=32, Audio ring=4160 bytes)[0m
+[0;32mI (302) MIC_INMP441: I2S microphone started: 16 kHz, PCM16 blocks of 256 samples[0m
+[0;32mI (312) BMI160_I2C: ========== BMI160 INITIALIZATION ==========[0m
+[0;32mI (312) BMI160_I2C: I2C bus created: SDA=8, SCL=9, FREQ=400000[0m
+[0;32mI (322) BMI160_I2C: Checking I2C address 0x68...[0m
+[1;31mE (322) BMI160_I2C: Read CHIP_ID at 0x68 failed: ESP_ERR_INVALID_STATE[0m
+[0;32mI (332) BMI160_I2C: Checking I2C address 0x69...[0m
+[1;31mE (332) BMI160_I2C: Read CHIP_ID at 0x69 failed: ESP_ERR_INVALID_STATE[0m
+[1;31mE (342) BMI160_I2C: BMI160 not found at either 0x68 or 0x69[0m
+[1;31mE (352) BMI160_I2C: BMI160 hardware initialization failed[0m
+[1;31mE (352) SENSOR_HUB: BMI160 initialization failed[0m
+[1;31mE (362) MAIN: Sensor hub init failed[0m
+[0;32mI (362) main_task: Returned from app_main()[0m
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x9 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2810,len:0x1564
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xd24
+load:0x403cb700,len:0x2ed4
+entry 0x403c8928
+[0;32mI (27) boot: ESP-IDF v5.4.4-dirty 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 17 2026 11:40:42[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (28) boot: chip revision: v0.2[0m
+[0;32mI (30) boot: efuse block revision: v1.3[0m
+[0;32mI (34) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (38) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (42) boot.esp32s3: SPI Flash Size : 2MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (50) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (59) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (65) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (72) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (78) boot: End of partition table[0m
+[0;32mI (82) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=117f4h ( 71668) map[0m
+[0;32mI (102) esp_image: segment 1: paddr=0002181c vaddr=3fc93e00 size=02f60h ( 12128) load[0m
+[0;32mI (104) esp_image: segment 2: paddr=00024784 vaddr=40374000 size=0b894h ( 47252) load[0m
+[0;32mI (116) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=1e140h (123200) map[0m
+[0;32mI (138) esp_image: segment 4: paddr=0004e168 vaddr=4037f894 size=044cch ( 17612) load[0m
+[0;32mI (142) esp_image: segment 5: paddr=0005263c vaddr=50000000 size=0001ch (    28) load[0m
+[0;32mI (148) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (149) boot: Disabling RNG early entropy source...[0m
+[0;32mI (163) cpu_start: Multicore app[0m
+[0;32mI (172) cpu_start: GPIO 44 and 43 are used as console UART I/O pins[0m
+[0;32mI (172) cpu_start: Pro cpu start user code[0m
+[0;32mI (173) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (174) app_init: Application information:[0m
+[0;32mI (178) app_init: Project name:     demo_1[0m
+[0;32mI (182) app_init: App version:      944a582-dirty[0m
+[0;32mI (186) app_init: Compile time:     Dec 17 2026 11:51:33[0m
+[0;32mI (191) app_init: ELF file SHA256:  ad59e3ae7...[0m
+[0;32mI (196) app_init: ESP-IDF:          v5.4.4-dirty[0m
+[0;32mI (200) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (204) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (208) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (212) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (218) heap_init: At 3FCA3EA0 len 00045870 (278 KiB): RAM[0m
+[0;32mI (223) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (228) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (233) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (240) spi_flash: detected chip: boya[0m
+[0;32mI (242) spi_flash: flash io: dio[0m
+[0;33mW (245) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (257) i2s(legacy): legacy i2s driver is deprecated, please migrate to use driver/i2s_std.h, driver/i2s_pdm.h or driver/i2s_tdm.h[0m
+[0;32mI (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (275) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (282) main_task: Started on CPU0[0m
+[0;32mI (292) main_task: Calling app_main()[0m
+[0;32mI (292) AUDIO_DSP: Khá»Ÿi táº¡o Audio DSP thÃ nh cÃ´ng (16kHz, 62x13 MFCC)[0m
+[0;32mI (292) DATA_BUFFER: Data buffers initialized (IMU queue=32, Audio ring=4160 bytes)[0m
+[0;32mI (302) MIC_INMP441: I2S microphone started: 16 kHz, PCM16 blocks of 256 samples[0m
+[0;32mI (312) BMI160_I2C: ========== BMI160 INITIALIZATION ==========[0m
+[0;32mI (312) BMI160_I2C: I2C bus created: SDA=8, SCL=9, FREQ=400000[0m
+[0;32mI (322) BMI160_I2C: Checking I2C address 0x68...[0m
+[0;32mI (322) BMI160_I2C: Address=0x68, CHIP_ID=0xD1[0m
+[0;32mI (332) BMI160_I2C: BMI160 detected successfully at 0x68[0m
+[0;32mI (332) BMI160_I2C: Sending soft reset...[0m
+[0;32mI (342) BMI160_I2C: Write SOFT_RESET OK[0m
+[0;32mI (352) BMI160_I2C: Enabling accelerometer...[0m
+[0;32mI (352) BMI160_I2C: Write ACCEL_NORMAL OK[0m
+[0;32mI (362) BMI160_I2C: Enabling gyroscope...[0m
+[0;32mI (362) BMI160_I2C: Write GYRO_NORMAL OK[0m
+[0;33mW (432) MIC_INMP441: Audio ring buffer full; dropping one PCM block[0m
+[0;32mI (442) BMI160_I2C: Configuring accelerometer...[0m
+[0;32mI (442) BMI160_I2C: Write ACC_CONF OK[0m
+[0;32mI (442) BMI160_I2C: Write ACC_RANGE OK[0m
+[0;32mI (442) BMI160_I2C: Configuring gyroscope...[0m
+[0;32mI (442) BMI160_I2C: Write GYR_CONF OK[0m
+[0;32mI (442) BMI160_I2C: Write GYR_RANGE OK[0m
+[0;33mW (452) MIC_INMP441: Audio ring buffer full; dropping one PCM block[0m
+[0;32mI (452) BMI160_I2C: ========== BMI160 INIT SUCCESS ==========[0m
+[0;32mI (462) BMI160_I2C: BMI160 reader task started[0m
+[0;33mW (462) MIC_INMP441: Audio ring buffer full; dropping one PCM block[0m
+[0;32mI (462) BMI160_I2C: BMI160 task created successfully[0m
+[0;32mI (472) SENSOR_HUB: Sensor tasks started[0m
+[0;32mI (482) MAIN: System initialized successfully[0m
+[0;33mW (482) MIC_INMP441: Audio ring buffer full; dropping one PCM block[0m
+[0;32mI (482) APP_TASKS: Preprocess task started[0m
+[0;32mI (482) main_task: Returned from app_main()[0m
+[0;32mI (1362) APP_TASKS: Audio window ready: 806 MFCC, timestamp=1121248 us[0m
+[0;32mI (1852) APP_TASKS: Audio window ready: 806 MFCC, timestamp=1617248 us[0m
+[0;32mI (2352) APP_TASKS: Audio window ready: 806 MFCC, timestamp=2113245 us[0m
+[0;32mI (2852) APP_TASKS: Audio window ready: 806 MFCC, timestamp=2609245 us[0m
+[0;32mI (3002) APP_TASKS: IMU window ready: 36 features, timestamp=2758835 us[0m
+[0;32mI (3342) APP_TASKS: Audio window ready: 806 MFCC, timestamp=3105245 us[0m
+[0;32mI (3842) APP_TASKS: Audio window ready: 806 MFCC, timestamp=3601248 us[0m
+[0;32mI (4282) APP_TASKS: IMU window ready: 36 features, timestamp=4038835 us[0m
+[0;32mI (4332) APP_TASKS: Audio window ready: 806 MFCC, timestamp=4097248 us[0m
+[0;32mI (4832) APP_TASKS: Audio window ready: 806 MFCC, timestamp=4593245 us[0m
+[0;32mI (5332) APP_TASKS: Audio window ready: 806 MFCC, timestamp=5089245 us[0m
+[1;31mE (5482) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (5482) task_wdt:  - IDLE1 (CPU 1)[0m
+[1;31mE (5482) task_wdt: Tasks currently running:[0m
+[1;31mE (5482) task_wdt: CPU 0: IDLE0[0m
+[1;31mE (5482) task_wdt: CPU 1: app_infer_task[0m
+[1;31mE (5482) task_wdt: Print CPU 1 backtrace[0m
+
+
+Backtrace: 0x4037839E:0x3FC955C0 0x4037745D:0x3FC955E0 0x400559DD:0x3FCAE090 0x4037BEF6:0x3FCAE0A0 0x4037B92A:0x3FCAE0C0 0x4200A9BC:0x3FCAE100 0x4037BB95:0x3FCAE160
+
+[0;32mI (5562) APP_TASKS: IMU window ready: 36 features, timestamp=5318835 us[0m
+[0;32mI (5822) APP_TASKS: Audio window ready: 806 MFCC, timestamp=5585246 us[0m
+[0;32mI (6322) APP_TASKS: Audio window ready: 806 MFCC, timestamp=6081248 us[0m
+[0;32mI (6812) APP_TASKS: Audio window ready: 806 MFCC, timestamp=6577249 us[0m
+[0;32mI (6842) APP_TASKS: IMU window ready: 36 features, timestamp=6598859 us[0m
+[0;32mI (7312) APP_TASKS: Audio window ready: 806 MFCC, timestamp=7073245 us[0m
+[0;32mI (7812) APP_TASKS: Audio window ready: 806 MFCC, timestamp=7569245 us[0m
+[0;32mI (8122) APP_TASKS: IMU window ready: 36 features, timestamp=7878836 us[0m
+[0;32mI (8302) APP_TASKS: Audio window ready: 806 MFCC, timestamp=8065245 us[0m
+[0;32mI (8802) APP_TASKS: Audio window ready: 806 MFCC, timestamp=8561248 us[0m
+[0;32mI (9292) APP_TASKS: Audio window ready: 806 MFCC, timestamp=9057249 us[0m
+[0;32mI (9402) APP_TASKS: IMU window ready: 36 features, timestamp=9158835 us[0m
+[0;32mI (9792) APP_TASKS: Audio window ready: 806 MFCC, timestamp=9553245 us[0m
+[0;32mI (10292) APP_TASKS: Audio window ready: 806 MFCC, timestamp=10049245 us[0m
+[1;31mE (10482) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (10482) task_wdt:  - IDLE1 (CPU 1)[0m
+[1;31mE (10482) task_wdt: Tasks currently running:[0m
+[1;31mE (10482) task_wdt: CPU 0: IDLE0[0m
+[1;31mE (10482) task_wdt: CPU 1: app_infer_task[0m
+[1;31mE (10482) task_wdt: Print CPU 1 backtrace[0m
+
+
+Backtrace: 0x4037839E:0x3FC955C0 0x4037745D:0x3FC955E0 0x4200AA5D:0x3FCAE100 0x4037BB95:0x3FCAE160
+
+[0;32mI (10682) APP_TASKS: IMU window ready: 36 features, timestamp=10438836 us[0m
+[0;32mI (10782) APP_TASKS: Audio window ready: 806 MFCC, timestamp=10545246 us[0m
+[0;32mI (11282) APP_TASKS: Audio window ready: 806 MFCC, timestamp=11041248 us[0m
+[0;32mI (11772) APP_TASKS: Audio window ready: 806 MFCC, timestamp=11537249 us[0m
+[0;32mI (11962) APP_TASKS: IMU window ready: 36 features, timestamp=11718836 us[0m
+[0;32mI (12272) APP_TASKS: Audio window ready: 806 MFCC, timestamp=12033245 us[0m
+[0;32mI (12772) APP_TASKS: Audio window ready: 806 MFCC, timestamp=12529245 us[0m
+[0;32mI (13242) APP_TASKS: IMU window ready: 36 features, timestamp=12998835 us[0m
+[0;32mI (13262) APP_TASKS: Audio window ready: 806 MFCC, timestamp=13025250 us[0m
+[0;32mI (13762) APP_TASKS: Audio window ready: 806 MFCC, timestamp=13521248 us[0m
+[0;32mI (14252) APP_TASKS: Audio window ready: 806 MFCC, timestamp=14017249 us[0m
+[0;32mI (19212) APP_TASKS: Audio window ready: 806 MFCC, timestamp=18977244 us[0m
+[0;32mI (19642) APP_TASKS: IMU window ready: 36 features, timestamp=19398835 us[0m
+[0;32mI (20212) APP_TASKS: Audio window ready: 806 MFCC, timestamp=19969245 us[0m
+[0;32mI (1362) APP_TASKS: Audio window ready: 806 MFCC, timestamp=1121249 us[0m
+[0;32mI (1852) APP_TASKS: Audio window ready: 806 MFCC, timestamp=1617244 us[0m
+[0;32mI (2352) APP_TASKS: Audio window ready: 806 MFCC, timestamp=2113244 us[0m
+[0;32mI (2852) APP_TASKS: Audio window ready: 806 MFCC, timestamp=2609244 us[0m
+[0;32mI (3002) APP_TASKS: IMU window ready: 36 features, timestamp=2758835 us[0m
+[0;32mI (3842) APP_TASKS: Audio window ready: 806 MFCC, timestamp=3601248 us[0m
+[0;32mI (5332) APP_TASKS: Audio window ready: 806 MFCC, timestamp=5089244 us[0m
+[1;31mE (5482) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (5482) task_wdt:  - IDLE1 (CPU 1)[0m
+[1;31mE (5482) task_wdt: Tasks currently running:[0m
+[1;31mE (5482) task_wdt: CPU 0: IDLE0[0m
+[1;31mE (5482) task_wdt: CPU 1: app_infer_task[0m
+[1;31mE (5482) task_wdt: Print CPU 1 backtrace[0m
+
+
+Backtrace: 0x4037839E:0x3FC955C0 0x4037745D:0x3FC955E0 0x400559DD:0x3FCAE040 0x4037BEF6:0x3FCAE050 0x4037ABC8:0x3FCAE070 0x4037AD01:0x3FCAE0C0 0x4200A9D3:0x3FCAE100 0x4037BB95:0x3FCAE160
+
+[0;32mI (5562) APP_TASKS: IMU window ready: 36 features, timestamp=5318835 us[0m
+[0;32mI (5822) APP_TASKS: Audio window ready: 806 MFCC, timestamp=5585246 us[0m
+[0;32mI (6322) APP_TASKS: Audio window ready: 806 MFCC, timestamp=6081249 us[0m
+[0;32mI (6812) APP_TASKS: Audio window ready: 806 MFCC, timestamp=6577249 us[0m
+[0;32mI (6842) APP_TASKS: IMU window ready: 36 features, timestamp=6598859 us[0m
+[0;32mI (7312) APP_TASKS: Audio window ready: 806 MFCC, timestamp=7073245 us[0m
+[0;32mI (7812) APP_TASKS: Audio window ready: 806 MFCC, timestamp=7569246 us[0m
+[0;32mI (8122) APP_TASKS: IMU window ready: 36 features, timestamp=7878835 us[0m
+[0;32mI (8302) APP_TASKS: Audio window ready: 806 MFCC, timestamp=8065246 us[0m
+[0;32mI (8802) APP_TASKS: Audio window ready: 806 MFCC, timestamp=8561249 us[0m
+[0;32mI (9292) APP_TASKS: Audio window ready: 806 MFCC, timestamp=9057249 us[0m
+[0;32mI (9402) APP_TASKS: IMU window ready: 36 features, timestamp=9158836 us[0m
+[0;32mI (9792) APP_TASKS: Audio window ready: 806 MFCC, timestamp=9553244 us[0m
+[0;32mI (10292) APP_TASKS: Audio window ready: 806 MFCC, timestamp=10049246 us[0m
+[1;31mE (10482) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (10482) task_wdt:  - IDLE1 (CPU 1)[0m
+[1;31mE (10482) task_wdt: Tasks currently running:[0m
+[1;31mE (10482) task_wdt: CPU 0: IDLE0[0m
+[1;31mE (10482) task_wdt: CPU 1: app_infer_task[0m
+[1;31mE (10482) task_wdt: Print CPU 1 backtrace[0m
+
+
+Backtrace: 0x4037839E:0x3FC955C0 0x4037745D:0x3FC955E0 0x4200AA5D:0x3FCAE100 0x4037BB95:0x3FCAE160
+
+[0;32mI (10682) APP_TASKS: IMU window ready: 36 features, timestamp=10438835 us[0m
+[0;32mI (10782) APP_TASKS: Audio window ready: 806 MFCC, timestamp=10545246 us[0m
+[0;32mI (11282) APP_TASKS: Audio window ready: 806 MFCC, timestamp=11041248 us[0m
+[0;32mI (11772) APP_TASKS: Audio window ready: 806 MFCC, timestamp=11537249 us[0m
+[0;32mI (13762) APP_TASKS: Audio window ready: 806 MFCC, timestamp=13521249 us[0m
+[0;32mI (14752) APP_TASKS: Audio window ready: 806 MFCC, timestamp=14513246 us[0m
+[0;32mI (15252) APP_TASKS: Audio window ready: 806 MFCC, timestamp=15009246 us[0m
+[1;31mE (15482) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (15482) task_wdt:  - IDLE1 (CPU 1)[0m
+[1;31mE (15482) task_wdt: Tasks currently running:[0m
+[1;31mE (15482) task_wdt: CPU 0: IDLE0[0m
+[1;31mE (15482) task_wdt: CPU 1: app_infer_task[0m
+[1;31mE (15482) task_wdt: Print CPU 1 backtrace[0m
+
+
+Backtrace: 0x4037839E:0x3FC955C0 0x4037745D:0x3FC955E0 0x4200AA5D:0x3FCAE100 0x4037BB95:0x3FCAE160
+
+[0;32mI (15742) APP_TASKS: Audio window ready: 806 MFCC, timestamp=15505246 us[0m
+[0;32mI (15802) APP_TASKS: IMU window ready: 36 features, timestamp=15558835 us[0m
+[0;32mI (16242) APP_TASKS: Audio window ready: 806 MFCC, timestamp=16001249 us[0m
+[0;32mI (16732) APP_TASKS: Audio window ready: 806 MFCC, timestamp=16497249 us[0m
+[0;32mI (17082) APP_TASKS: IMU window ready: 36 features, timestamp=16838835 us[0m
+[0;32mI (17232) APP_TASKS: Audio window ready: 806 MFCC, timestamp=16993244 us[0m
+[0;32mI (17732) APP_TASKS: Audio window ready: 806 MFCC, timestamp=17489245 us[0m
+[0;32mI (18222) APP_TASKS: Audio window ready: 806 MFCC, timestamp=17985246 us[0m
+[0;32mI (18362) APP_TASKS: IMU window ready: 36 features, timestamp=18118834 us[0m
+[0;32mI (18722) APP_TASKS: Audio window ready: 806 MFCC, timestamp=18481249 us[0m
+[0;32mI (19212) APP_TASKS: Audio window ready: 806 MFCC, timestamp=18977244 us[0m
+[0;32mI (19642) APP_TASKS: IMU window ready: 36 features, timestamp=19398835 us[0m
+[0;32mI (19712) APP_TASKS: Audio window ready: 806 MFCC, timestamp=19473245 us[0m
+[0;32mI (20212) APP_TASKS: Audio window ready: 806 MFCC, timestamp=19969244 us[0m
+[1;31mE (20482) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:[0m
+[1;31mE (20482) task_wdt:  - IDLE1 (CPU 1)[0m
+[1;31mE (20482) task_wdt: Tasks currently running:[0m
+[1;31mE (20482) task_wdt: CPU 0: IDLE0[0m
+[1;31mE (20482) task_wdt: CPU 1: app_infer_task[0m
+[1;31mE (20482) task_wdt: Print CPU 1 backtrace[0m
+
+
+Backtrace: 0x4037839E:0x3FC955C0 0x4037745D:0x3FC955E0 0x4200AA5D:0x3FCAE100 0x4037BB95:0x3FCAE160
+
+[0;32mI (20702) APP_TASKS: Audio window ready: 806 MFCC, timestamp=20465243 us[0m
+[0;32mI (20922) APP_TASKS: IMU window ready: 36 features, timestamp=20678837 us[0m
+[0;32mI (21202) APP_TASKS: Audio window ready: 806 MFCC, timestamp=20961248 us[0m
+[0;32mI (21692) APP_TASKS: Audio window ready: 806 MFCC, timestamp=21457249 us[0m
+[0;32mI (22192) APP_TASKS: Audio window ready: 806 MFCC, timestamp=21953245 us[0m
+[0;32mI (22202) APP_TASKS: IMU window ready: 36 features, timestamp=21958868 us[0m
+[0;32mI (22692) APP_TASKS: Audio window ready: 806 MFCC, timestamp=22449244 us[0m
+[0;32mI (23182) APP_TASKS: Audio window ready: 806 MFCC, timestamp=22945246 us[0m
+[0;32mI (23482) APP_TASKS: IMU window ready: 36 features, timestamp=23238834 us[0m
+[0;32mI (23682) APP_TASKS: Audio window ready: 806 MFCC, timestamp=23441249 us[0m

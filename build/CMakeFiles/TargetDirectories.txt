@@ -855,6 +855,13 @@ D:/nhom1_iot/code/demo_1/build/esp-idf/mic/CMakeFiles/list_install_components.di
 D:/nhom1_iot/code/demo_1/build/esp-idf/mic/CMakeFiles/install.dir
 D:/nhom1_iot/code/demo_1/build/esp-idf/mic/CMakeFiles/install/local.dir
 D:/nhom1_iot/code/demo_1/build/esp-idf/mic/CMakeFiles/install/strip.dir
+D:/nhom1_iot/code/demo_1/build/esp-idf/data_buffer/CMakeFiles/__idf_data_buffer.dir
+D:/nhom1_iot/code/demo_1/build/esp-idf/data_buffer/CMakeFiles/edit_cache.dir
+D:/nhom1_iot/code/demo_1/build/esp-idf/data_buffer/CMakeFiles/rebuild_cache.dir
+D:/nhom1_iot/code/demo_1/build/esp-idf/data_buffer/CMakeFiles/list_install_components.dir
+D:/nhom1_iot/code/demo_1/build/esp-idf/data_buffer/CMakeFiles/install.dir
+D:/nhom1_iot/code/demo_1/build/esp-idf/data_buffer/CMakeFiles/install/local.dir
+D:/nhom1_iot/code/demo_1/build/esp-idf/data_buffer/CMakeFiles/install/strip.dir
 D:/nhom1_iot/code/demo_1/build/esp-idf/data_sensor/CMakeFiles/__idf_data_sensor.dir
 D:/nhom1_iot/code/demo_1/build/esp-idf/data_sensor/CMakeFiles/edit_cache.dir
 D:/nhom1_iot/code/demo_1/build/esp-idf/data_sensor/CMakeFiles/rebuild_cache.dir
@@ -883,6 +890,13 @@ D:/nhom1_iot/code/demo_1/build/esp-idf/imu/CMakeFiles/list_install_components.di
 D:/nhom1_iot/code/demo_1/build/esp-idf/imu/CMakeFiles/install.dir
 D:/nhom1_iot/code/demo_1/build/esp-idf/imu/CMakeFiles/install/local.dir
 D:/nhom1_iot/code/demo_1/build/esp-idf/imu/CMakeFiles/install/strip.dir
+D:/nhom1_iot/code/demo_1/build/esp-idf/app_tasks/CMakeFiles/__idf_app_tasks.dir
+D:/nhom1_iot/code/demo_1/build/esp-idf/app_tasks/CMakeFiles/edit_cache.dir
+D:/nhom1_iot/code/demo_1/build/esp-idf/app_tasks/CMakeFiles/rebuild_cache.dir
+D:/nhom1_iot/code/demo_1/build/esp-idf/app_tasks/CMakeFiles/list_install_components.dir
+D:/nhom1_iot/code/demo_1/build/esp-idf/app_tasks/CMakeFiles/install.dir
+D:/nhom1_iot/code/demo_1/build/esp-idf/app_tasks/CMakeFiles/install/local.dir
+D:/nhom1_iot/code/demo_1/build/esp-idf/app_tasks/CMakeFiles/install/strip.dir
 D:/nhom1_iot/code/demo_1/build/esp-idf/main/CMakeFiles/__idf_main.dir
 D:/nhom1_iot/code/demo_1/build/esp-idf/main/CMakeFiles/edit_cache.dir
 D:/nhom1_iot/code/demo_1/build/esp-idf/main/CMakeFiles/rebuild_cache.dir
