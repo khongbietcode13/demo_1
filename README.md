@@ -24,7 +24,7 @@ demo_1/
     ├── audio/
     │   ├── CMakeLists.txt
     │   ├── audio_preprocess.h
-    │   └── audio_preprocess.c      # Trích xuất MFCC 62x13 dùng esp-dsp (khớp FINAL3)
+    │   └── audio_preprocess.c      # Trích xuất MFCC 62x13 dùng esp-dsp
     ├── bmi160/
     │   ├── CMakeLists.txt
     │   ├── bmi160.h
