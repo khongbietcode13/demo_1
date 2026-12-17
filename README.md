@@ -1,6 +1,6 @@
 # DEMO 1: Thu thập & Tiền xử lý đa cảm biến (BMI160 + INMP441)
 
-Firmware ESP-IDF v5.x (mục tiêu **ESP32-S3**) thu thập dữ liệu từ cảm biến quán tính **BMI160** (I2C) và micro **INMP441** (I2S), trích xuất đặc trưng thống kê IMU và MFCC âm thanh (khớp pipeline `FINAL3`).
+Firmware ESP-IDF v5.x (mục tiêu **ESP32-S3**) thu thập dữ liệu từ cảm biến quán tính **BMI160** (I2C) và micro **INMP441** (I2S), trích xuất đặc trưng thống kê IMU và MFCC âm thanh.
 
 ---
 
