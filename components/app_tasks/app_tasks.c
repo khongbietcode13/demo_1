@@ -103,9 +103,9 @@ static void preprocess_task(void *arg)
 
                 if (status == AUDIO_OK && audio_window_ready) {
                     /*
-                     * Lưu ý: chỉ gọi 1 trong 2 hàm:
-                     * audio_preprocess_get_features() HOẶC audio_preprocess_quantize()
-                     * cho mỗi cửa sổ vì cả hai đều trượt cửa sổ 31 khung.
+                     * Khi đã có mic_norm.h + mic_head.h, đổi sang gọi:
+                     * audio_preprocess_quantize(s_audio_q, MFCC_MEAN, MFCC_STD,
+                     *                           MIC_IN_SCALE, MIC_IN_ZP);
                      */
                     audio_preprocess_get_features(
                         s_audio_features,
@@ -120,9 +120,11 @@ static void preprocess_task(void *arg)
                     );
 
                     /*
-                     * TODO: Chuyển s_audio_features sang ai_inference
+                     * TODO: Chuyển đặc trưng audio sang ai_inference
                      * khi module inference được tích hợp.
                      */
+                } else if (status == AUDIO_ERR_MIC_DISCONNECTED) {
+                    /* audio_preprocess.c đã log cảnh báo mất mic; bỏ qua cửa sổ này */
                 } else if (status != AUDIO_OK) {
                     ESP_LOGW(TAG,
                              "Audio preprocessing error: %d",

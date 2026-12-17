@@ -16,6 +16,16 @@ static TaskHandle_t s_task_handle = NULL;
 static volatile bool s_stop_requested = false;
 static volatile bool s_task_running = false;
 
+/* Làm tròn lên + 1 tick để đảm bảo vTaskDelay ngủ ít nhất đủ ms */
+static TickType_t ms_to_ticks_min_delay(uint32_t ms)
+{
+    if (ms == 0) {
+        return 0;
+    }
+    uint64_t ticks = ((uint64_t)ms * (uint64_t)configTICK_RATE_HZ + 999ULL) / 1000ULL;
+    return (TickType_t)(ticks + 1ULL);
+}
+
 /* Giải phóng tài nguyên I2C */
 static void bmi160_hw_deinit(void)
 {
@@ -80,7 +90,7 @@ static bool bmi160_hw_init(void)
 {
     ESP_LOGI(TAG, "========== BMI160 INITIALIZATION ==========");
 
-    /* Bước 1: Khởi tạo I2C bus */
+    /* Bước 1: Khởi tạo I2C bus (nên có thêm trở kéo lên ngoài 2.2-4.7 kOhm cho 400 kHz) */
     i2c_master_bus_config_t bus_cfg = {
         .clk_source = I2C_CLK_SRC_DEFAULT,
         .i2c_port = BMI160_I2C_PORT,
@@ -184,7 +194,7 @@ static bool bmi160_hw_init(void)
         goto fail;
     }
 
-    vTaskDelay(pdMS_TO_TICKS(15));
+    vTaskDelay(ms_to_ticks_min_delay(15));
 
     /* Bước 4: Bật accelerometer */
     ESP_LOGI(TAG, "Enabling accelerometer...");
@@ -196,7 +206,7 @@ static bool bmi160_hw_init(void)
         goto fail;
     }
 
-    vTaskDelay(pdMS_TO_TICKS(10));
+    vTaskDelay(ms_to_ticks_min_delay(10));
 
     /* Bước 5: Bật gyroscope */
     ESP_LOGI(TAG, "Enabling gyroscope...");
@@ -208,7 +218,7 @@ static bool bmi160_hw_init(void)
         goto fail;
     }
 
-    vTaskDelay(pdMS_TO_TICKS(85));
+    vTaskDelay(ms_to_ticks_min_delay(85));
 
     /* Bước 6: Cấu hình accelerometer (50 Hz, normal BWP, +-2g) */
     ESP_LOGI(TAG, "Configuring accelerometer...");
@@ -258,6 +268,7 @@ static void bmi160_reader_task(void *arg)
 {
     (void)arg;
     uint8_t buf[12];
+    const float accel_scale = BMI160_GRAVITY_MPS2 / BMI160_ACCEL_LSB_PER_G;
 
     TickType_t period_ticks = pdMS_TO_TICKS(BMI160_SAMPLE_PERIOD_MS);
     if (period_ticks == 0) {
@@ -289,16 +300,16 @@ static void bmi160_reader_task(void *arg)
             int16_t ay = (int16_t)(((uint16_t)buf[9] << 8) | buf[8]);
             int16_t az = (int16_t)(((uint16_t)buf[11] << 8) | buf[10]);
 
-            /* Chuyển đổi dữ liệu raw sang đơn vị vật lý */
+            /* Chuyển đổi raw sang đơn vị vật lý (accel: m/s^2, gyro: dps) */
             bmi160_sample_t sample = {
                 .timestamp_us = esp_timer_get_time(),
                 .channels = {
-                    ax / 16384.0f,
-                    ay / 16384.0f,
-                    az / 16384.0f,
-                    gx / 16.4f,
-                    gy / 16.4f,
-                    gz / 16.4f
+                    ax * accel_scale,
+                    ay * accel_scale,
+                    az * accel_scale,
+                    gx / BMI160_GYRO_LSB_PER_DPS,
+                    gy / BMI160_GYRO_LSB_PER_DPS,
+                    gz / BMI160_GYRO_LSB_PER_DPS
                 }
             };
 
@@ -374,6 +385,10 @@ bool bmi160_start_task(QueueHandle_t sample_queue)
 /* Dừng task BMI160 và giải phóng I2C */
 void bmi160_stop(void)
 {
+    if (!s_task_running && s_bus_handle == NULL && s_dev_handle == NULL) {
+        return;
+    }
+
     s_stop_requested = true;
 
     /* Ép tối thiểu 1 tick để không bị vTaskDelay(0) khi CONFIG_FREERTOS_HZ = 100 */

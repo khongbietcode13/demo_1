@@ -34,6 +34,10 @@ extern "C" {
 #define BMI160_SAMPLE_RATE_HZ   50
 #define BMI160_SAMPLE_PERIOD_MS (1000 / BMI160_SAMPLE_RATE_HZ)
 
+#define BMI160_GRAVITY_MPS2     9.80665f
+#define BMI160_ACCEL_LSB_PER_G  16384.0f
+#define BMI160_GYRO_LSB_PER_DPS 16.4f
+
 typedef struct {
     int16_t x, y, z;
 } bmi160_raw_data_t;
@@ -44,7 +48,7 @@ typedef struct {
 
 typedef struct {
     int64_t timestamp_us;
-    float channels[6]; /* ax, ay, az in g; gx, gy, gz in dps */
+    float channels[6]; /* ax, ay, az in m/s^2; gx, gy, gz in dps */
 } bmi160_sample_t;
 
 bool bmi160_start_task(QueueHandle_t sample_queue);
@@ -54,4 +58,4 @@ void bmi160_stop(void);
 }
 #endif
 
-#endif
+#endif /* BMI160_H */
