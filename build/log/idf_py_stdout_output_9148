@@ -1,0 +1,74 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x28 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2810,len:0x1564
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xd24
+load:0x403cb700,len:0x2ed4
+entry 0x403c8928
+[0;32mI (27) boot: ESP-IDF v5.4.4-dirty 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 17 2026 11:40:42[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (28) boot: chip revision: v0.2[0m
+[0;32mI (30) boot: efuse block revision: v1.3[0m
+[0;32mI (34) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (38) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (42) boot.esp32s3: SPI Flash Size : 2MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (50) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (59) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (65) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (72) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (78) boot: End of partition table[0m
+[0;32mI (82) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=11d0ch ( 72972) map[0m
+[0;32mI (102) esp_image: segment 1: paddr=00021d34 vaddr=3fc93f00 size=02f60h ( 12128) load[0m
+[0;32mI (105) esp_image: segment 2: paddr=00024c9c vaddr=40374000 size=0b37ch ( 45948) load[0m
+[0;32mI (116) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=1ef14h (126740) map[0m
+[0;32mI (139) esp_image: segment 4: paddr=0004ef3c vaddr=4037f37c size=04a90h ( 19088) load[0m
+[0;32mI (143) esp_image: segment 5: paddr=000539d4 vaddr=50000000 size=0001ch (    28) load[0m
+[0;32mI (149) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (150) boot: Disabling RNG early entropy source...[0m
+[0;32mI (164) cpu_start: Multicore app[0m
+[0;32mI (172) cpu_start: GPIO 44 and 43 are used as console UART I/O pins[0m
+[0;32mI (173) cpu_start: Pro cpu start user code[0m
+[0;32mI (173) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (175) app_init: Application information:[0m
+[0;32mI (178) app_init: Project name:     demo_1[0m
+[0;32mI (182) app_init: App version:      d740646-dirty[0m
+[0;32mI (187) app_init: Compile time:     Dec 17 2026 17:40:12[0m
+[0;32mI (192) app_init: ELF file SHA256:  bd18a574d...[0m
+[0;32mI (196) app_init: ESP-IDF:          v5.4.4-dirty[0m
+[0;32mI (200) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (204) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (208) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (212) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (218) heap_init: At 3FC9F060 len 0004A6B0 (297 KiB): RAM[0m
+[0;32mI (224) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (229) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (234) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (240) spi_flash: detected chip: boya[0m
+[0;32mI (243) spi_flash: flash io: dio[0m
+[0;33mW (246) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (258) i2s(legacy): legacy i2s driver is deprecated, please migrate to use driver/i2s_std.h, driver/i2s_pdm.h or driver/i2s_tdm.h[0m
+[0;32mI (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (283) main_task: Started on CPU0[0m
+[0;32mI (293) main_task: Calling app_main()[0m
+[0;32mI (293) MAIN_PRINT: Starting sensor processing & debug print in main[0m
+[0;32mI (303) AUDIO_DSP: Khởi tạo Audio DSP thành công (16kHz, 62x13 MFCC, fft_init=4096, verify=0)[0m
+[0;32mI (303) DATA_BUFFER: Buffers initialized: IMU queue=32, audio=8384 bytes[0m
+[0;32mI (313) BMI160_I2C: ========== BMI160 INITIALIZATION ==========[0m
+[0;32mI (313) BMI160_I2C: I2C bus created: SDA=8, SCL=9, FREQ=100000[0m
+[0;32mI (323) BMI160_I2C: Checking I2C address 0x68...[0m
+[0;32mI (323) BMI160_I2C: Address=0x68, CHIP_ID=0xF4[0m
+[0;32mI (333) BMI160_I2C: Checking I2C address 0x69...[0m
+[1;31mE (333) BMI160_I2C: Read CHIP_ID at 0x69 failed: ESP_ERR_INVALID_STATE[0m
+[1;31mE (343) BMI160_I2C: BMI160 not found at either 0x68 or 0x69[0m
+[1;31mE (343) BMI160_I2C: BMI160 hardware initialization failed[0m
+[1;31mE (353) SENSOR_HUB: BMI160 initialization failed[0m
+[1;31mE (353) MAIN_PRINT: Sensor hub start failed: ESP_FAIL[0m
+[0;32mI (363) DATA_BUFFER: Buffers released[0m
+[0;32mI (363) main_task: Returned from app_main()[0m

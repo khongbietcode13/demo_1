@@ -1,0 +1,268 @@
+(�ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x29 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2810,len:0x1564
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xd24
+load:0x403cb700,len:0x2ed4
+entry 0x403c8928
+[0;32mI (27) boot: ESP-IDF v5.4.4-dirty 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 17 2026 11:40:42[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (28) boot: chip revision: v0.2[0m
+[0;32mI (30) boot: efuse block revision: v1.3[0m
+[0;32mI (34) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (38) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (42) boot.esp32s3: SPI Flash Size : 2MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (50) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (59) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (65) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (72) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (78) boot: End of partition table[0m
+[0;32mI (82) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=11d2ch ( 73004) map[0m
+[0;32mI (102) esp_image: segment 1: paddr=00021d54 vaddr=3fc93f00 size=02f60h ( 12128) load[0m
+[0;32mI (105) esp_image: segment 2: paddr=00024cbc vaddr=40374000 size=0b35ch ( 45916) load[0m
+[0;32mI (116) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=1ef58h (126808) map[0m
+[0;32mI (139) esp_image: segment 4: paddr=0004ef80 vaddr=4037f35c size=04ab0h ( 19120) load[0m
+[0;32mI (143) esp_image: segment 5: paddr=00053a38 vaddr=50000000 size=0001ch (    28) load[0m
+[0;32mI (149) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (150) boot: Disabling RNG early entropy source...[0m
+[0;32mI (164) cpu_start: Multicore app[0m
+[0;32mI (172) cpu_start: GPIO 44 and 43 are used as console UART I/O pins[0m
+[0;32mI (173) cpu_start: Pro cpu start user code[0m
+[0;32mI (173) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (175) app_init: Application information:[0m
+[0;32mI (179) app_init: Project name:     demo_1[0m
+[0;32mI (182) app_init: App version:      d740646-dirty[0m
+[0;32mI (187) app_init: Compile time:     Dec 17 2026 19:16:10[0m
+[0;32mI (192) app_init: ELF file SHA256:  f8e4b7196...[0m
+[0;32mI (196) app_init: ESP-IDF:          v5.4.4-dirty[0m
+[0;32mI (200) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (204) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (208) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (212) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (218) heap_init: At 3FC9F060 len 0004A6B0 (297 KiB): RAM[0m
+[0;32mI (224) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (229) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (234) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (240) spi_flash: detected chip: boya[0m
+[0;32mI (243) spi_flash: flash io: dio[0m
+[0;33mW (246) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (258) i2s(legacy): legacy i2s driver is deprecated, please migrate to use driver/i2s_std.h, driver/i2s_pdm.h or driver/i2s_tdm.h[0m
+[0;32mI (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (283) main_task: Started on CPU0[0m
+[0;32mI (293) main_task: Calling app_main()[0m
+[0;32mI (293) MAIN_PRINT: Starting sensor processing & debug print in main[0m
+[0;32mI (303) AUDIO_DSP: Khởi tạo Audio DSP thành công (16kHz, 62x13 MFCC, fft_init=4096, verify=0)[0m
+[0;32mI (303) DATA_BUFFER: Buffers initialized: IMU queue=32, audio=8384 bytes[0m
+[0;32mI (313) MIC_INMP441: I2S microphone started: 16 kHz, raw 32-bit blocks of 256 samples[0m
+[0;32mI (313) MIC_INMP441: MIC reader task started[0m
+[0;32mI (313) SENSOR_HUB: Microphone task started[0m
+[0;32mI (323) BMI160_I2C: ========== BMI160 INITIALIZATION ==========[0m
+[0;32mI (333) BMI160_I2C: I2C bus created: SDA=8, SCL=9, FREQ=400000[0m
+[0;32mI (363) BMI160_I2C: Checking I2C address 0x68...[0m
+[0;32mI (383) BMI160_I2C: Address=0x68, try=1, CHIP_ID=0xD1[0m
+[0;32mI (383) BMI160_I2C: BMI160 detected successfully at 0x68[0m
+[0;32mI (383) BMI160_I2C: Sending soft reset...[0m
+[0;32mI (383) BMI160_I2C: Write SOFT_RESET OK[0m
+[0;32mI (413) BMI160_I2C: Enabling accelerometer...[0m
+[0;32mI (413) BMI160_I2C: Write ACCEL_NORMAL OK[0m
+[0;32mI (433) BMI160_I2C: Enabling gyroscope...[0m
+[0;32mI (433) BMI160_I2C: Write GYRO_NORMAL OK[0m
+[0;33mW (453) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (473) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (483) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (503) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (523) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;32mI (533) BMI160_I2C: Configuring accelerometer...[0m
+[0;32mI (533) BMI160_I2C: Write ACC_CONF OK[0m
+[0;32mI (533) BMI160_I2C: Write ACC_RANGE OK[0m
+[0;32mI (533) BMI160_I2C: Configuring gyroscope...[0m
+[0;32mI (533) BMI160_I2C: Write GYR_CONF OK[0m
+[0;33mW (533) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;32mI (533) BMI160_I2C: Write GYR_RANGE OK[0m
+[0;32mI (543) BMI160_I2C: ========== BMI160 INIT SUCCESS ==========[0m
+[0;32mI (553) BMI160_I2C: BMI160 reader task started[0m
+[0;33mW (553) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;32mI (553) BMI160_I2C: BMI160 task created successfully[0m
+[0;32mI (563) SENSOR_HUB: BMI160 task started[0m
+[0;33mW (563) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;32mI (573) SENSOR_HUB: All sensor tasks started[0m
+[0;32mI (583) MAIN_PRINT: System ready, printing preprocessed IMU & Audio values...[0m
+[0;33mW (583) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[743720 .. 1719720] us) ===
+MFCC[00]: 9.8587 -51.4247 -8.9952 -7.8397 -3.3048 -2.8649 -1.6517 -1.6560 -1.1937 -1.1831 -0.7999 -0.8330 -0.7113
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[1239720 .. 2215720] us) ===
+MFCC[00]: -358.9232 0.2787 0.2777 0.2748 0.2714 0.2668 0.2613 0.2548 0.2474 0.2391 0.2300 0.2199 0.2092
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[1735737 .. 2711720] us) ===
+MFCC[00]: -199.7719 -49.9402 -7.6138 -6.5897 -2.1763 -1.8456 -0.7289 -0.8404 -0.4696 -0.5144 -0.1638 -0.2132 -0.1125
+
+=== IMU FEATURES READY (36 values, ts=2848878 us) ===
+ch   mean      std       min       max       rms       range
+ax    -0.0767    0.0014   -0.0798   -0.0733    0.0767    0.0065
+ay     2.0768    0.0012    2.0734    2.0793    2.0768    0.0060
+az    -2.7711    0.0020   -2.7759   -2.7641    2.7711    0.0118
+gx    -0.0051    0.0009   -0.0097   -0.0037    0.0052    0.0061
+gy     0.0097    0.0006    0.0083    0.0128    0.0098    0.0045
+gz    -0.0111    0.0008   -0.0133   -0.0091    0.0111    0.0042
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[2231735 .. 3207720] us) ===
+MFCC[00]: -65.6130 -51.9390 -9.4814 -8.2978 -3.7251 -3.2479 -2.0007 -1.9981 -1.5261 -1.4795 -1.0438 -1.0125 -0.8351
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[2727732 .. 3703720] us) ===
+MFCC[00]: -251.6446 -44.6856 -3.3649 -3.3768 0.1689 -0.1562 0.4753 0.0399 0.1981 0.0143 0.2597 0.1113 0.1441
+
+=== IMU FEATURES READY (36 values, ts=4128878 us) ===
+ch   mean      std       min       max       rms       range
+ax    -0.0764    0.0015   -0.0802   -0.0728    0.0765    0.0074
+ay     2.0764    0.0013    2.0727    2.0793    2.0764    0.0066
+az    -2.7707    0.0015   -2.7743   -2.7669    2.7707    0.0074
+gx    -0.0050    0.0007   -0.0065   -0.0036    0.0051    0.0029
+gy     0.0097    0.0006    0.0080    0.0108    0.0098    0.0028
+gz    -0.0109    0.0008   -0.0128   -0.0091    0.0109    0.0037
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[3223728 .. 4199721] us) ===
+MFCC[00]: -111.3155 -50.3798 -8.1394 -7.1697 -2.7856 -2.4674 -1.3539 -1.4632 -1.0860 -1.1196 -0.7518 -0.7773 -0.6465
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[3719737 .. 4695720] us) ===
+MFCC[00]: -357.9113 1.2882 1.2817 1.2693 1.2531 1.2319 1.2065 1.1766 1.1424 1.1041 1.0618 1.0155 0.9657
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[4215735 .. 5191720] us) ===
+MFCC[00]: -26.7727 -50.7527 -8.4155 -7.3475 -2.8902 -2.5158 -1.3563 -1.4267 -1.0122 -1.0276 -0.6958 -0.7110 -0.5519
+
+=== IMU FEATURES READY (36 values, ts=5408878 us) ===
+ch   mean      std       min       max       rms       range
+ax    -0.0763    0.0017   -0.0809   -0.0725    0.0764    0.0085
+ay     2.0758    0.0014    2.0719    2.0786    2.0758    0.0067
+az    -2.7706    0.0015   -2.7737   -2.7669    2.7706    0.0068
+gx    -0.0050    0.0008   -0.0070   -0.0029    0.0050    0.0041
+gy     0.0096    0.0006    0.0080    0.0107    0.0096    0.0027
+gz    -0.0109    0.0008   -0.0136   -0.0092    0.0109    0.0043
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[4711735 .. 5687720] us) ===
+MFCC[00]: 0.5163 -52.0318 -9.5650 -8.3716 -3.7898 -3.3043 -2.0503 -2.0412 -1.5633 -1.5112 -1.0708 -1.0358 -0.8551
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[5207728 .. 6183720] us) ===
+MFCC[00]: -76.0488 -51.6289 -9.1927 -8.0310 -3.4787 -3.0198 -1.7897 -1.8023 -1.3442 -1.3103 -0.8869 -0.8677 -0.7018
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[5703728 .. 6679720] us) ===
+MFCC[00]: -11.9462 -52.1729 -9.6920 -8.4841 -3.8890 -3.3916 -2.1271 -2.1088 -1.6226 -1.5631 -1.1160 -1.0752 -0.8893
+
+=== IMU FEATURES READY (36 values, ts=6689074 us) ===
+ch   mean      std       min       max       rms       range
+ax    -0.0764    0.0018   -0.0809   -0.0715    0.0764    0.0095
+ay     2.0753    0.0014    2.0709    2.0779    2.0753    0.0070
+az    -2.7704    0.0016   -2.7743   -2.7669    2.7704    0.0074
+gx    -0.0051    0.0008   -0.0070   -0.0029    0.0051    0.0041
+gy     0.0096    0.0006    0.0084    0.0111    0.0097    0.0027
+gz    -0.0110    0.0008   -0.0136   -0.0090    0.0111    0.0046
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[6199737 .. 7175720] us) ===
+MFCC[00]: -31.0898 -50.8231 -8.4977 -7.4468 -2.9944 -2.6219 -1.4660 -1.5395 -1.1292 -1.1340 -0.7467 -0.7632 -0.6317
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[6695735 .. 7671720] us) ===
+MFCC[00]: -14.4247 -38.6696 -8.4893 -13.9327 4.7797 -8.6815 1.8169 -2.1067 -2.1955 0.6165 -2.1623 -0.0073 -0.5463
+
+=== IMU FEATURES READY (36 values, ts=7968878 us) ===
+ch   mean      std       min       max       rms       range
+ax    -0.0769    0.0016   -0.0805   -0.0715    0.0769    0.0090
+ay     2.0752    0.0014    2.0709    2.0779    2.0752    0.0069
+az    -2.7702    0.0017   -2.7743   -2.7662    2.7702    0.0081
+gx    -0.0052    0.0007   -0.0069   -0.0033    0.0052    0.0037
+gy     0.0097    0.0006    0.0079    0.0111    0.0097    0.0032
+gz    -0.0109    0.0008   -0.0126   -0.0087    0.0110    0.0039
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[7191735 .. 8167720] us) ===
+MFCC[00]: -7.7503 -67.4962 -20.1020 -7.5732 -7.7676 -0.6194 -5.0420 -0.1465 -3.3816 -0.3528 -2.2180 -0.2187 -1.6592
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[7687728 .. 8663720] us) ===
+MFCC[00]: 13.9538 -46.7603 2.2878 -7.4378 -15.6027 2.2551 3.2486 -8.0739 -0.4636 -1.4806 2.6137 -6.1923 1.7882
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[8183728 .. 9159720] us) ===
+MFCC[00]: -0.4431 -42.9690 -3.3898 -1.4206 -13.8007 -2.7314 4.3714 -5.1261 -0.3787 -3.9916 3.0947 -3.1154 -0.2174
+
+=== IMU FEATURES READY (36 values, ts=9248878 us) ===
+ch   mean      std       min       max       rms       range
+ax    -0.0765    0.0016   -0.0806   -0.0707    0.0765    0.0099
+ay     2.0754    0.0015    2.0722    2.0802    2.0754    0.0080
+az    -2.7701    0.0016   -2.7732   -2.7662    2.7701    0.0070
+gx    -0.0053    0.0007   -0.0067   -0.0032    0.0053    0.0036
+gy     0.0096    0.0005    0.0079    0.0110    0.0096    0.0031
+gz    -0.0109    0.0009   -0.0130   -0.0078    0.0109    0.0052
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[8679737 .. 9655720] us) ===
+MFCC[00]: -38.1119 -48.7452 -2.0820 -4.3974 -11.2117 -0.9889 1.1548 -4.0243 -0.4452 -2.6551 1.3672 -2.7043 0.4497
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[9175735 .. 10151720] us) ===
+MFCC[00]: -37.1227 -61.0093 -15.2388 -6.8408 -5.0696 -0.4198 -3.9262 0.2770 -2.6648 -0.0841 -1.6843 -0.1057 -1.3326
+
+=== IMU FEATURES READY (36 values, ts=10528878 us) ===
+ch   mean      std       min       max       rms       range
+ax    -0.0762    0.0016   -0.0806   -0.0707    0.0762    0.0099
+ay     2.0756    0.0013    2.0726    2.0802    2.0756    0.0076
+az    -2.7703    0.0017   -2.7745   -2.7662    2.7703    0.0083
+gx    -0.0052    0.0007   -0.0068   -0.0032    0.0053    0.0037
+gy     0.0095    0.0005    0.0083    0.0110    0.0095    0.0027
+gz    -0.0111    0.0009   -0.0130   -0.0078    0.0111    0.0052
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[9671735 .. 10647720] us) ===
+MFCC[00]: 14.7321 -48.9827 -5.1051 -7.1502 -7.9123 -1.4700 -0.9200 -3.8735 -0.1990 -2.7624 0.1782 -2.2262 0.0884
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[10167728 .. 11143720] us) ===
+MFCC[00]: -32.5375 -51.2364 -8.8656 -7.7684 -3.2732 -2.8626 -1.6728 -1.7191 -1.2891 -1.2786 -0.8744 -0.8707 -0.7169
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[10663728 .. 11639720] us) ===
+MFCC[00]: -13.1831 -51.7280 -9.2914 -8.1288 -3.5752 -3.1145 -1.8824 -1.8925 -1.4317 -1.3948 -0.9680 -0.9452 -0.7755
+
+=== IMU FEATURES READY (36 values, ts=11808878 us) ===
+ch   mean      std       min       max       rms       range
+ax    -0.0764    0.0015   -0.0796   -0.0715    0.0764    0.0081
+ay     2.0756    0.0012    2.0725    2.0787    2.0756    0.0062
+az    -2.7702    0.0019   -2.7759   -2.7666    2.7702    0.0093
+gx    -0.0050    0.0007   -0.0068   -0.0029    0.0051    0.0040
+gy     0.0096    0.0006    0.0083    0.0110    0.0096    0.0027
+gz    -0.0110    0.0007   -0.0127   -0.0092    0.0110    0.0035
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[11159737 .. 12135720] us) ===
+MFCC[00]: -356.1825 -2.2285 1.5244 -0.5636 0.4834 -0.0573 0.2385 0.0521 0.1715 0.0769 0.1429 0.0863 0.1165
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[11655735 .. 12631720] us) ===
+MFCC[00]: -358.2188 -0.0674 0.7039 0.2437 0.4868 0.3425 0.4150 0.3546 0.3781 0.3409 0.3466 0.3176 0.3120
+
+=== IMU FEATURES READY (36 values, ts=13088878 us) ===
+ch   mean      std       min       max       rms       range
+ax    -0.0764    0.0015   -0.0800   -0.0725    0.0764    0.0076
+ay     2.0757    0.0013    2.0725    2.0788    2.0757    0.0063
+az    -2.7703    0.0018   -2.7759   -2.7660    2.7703    0.0099
+gx    -0.0050    0.0007   -0.0064   -0.0029    0.0051    0.0036
+gy     0.0097    0.0006    0.0082    0.0113    0.0097    0.0030
+gz    -0.0109    0.0007   -0.0127   -0.0089    0.0109    0.0038
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[12151735 .. 13127721] us) ===
+MFCC[00]: -150.0550 -52.2148 -9.7276 -8.5169 -3.9211 -3.4238 -2.1595 -2.1410 -1.6544 -1.5943 -1.1467 -1.1054 -0.9191
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[12647728 .. 13623720] us) ===
+MFCC[00]: -260.2332 -43.3991 -2.4848 -2.8831 0.3755 -0.1344 0.4120 -0.0684 0.0640 -0.1428 0.0884 -0.0550 -0.0344
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[13143737 .. 14119720] us) ===
+MFCC[00]: 8.5148 -51.9183 -9.4636 -8.2825 -3.7119 -3.2363 -1.9910 -1.9895 -1.5184 -1.4721 -1.0370 -1.0068 -0.8302
+
+=== IMU FEATURES READY (36 values, ts=14368878 us) ===
+ch   mean      std       min       max       rms       range
+ax    -0.0763    0.0015   -0.0800   -0.0725    0.0763    0.0076
+ay     2.0754    0.0013    2.0716    2.0796    2.0754    0.0079
+az    -2.7702    0.0017   -2.7741   -2.7660    2.7702    0.0081
+gx    -0.0050    0.0007   -0.0069   -0.0031    0.0050    0.0038
+gy     0.0097    0.0007    0.0079    0.0113    0.0097    0.0034
+gz    -0.0108    0.0008   -0.0125   -0.0089    0.0109    0.0036
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[13639732 .. 14615720] us) ===
+MFCC[00]: -59.4033 -51.0629 -8.7149 -7.6498 -3.1859 -2.8034 -1.6213 -1.6688 -1.2291 -1.2078 -0.7807 -0.7822 -0.6866

@@ -92,4 +92,3 @@ $<TARGET_FILE:__idf_audio>
 $<TARGET_FILE:__idf_imu>
 $<TARGET_FILE:__idf_app_tasks>
 $<TARGET_FILE:__idf_main>
-$<TARGET_FILE:__idf_espnn>

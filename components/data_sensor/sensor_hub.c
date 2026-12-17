@@ -15,7 +15,7 @@ esp_err_t sensor_hub_start(data_buffer_t *buf)
         return ESP_ERR_INVALID_ARG;
     }
 
-    /* Start microphone */
+    /* Start microphone first */
     if (!mic_start_task(buf->audio_ring_buffer)) {
         ESP_LOGE(TAG, "Microphone initialization failed");
         return ESP_FAIL;
@@ -23,12 +23,10 @@ esp_err_t sensor_hub_start(data_buffer_t *buf)
 
     ESP_LOGI(TAG, "Microphone task started");
 
-    /* Start BMI160 */
+    /* Start BMI160 after microphone */
     if (!bmi160_start_task(buf->imu_queue)) {
         ESP_LOGE(TAG, "BMI160 initialization failed");
-
         mic_stop();
-
         return ESP_FAIL;
     }
 
@@ -40,8 +38,8 @@ esp_err_t sensor_hub_start(data_buffer_t *buf)
 
 void sensor_hub_stop(void)
 {
-    bmi160_stop();
     mic_stop();
+    bmi160_stop();
 
     ESP_LOGI(TAG, "All sensor tasks stopped");
 }

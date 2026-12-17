@@ -1,0 +1,139 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2810,len:0x1564
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xd24
+load:0x403cb700,len:0x2ed4
+entry 0x403c8928
+[0;32mI (27) boot: ESP-IDF v5.4.4-dirty 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 17 2026 11:40:42[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (28) boot: chip revision: v0.2[0m
+[0;32mI (30) boot: efuse block revision: v1.3[0m
+[0;32mI (34) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (38) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (42) boot.esp32s3: SPI Flash Size : 2MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (50) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (59) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (65) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (72) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (78) boot: End of partition table[0m
+[0;32mI (82) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=11db4h ( 73140) map[0m
+[0;32mI (102) esp_image: segment 1: paddr=00021ddc vaddr=3fc93f00 size=02f60h ( 12128) load[0m
+[0;32mI (105) esp_image: segment 2: paddr=00024d44 vaddr=40374000 size=0b2d4h ( 45780) load[0m
+[0;32mI (116) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=1eef4h (126708) map[0m
+[0;32mI (138) esp_image: segment 4: paddr=0004ef1c vaddr=4037f2d4 size=04b38h ( 19256) load[0m
+[0;32mI (143) esp_image: segment 5: paddr=00053a5c vaddr=50000000 size=0001ch (    28) load[0m
+[0;32mI (149) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (150) boot: Disabling RNG early entropy source...[0m
+[0;32mI (164) cpu_start: Multicore app[0m
+[0;32mI (172) cpu_start: GPIO 44 and 43 are used as console UART I/O pins[0m
+[0;32mI (173) cpu_start: Pro cpu start user code[0m
+[0;32mI (173) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (175) app_init: Application information:[0m
+[0;32mI (178) app_init: Project name:     demo_1[0m
+[0;32mI (182) app_init: App version:      d740646-dirty[0m
+[0;32mI (187) app_init: Compile time:     Dec 17 2026 17:40:12[0m
+[0;32mI (192) app_init: ELF file SHA256:  a1f1196c0...[0m
+[0;32mI (196) app_init: ESP-IDF:          v5.4.4-dirty[0m
+[0;32mI (200) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (204) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (208) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (212) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (218) heap_init: At 3FC9F070 len 0004A6A0 (297 KiB): RAM[0m
+[0;32mI (223) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (229) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (234) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (240) spi_flash: detected chip: boya[0m
+[0;32mI (243) spi_flash: flash io: dio[0m
+[0;33mW (245) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (258) i2s(legacy): legacy i2s driver is deprecated, please migrate to use driver/i2s_std.h, driver/i2s_pdm.h or driver/i2s_tdm.h[0m
+[0;32mI (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (283) main_task: Started on CPU0[0m
+[0;32mI (293) main_task: Calling app_main()[0m
+[0;32mI (293) MAIN: Starting sensor processing system[0m
+[0;32mI (303) AUDIO_DSP: Khởi tạo Audio DSP thành công (16kHz, 62x13 MFCC, fft_init=4096, verify=0)[0m
+[0;32mI (303) DATA_BUFFER: Buffers initialized: IMU queue=32, audio=8384 bytes[0m
+[0;32mI (313) MIC_INMP441: MIC reader task started[0m
+[0;32mI (313) MIC_INMP441: I2S microphone started: 16 kHz, raw 32-bit blocks of 256 samples[0m
+[0;32mI (323) SENSOR_HUB: Microphone task started[0m
+[0;32mI (323) BMI160_I2C: ========== BMI160 INITIALIZATION ==========[0m
+[0;32mI (333) BMI160_I2C: I2C bus created: SDA=8, SCL=9, FREQ=400000[0m
+[0;32mI (333) BMI160_I2C: Checking I2C address 0x68...[0m
+[0;32mI (343) BMI160_I2C: Address=0x68, CHIP_ID=0xD1[0m
+[0;32mI (343) BMI160_I2C: BMI160 detected successfully at 0x68[0m
+[0;32mI (353) BMI160_I2C: Sending soft reset...[0m
+[0;32mI (353) BMI160_I2C: Write SOFT_RESET OK[0m
+[0;32mI (383) BMI160_I2C: Enabling accelerometer...[0m
+[0;32mI (383) BMI160_I2C: Write ACCEL_NORMAL OK[0m
+[0;32mI (403) BMI160_I2C: Enabling gyroscope...[0m
+[0;32mI (403) BMI160_I2C: Write GYRO_NORMAL OK[0m
+[0;33mW (453) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (473) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (483) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;32mI (503) BMI160_I2C: Configuring accelerometer...[0m
+[0;32mI (503) BMI160_I2C: Write ACC_CONF OK[0m
+[0;32mI (503) BMI160_I2C: Write ACC_RANGE OK[0m
+[0;32mI (503) BMI160_I2C: Configuring gyroscope...[0m
+[0;33mW (503) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;32mI (503) BMI160_I2C: Write GYR_CONF OK[0m
+[0;32mI (513) BMI160_I2C: Write GYR_RANGE OK[0m
+[0;32mI (513) BMI160_I2C: ========== BMI160 INIT SUCCESS ==========[0m
+[0;33mW (513) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;32mI (523) BMI160_I2C: BMI160 reader task started[0m
+[0;32mI (523) BMI160_I2C: BMI160 task created successfully[0m
+[0;33mW (533) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;32mI (533) SENSOR_HUB: BMI160 task started[0m
+[0;32mI (543) SENSOR_HUB: All sensor tasks started[0m
+[0;32mI (553) APP_TASKS: Preprocessing task created[0m
+[0;33mW (553) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;32mI (553) APP_TASKS: Preprocessing task started[0m
+[0;32mI (553) MAIN: System initialized successfully[0m
+[0;32mI (563) main_task: Returned from app_main()[0m
+[0;32mI (1923) APP_TASKS: Audio feature window ready: 806 values, ts=[709874 .. 1685874] us[0m
+[0;33mW (2023) BMI160_I2C: Read sensor data failed: ESP_ERR_INVALID_STATE[0m
+[0;32mI (2423) APP_TASKS: Audio feature window ready: 806 values, ts=[1205874 .. 2181874] us[0m
+[0;32mI (2923) APP_TASKS: Audio feature window ready: 806 values, ts=[1701891 .. 2677875] us[0m
+[0;32mI (3093) APP_TASKS: IMU feature window ready: 36 features, ts=2838860 us[0m
+[0;32mI (3413) APP_TASKS: Audio feature window ready: 806 values, ts=[2197889 .. 3173874] us[0m
+[0;33mW (3883) BMI160_I2C: Read sensor data failed: ESP_ERR_INVALID_STATE[0m
+[0;32mI (3913) APP_TASKS: Audio feature window ready: 806 values, ts=[2693887 .. 3669890] us[0m
+[0;32mI (4383) APP_TASKS: IMU feature window ready: 36 features, ts=4138857 us[0m
+[0;32mI (4403) APP_TASKS: Audio feature window ready: 806 values, ts=[3189891 .. 4165890] us[0m
+[0;33mW (4743) BMI160_I2C: Read sensor data failed: ESP_ERR_INVALID_STATE[0m
+[0;33mW (4803) BMI160_I2C: Read sensor data failed: ESP_ERR_INVALID_STATE[0m
+[0;33mW (4863) BMI160_I2C: Read sensor data failed: ESP_ERR_INVALID_STATE[0m
+[0;32mI (4903) APP_TASKS: Audio feature window ready: 806 values, ts=[3685890 .. 4661874] us[0m
+[0;32mI (5403) APP_TASKS: Audio feature window ready: 806 values, ts=[4181888 .. 5157875] us[0m
+[0;32mI (5733) APP_TASKS: IMU feature window ready: 36 features, ts=5478860 us[0m
+[0;33mW (5783) BMI160_I2C: Read sensor data failed: ESP_ERR_INVALID_STATE[0m
+[0;32mI (5893) APP_TASKS: Audio feature window ready: 806 values, ts=[4677889 .. 5653874] us[0m
+[0;33mW (5943) BMI160_I2C: Read sensor data failed: ESP_ERR_INVALID_STATE[0m
+[0;33mW (6203) BMI160_I2C: Read sensor data failed: ESP_ERR_INVALID_STATE[0m
+[0;33mW (6263) BMI160_I2C: Read sensor data failed: ESP_ERR_INVALID_STATE[0m
+[0;32mI (6393) APP_TASKS: Audio feature window ready: 806 values, ts=[5173887 .. 6149875] us[0m
+[0;33mW (6843) BMI160_I2C: Read sensor data failed: ESP_ERR_INVALID_STATE[0m
+[0;32mI (6883) APP_TASKS: Audio feature window ready: 806 values, ts=[5669890 .. 6645875] us[0m
+[0;32mI (7103) APP_TASKS: IMU feature window ready: 36 features, ts=6858850 us[0m
+[0;33mW (7143) BMI160_I2C: Read sensor data failed: ESP_ERR_INVALID_STATE[0m
+[0;32mI (7383) APP_TASKS: Audio feature window ready: 806 values, ts=[6165890 .. 7141874] us[0m
+[0;32mI (7883) APP_TASKS: Audio feature window ready: 806 values, ts=[6661890 .. 7637875] us[0m
+[0;32mI (8373) APP_TASKS: Audio feature window ready: 806 values, ts=[7157889 .. 8133875] us[0m
+[0;33mW (8383) BMI160_I2C: Read sensor data failed: ESP_ERR_INVALID_STATE[0m
+[0;32mI (8423) APP_TASKS: IMU feature window ready: 36 features, ts=8178860 us[0m
+[0;32mI (8873) APP_TASKS: Audio feature window ready: 806 values, ts=[7653887 .. 8629874] us[0m
+[0;32mI (9363) APP_TASKS: Audio feature window ready: 806 values, ts=[8149892 .. 9125875] us[0m
+[0;32mI (9703) APP_TASKS: IMU feature window ready: 36 features, ts=9458856 us[0m
+[0;32mI (9863) APP_TASKS: Audio feature window ready: 806 values, ts=[8645891 .. 9621874] us[0m
+[0;32mI (10363) APP_TASKS: Audio feature window ready: 806 values, ts=[9141888 .. 10117875] us[0m
+[0;33mW (10403) BMI160_I2C: Read sensor data failed: ESP_ERR_INVALID_STATE[0m
+[0;32mI (10853) APP_TASKS: Audio feature window ready: 806 values, ts=[9637885 .. 10613875] us[0m
+[0;32mI (11013) APP_TASKS: IMU feature window ready: 36 features, ts=10758854 us[0m
+[0;33mW (11323) BMI160_I2C: Read sensor data failed: ESP_ERR_INVALID_STATE[0m
+[0;32mI (11353) APP_TASKS: Audio feature window ready: 806 values, ts=[10133885 .. 11109886] us[0m

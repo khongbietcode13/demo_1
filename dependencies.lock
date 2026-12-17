@@ -16,6 +16,6 @@ dependencies:
 direct_dependencies:
 - espressif/esp-dsp
 - idf
-manifest_hash: d31c4d3194474d60dc6958c606c3b55be8ab9c410bf210c18847707a2f655002
+manifest_hash: acb56510805324f107f7c8d502171e5907ed4196d13483775510e84ad86c1969
 target: esp32s3
 version: 2.0.0

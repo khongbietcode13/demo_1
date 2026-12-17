@@ -1,6 +1,9 @@
 #include "audio_preprocess.h"
+
 #include <math.h>
 #include <string.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/semphr.h"
 #include "esp_log.h"
 #include "esp_dsp.h"
 
@@ -27,6 +30,16 @@ static const char *TAG = "AUDIO_DSP";
 #define HW_FAULT_CONSECUTIVE_HOPS        125               /* ~2 s liên tục */
 #define MEL_WEIGHT_POOL_SIZE             600
 
+/* Dùng chung bảng FFT ở mức tối đa của sdkconfig để tránh xung đột với nhánh IMU */
+#ifdef CONFIG_DSP_MAX_FFT_SIZE
+#define AUDIO_FFT_INIT_SIZE              CONFIG_DSP_MAX_FFT_SIZE
+#else
+#define AUDIO_FFT_INIT_SIZE              FRAME_SIZE
+#endif
+
+_Static_assert(AUDIO_FFT_INIT_SIZE >= FRAME_SIZE,
+               "CONFIG_DSP_MAX_FFT_SIZE must be >= 512 for Audio MFCC");
+
 typedef struct {
     uint16_t start_bin;
     uint16_t length;
@@ -42,15 +55,29 @@ __attribute__((aligned(16))) static float s_power_spec[FRAME_SIZE / 2 + 1];
 static mel_filter_t s_mel_filters[NUM_MEL_FILTERS];
 static float s_mel_weights[MEL_WEIGHT_POOL_SIZE];
 static float s_dct_matrix[NUM_MFCC][NUM_MEL_FILTERS];
-static float s_mfcc_window[NUM_FRAMES][NUM_MFCC];
 
+/* Bộ đệm vòng tích lũy khung (tách riêng khỏi snapshot đầu ra) */
+static float s_mfcc_hist[NUM_FRAMES][NUM_MFCC];
+static int64_t s_ts_hist[NUM_FRAMES];
+static int s_frame_head = 0;
+static int s_frame_filled = 0;
+static int s_since_emit = 0;
+
+/* Snapshot đã chốt và mutex tĩnh bảo vệ an toàn giữa 2 core */
+static audio_feature_window_t s_snapshot;
+static bool s_snapshot_valid = false;
+static bool s_snapshot_is_new = false;
+static StaticSemaphore_t s_mutex_buf;
+static SemaphoreHandle_t s_mutex = NULL;
+
+/* Trạng thái lọc DC / pre-emphasis / warm-up / lỗi mic */
 static float s_dc_offset = 0.0f;
 static bool s_dc_initialized = false;
 static float s_preemph_prev = 0.0f;
 static int s_warmup_left = WARMUP_HOPS;
 static int s_hw_fault_count = 0;
 static volatile bool s_mic_hw_fault = false;
-static int s_frame_count = 0;
+static bool s_verify_mode = false;
 static bool s_initialized = false;
 
 static inline float hz_to_mel(float hz)
@@ -146,11 +173,46 @@ static void init_dct_matrix(void)
     }
 }
 
+static void reset_stream_state(void)
+{
+    memset(s_ring_buf, 0, sizeof(s_ring_buf));
+    memset(s_fft_buf, 0, sizeof(s_fft_buf));
+    memset(s_mfcc_hist, 0, sizeof(s_mfcc_hist));
+    memset(s_ts_hist, 0, sizeof(s_ts_hist));
+
+    s_frame_head = 0;
+    s_frame_filled = 0;
+    s_since_emit = 0;
+
+    s_dc_offset = 0.0f;
+    s_preemph_prev = 0.0f;
+
+    if (s_verify_mode) {
+        s_warmup_left = 0;
+        s_dc_initialized = true; /* Giữ dcOffset = 0 khớp Python (dc_init=False) */
+    } else {
+        s_warmup_left = WARMUP_HOPS;
+        s_dc_initialized = false;
+    }
+}
+
+static void invalidate_snapshot_locked(void)
+{
+    s_snapshot_valid = false;
+    s_snapshot_is_new = false;
+}
+
 esp_err_t audio_preprocess_init(void)
 {
-    esp_err_t ret = dsps_fft2r_init_fc32(NULL, FRAME_SIZE);
+    if (s_mutex == NULL) {
+        s_mutex = xSemaphoreCreateMutexStatic(&s_mutex_buf);
+    }
+
+    /* Khởi tạo bảng FFT toàn cục kích thước CONFIG_DSP_MAX_FFT_SIZE để dùng chung với IMU */
+    esp_err_t ret = dsps_fft2r_init_fc32(NULL, AUDIO_FFT_INIT_SIZE);
     if (ret != ESP_OK) {
-        ESP_LOGE(TAG, "Khởi tạo FFT thất bại: %s", esp_err_to_name(ret));
+        ESP_LOGE(TAG, "Khởi tạo FFT (%d) thất bại: %s",
+                 AUDIO_FFT_INIT_SIZE, esp_err_to_name(ret));
         return ret;
     }
 
@@ -158,25 +220,42 @@ esp_err_t audio_preprocess_init(void)
     init_mel_filterbank();
     init_dct_matrix();
 
-    memset(s_ring_buf, 0, sizeof(s_ring_buf));
-    memset(s_fft_buf, 0, sizeof(s_fft_buf));
-    memset(s_mfcc_window, 0, sizeof(s_mfcc_window));
-
-    s_dc_offset = 0.0f;
-    s_dc_initialized = false;
-    s_preemph_prev = 0.0f;
-    s_warmup_left = WARMUP_HOPS;
+    xSemaphoreTake(s_mutex, portMAX_DELAY);
+    reset_stream_state();
+    invalidate_snapshot_locked();
     s_hw_fault_count = 0;
     s_mic_hw_fault = false;
-    s_frame_count = 0;
     s_initialized = true;
+    xSemaphoreGive(s_mutex);
 
-    ESP_LOGI(TAG, "Khởi tạo Audio DSP thành công (16kHz, %dx%d MFCC, khớp FINAL3)",
-             NUM_FRAMES, NUM_MFCC);
+    ESP_LOGI(TAG,
+             "Khởi tạo Audio DSP thành công (16kHz, %dx%d MFCC, fft_init=%d, verify=%d)",
+             NUM_FRAMES, NUM_MFCC, AUDIO_FFT_INIT_SIZE, s_verify_mode ? 1 : 0);
     return ESP_OK;
 }
 
-static void compute_single_frame_mfcc(const float *frame, float *mfcc_out)
+void audio_preprocess_set_verify_mode(bool enable)
+{
+    if (s_mutex != NULL) {
+        xSemaphoreTake(s_mutex, portMAX_DELAY);
+    }
+
+    s_verify_mode = enable;
+    if (s_initialized) {
+        reset_stream_state();
+        invalidate_snapshot_locked();
+        s_hw_fault_count = 0;
+        s_mic_hw_fault = false;
+    }
+
+    if (s_mutex != NULL) {
+        xSemaphoreGive(s_mutex);
+    }
+
+    ESP_LOGI(TAG, "Audio DSP verify mode: %s", enable ? "ON" : "OFF");
+}
+
+static esp_err_t compute_single_frame_mfcc(const float *frame, float *mfcc_out)
 {
     /* 1. Nhân cửa sổ Hamming đối xứng và chuẩn bị mảng phức cho FFT */
     for (int i = 0; i < FRAME_SIZE; i++) {
@@ -184,9 +263,18 @@ static void compute_single_frame_mfcc(const float *frame, float *mfcc_out)
         s_fft_buf[2 * i + 1] = 0.0f;
     }
 
-    /* 2. Biến đổi FFT 512 điểm (SIMD esp-dsp, không scale - khớp ArduinoFFT) */
-    dsps_fft2r_fc32(s_fft_buf, FRAME_SIZE);
-    dsps_bit_rev_fc32(s_fft_buf, FRAME_SIZE);
+    /* 2. Biến đổi FFT 512 điểm (SIMD esp-dsp) và kiểm tra mã lỗi */
+    esp_err_t ret = dsps_fft2r_fc32(s_fft_buf, FRAME_SIZE);
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "dsps_fft2r_fc32 failed: %s", esp_err_to_name(ret));
+        return ret;
+    }
+
+    ret = dsps_bit_rev_fc32(s_fft_buf, FRAME_SIZE);
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "dsps_bit_rev_fc32 failed: %s", esp_err_to_name(ret));
+        return ret;
+    }
 
     /* 3. Phổ công suất = |X[k]|^2, KHÔNG chia FRAME_SIZE (khớp FINAL3) */
     const int n_fft_bins = FRAME_SIZE / 2 + 1;
@@ -202,33 +290,42 @@ static void compute_single_frame_mfcc(const float *frame, float *mfcc_out)
         float energy = 0.0f;
         const mel_filter_t *f = &s_mel_filters[m];
         if (f->length > 0) {
-            dsps_dotprod_f32(&s_power_spec[f->start_bin],
-                             &s_mel_weights[f->weight_offset],
-                             &energy,
-                             f->length);
+            ret = dsps_dotprod_f32(&s_power_spec[f->start_bin],
+                                   &s_mel_weights[f->weight_offset],
+                                   &energy,
+                                   f->length);
+            if (ret != ESP_OK) {
+                return ret;
+            }
         }
         log_mel[m] = logf(energy + LOG_EPS);
     }
 
     /* 5. Biến đổi DCT-II không chuẩn hóa trích xuất 13 hệ số MFCC */
     for (int c = 0; c < NUM_MFCC; c++) {
-        dsps_dotprod_f32(log_mel, s_dct_matrix[c], &mfcc_out[c], NUM_MEL_FILTERS);
+        ret = dsps_dotprod_f32(log_mel, s_dct_matrix[c], &mfcc_out[c], NUM_MEL_FILTERS);
+        if (ret != ESP_OK) {
+            return ret;
+        }
     }
+
+    return ESP_OK;
 }
 
 audio_status_t audio_preprocess_push_samples(const int32_t *raw_samples,
                                              size_t num_samples,
+                                             int64_t timestamp_us,
                                              bool *window_ready)
 {
     if (window_ready != NULL) {
         *window_ready = false;
     }
 
-    if (!s_initialized || raw_samples == NULL || num_samples != HOP_SIZE) {
+    if (!s_initialized || s_mutex == NULL || raw_samples == NULL || num_samples != HOP_SIZE) {
         return AUDIO_ERR_INVALID_ARG;
     }
 
-    /* Khởi tạo dcOffset từ trung bình hop đầu để tránh quá độ dài */
+    /* Khởi tạo dcOffset từ trung bình hop đầu (bỏ qua khi VERIFY_MODE) */
     if (!s_dc_initialized) {
         double sum = 0.0;
         for (size_t i = 0; i < HOP_SIZE; i++) {
@@ -258,46 +355,85 @@ audio_status_t audio_preprocess_push_samples(const int32_t *raw_samples,
         energy_sum += sample_no_dc * sample_no_dc;
     }
 
-    /* Giám sát lỗi phần cứng mic (mất tín hiệu / đứt dây ~2 s liên tục) */
-    float avg_energy = energy_sum / (float)HOP_SIZE;
-    if (avg_energy < HW_FAULT_NORM_ENERGY_THRESHOLD) {
-        if (s_hw_fault_count < HW_FAULT_CONSECUTIVE_HOPS) {
-            s_hw_fault_count++;
+    /* Giám sát lỗi phần cứng mic (bỏ qua khi chạy VERIFY_MODE) */
+    if (!s_verify_mode) {
+        float avg_energy = energy_sum / (float)HOP_SIZE;
+        if (avg_energy < HW_FAULT_NORM_ENERGY_THRESHOLD) {
+            if (s_hw_fault_count < HW_FAULT_CONSECUTIVE_HOPS) {
+                s_hw_fault_count++;
+            }
+            if (s_hw_fault_count >= HW_FAULT_CONSECUTIVE_HOPS && !s_mic_hw_fault) {
+                s_mic_hw_fault = true;
+                ESP_LOGW(TAG, "Mic mất tín hiệu hoặc đứt dây (avg_energy=%.3e)", avg_energy);
+
+                xSemaphoreTake(s_mutex, portMAX_DELAY);
+                reset_stream_state();
+                invalidate_snapshot_locked();
+                xSemaphoreGive(s_mutex);
+            }
+            if (s_mic_hw_fault) {
+                return AUDIO_ERR_MIC_DISCONNECTED;
+            }
+        } else {
+            if (s_mic_hw_fault) {
+                ESP_LOGI(TAG, "Tín hiệu mic đã phục hồi -> reset buffer và warm-up lại");
+                s_hw_fault_count = 0;
+                s_mic_hw_fault = false;
+
+                xSemaphoreTake(s_mutex, portMAX_DELAY);
+                reset_stream_state();
+                invalidate_snapshot_locked();
+                xSemaphoreGive(s_mutex);
+                return AUDIO_OK;
+            }
+            s_hw_fault_count = 0;
         }
-        if (s_hw_fault_count >= HW_FAULT_CONSECUTIVE_HOPS && !s_mic_hw_fault) {
-            s_mic_hw_fault = true;
-            ESP_LOGW(TAG, "Mic mất tín hiệu hoặc đứt dây (avg_energy=%.3e)", avg_energy);
-        }
-    } else {
-        if (s_mic_hw_fault) {
-            ESP_LOGI(TAG, "Tín hiệu mic đã phục hồi");
-        }
-        s_hw_fault_count = 0;
-        s_mic_hw_fault = false;
     }
 
     /* Bỏ WARMUP_HOPS hop đầu để bộ lọc DC ổn định */
     if (s_warmup_left > 0) {
         s_warmup_left--;
-        return s_mic_hw_fault ? AUDIO_ERR_MIC_DISCONNECTED : AUDIO_OK;
+        return AUDIO_OK;
     }
 
-    /* Chống tràn mảng nếu caller chưa tiêu thụ cửa sổ trước đó */
-    if (s_frame_count >= NUM_FRAMES) {
-        memmove(s_mfcc_window[0],
-                s_mfcc_window[1],
-                (NUM_FRAMES - 1) * NUM_MFCC * sizeof(float));
-        s_frame_count = NUM_FRAMES - 1;
+    /* Tính MFCC vào vị trí head của bộ đệm vòng */
+    esp_err_t dsp_ret = compute_single_frame_mfcc(s_ring_buf, s_mfcc_hist[s_frame_head]);
+    if (dsp_ret != ESP_OK) {
+        return AUDIO_ERR_DSP_FAIL;
     }
 
-    compute_single_frame_mfcc(s_ring_buf, s_mfcc_window[s_frame_count]);
-    s_frame_count++;
+    s_ts_hist[s_frame_head] = timestamp_us;
+    s_frame_head = (s_frame_head + 1) % NUM_FRAMES;
+    if (s_frame_filled < NUM_FRAMES) {
+        s_frame_filled++;
+    }
+    s_since_emit++;
 
-    if (s_frame_count >= NUM_FRAMES && window_ready != NULL) {
-        *window_ready = true;
+    /*
+     * Đủ 62 khung và qua đúng SLIDE_STEP (31) khung từ lần phát trước:
+     * chốt 1 bản chụp mới vào s_snapshot (cũ -> mới) kèm timestamp.
+     * Lần đầu phát ở khung 62, các lần sau mỗi 31 khung (93, 124, ...).
+     */
+    if (s_frame_filled == NUM_FRAMES && s_since_emit >= SLIDE_STEP) {
+        s_since_emit = 0;
+
+        xSemaphoreTake(s_mutex, portMAX_DELAY);
+        for (int r = 0; r < NUM_FRAMES; r++) {
+            int src_idx = (s_frame_head + r) % NUM_FRAMES;
+            memcpy(s_snapshot.mfcc[r], s_mfcc_hist[src_idx], NUM_MFCC * sizeof(float));
+        }
+        s_snapshot.timestamp_start_us = s_ts_hist[s_frame_head];
+        s_snapshot.timestamp_end_us = s_ts_hist[(s_frame_head + NUM_FRAMES - 1) % NUM_FRAMES];
+        s_snapshot_valid = true;
+        s_snapshot_is_new = true;
+        xSemaphoreGive(s_mutex);
+
+        if (window_ready != NULL) {
+            *window_ready = true;
+        }
     }
 
-    return s_mic_hw_fault ? AUDIO_ERR_MIC_DISCONNECTED : AUDIO_OK;
+    return AUDIO_OK;
 }
 
 bool audio_preprocess_is_hw_faulted(void)
@@ -305,38 +441,41 @@ bool audio_preprocess_is_hw_faulted(void)
     return s_mic_hw_fault;
 }
 
-void audio_preprocess_get_features(float *mfcc_out, size_t output_length)
+bool audio_preprocess_get_latest_window(audio_feature_window_t *out_window)
 {
-    const size_t required = NUM_FRAMES * NUM_MFCC;
-    if (!s_initialized || mfcc_out == NULL ||
-        output_length < required || s_frame_count < NUM_FRAMES) {
-        return;
+    if (!s_initialized || s_mutex == NULL || out_window == NULL) {
+        return false;
     }
 
-    memcpy(mfcc_out, s_mfcc_window, required * sizeof(float));
-    memmove(s_mfcc_window[0],
-            s_mfcc_window[SLIDE_STEP],
-            (NUM_FRAMES - SLIDE_STEP) * NUM_MFCC * sizeof(float));
-    s_frame_count = NUM_FRAMES - SLIDE_STEP;
+    bool got = false;
+    xSemaphoreTake(s_mutex, portMAX_DELAY);
+    if (s_snapshot_valid && s_snapshot_is_new) {
+        memcpy(out_window, &s_snapshot, sizeof(*out_window));
+        s_snapshot_is_new = false;
+        got = true;
+    }
+    xSemaphoreGive(s_mutex);
+
+    return got;
 }
 
-void audio_preprocess_quantize(int8_t *mfcc_out,
-                               const float mfcc_mean[AUDIO_NUM_MFCC],
-                               const float mfcc_std[AUDIO_NUM_MFCC],
-                               float input_scale,
-                               int32_t input_zero_point)
+esp_err_t audio_preprocess_quantize_window(const audio_feature_window_t *window,
+                                           int8_t *mfcc_out,
+                                           const float mfcc_mean[AUDIO_NUM_MFCC],
+                                           const float mfcc_std[AUDIO_NUM_MFCC],
+                                           float input_scale,
+                                           int32_t input_zero_point)
 {
-    if (!s_initialized || mfcc_out == NULL ||
+    if (window == NULL || mfcc_out == NULL ||
         mfcc_mean == NULL || mfcc_std == NULL ||
-        s_frame_count < NUM_FRAMES || input_scale <= 0.0f) {
-        return;
+        input_scale <= 0.0f) {
+        return ESP_ERR_INVALID_ARG;
     }
 
-    /* Chuẩn hóa từng hệ số MFCC theo thống kê tập train rồi lượng tử hóa int8 [-128, 127] */
     for (int f = 0; f < NUM_FRAMES; f++) {
         for (int c = 0; c < NUM_MFCC; c++) {
             float std_c = (fabsf(mfcc_std[c]) < 1e-6f) ? 1.0f : mfcc_std[c];
-            float norm_val = (s_mfcc_window[f][c] - mfcc_mean[c]) / std_c;
+            float norm_val = (window->mfcc[f][c] - mfcc_mean[c]) / std_c;
             long q_val = lroundf(norm_val / input_scale + (float)input_zero_point);
 
             if (q_val > 127) {
@@ -349,9 +488,56 @@ void audio_preprocess_quantize(int8_t *mfcc_out,
         }
     }
 
-    /* Trượt cửa sổ 31 khung (~0.5 giây) cho lần suy luận tiếp theo */
-    memmove(s_mfcc_window[0],
-            s_mfcc_window[SLIDE_STEP],
-            (NUM_FRAMES - SLIDE_STEP) * NUM_MFCC * sizeof(float));
-    s_frame_count = NUM_FRAMES - SLIDE_STEP;
+    return ESP_OK;
+}
+
+esp_err_t audio_preprocess_get_features(float *mfcc_out, size_t output_length)
+{
+    if (!s_initialized || s_mutex == NULL) {
+        return ESP_ERR_INVALID_STATE;
+    }
+
+    const size_t required = NUM_FRAMES * NUM_MFCC;
+    if (mfcc_out == NULL || output_length < required) {
+        return ESP_ERR_INVALID_ARG;
+    }
+
+    esp_err_t ret = ESP_ERR_INVALID_STATE;
+    xSemaphoreTake(s_mutex, portMAX_DELAY);
+    if (s_snapshot_valid) {
+        memcpy(mfcc_out, s_snapshot.mfcc, required * sizeof(float));
+        ret = ESP_OK;
+    }
+    xSemaphoreGive(s_mutex);
+
+    return ret;
+}
+
+esp_err_t audio_preprocess_quantize(int8_t *mfcc_out,
+                                    const float mfcc_mean[AUDIO_NUM_MFCC],
+                                    const float mfcc_std[AUDIO_NUM_MFCC],
+                                    float input_scale,
+                                    int32_t input_zero_point)
+{
+    if (!s_initialized || s_mutex == NULL) {
+        return ESP_ERR_INVALID_STATE;
+    }
+
+    if (mfcc_out == NULL || mfcc_mean == NULL || mfcc_std == NULL || input_scale <= 0.0f) {
+        return ESP_ERR_INVALID_ARG;
+    }
+
+    esp_err_t ret = ESP_ERR_INVALID_STATE;
+    xSemaphoreTake(s_mutex, portMAX_DELAY);
+    if (s_snapshot_valid) {
+        ret = audio_preprocess_quantize_window(&s_snapshot,
+                                               mfcc_out,
+                                               mfcc_mean,
+                                               mfcc_std,
+                                               input_scale,
+                                               input_zero_point);
+    }
+    xSemaphoreGive(s_mutex);
+
+    return ret;
 }

@@ -1,5 +1,5 @@
 idf_component_register(
     SRCS "audio_preprocess.c"
     INCLUDE_DIRS "."
-    REQUIRES esp_timer esp-dsp log
+    REQUIRES esp-dsp freertos log
 )

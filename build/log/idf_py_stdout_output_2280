@@ -1,0 +1,364 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x28 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2810,len:0x1564
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xd24
+load:0x403cb700,len:0x2ed4
+entry 0x403c8928
+[0;32mI (27) boot: ESP-IDF v5.4.4-dirty 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 17 2026 11:40:42[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (28) boot: chip revision: v0.2[0m
+[0;32mI (30) boot: efuse block revision: v1.3[0m
+[0;32mI (34) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (38) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (42) boot.esp32s3: SPI Flash Size : 2MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (50) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (59) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (65) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (72) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (78) boot: End of partition table[0m
+[0;32mI (82) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=11d1ch ( 72988) map[0m
+[0;32mI (102) esp_image: segment 1: paddr=00021d44 vaddr=3fc93f00 size=02f60h ( 12128) load[0m
+[0;32mI (105) esp_image: segment 2: paddr=00024cac vaddr=40374000 size=0b36ch ( 45932) load[0m
+[0;32mI (116) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=1ef4ch (126796) map[0m
+[0;32mI (139) esp_image: segment 4: paddr=0004ef74 vaddr=4037f36c size=04aa0h ( 19104) load[0m
+[0;32mI (143) esp_image: segment 5: paddr=00053a1c vaddr=50000000 size=0001ch (    28) load[0m
+[0;32mI (149) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (150) boot: Disabling RNG early entropy source...[0m
+[0;32mI (164) cpu_start: Multicore app[0m
+[0;32mI (172) cpu_start: GPIO 44 and 43 are used as console UART I/O pins[0m
+[0;32mI (173) cpu_start: Pro cpu start user code[0m
+[0;32mI (173) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (175) app_init: Application information:[0m
+[0;32mI (179) app_init: Project name:     demo_1[0m
+[0;32mI (182) app_init: App version:      d740646-dirty[0m
+[0;32mI (187) app_init: Compile time:     Dec 17 2026 17:40:12[0m
+[0;32mI (192) app_init: ELF file SHA256:  78860ecc9...[0m
+[0;32mI (196) app_init: ESP-IDF:          v5.4.4-dirty[0m
+[0;32mI (200) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (204) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (208) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (212) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (218) heap_init: At 3FC9F060 len 0004A6B0 (297 KiB): RAM[0m
+[0;32mI (224) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (229) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (234) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (240) spi_flash: detected chip: boya[0m
+[0;32mI (243) spi_flash: flash io: dio[0m
+[0;33mW (246) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (258) i2s(legacy): legacy i2s driver is deprecated, please migrate to use driver/i2s_std.h, driver/i2s_pdm.h or driver/i2s_tdm.h[0m
+[0;32mI (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (283) main_task: Started on CPU0[0m
+[0;32mI (293) main_task: Calling app_main()[0m
+[0;32mI (293) MAIN_PRINT: Starting sensor processing & debug print in main[0m
+[0;32mI (303) AUDIO_DSP: Khởi tạo Audio DSP thành công (16kHz, 62x13 MFCC, fft_init=4096, verify=0)[0m
+[0;32mI (303) DATA_BUFFER: Buffers initialized: IMU queue=32, audio=8384 bytes[0m
+[0;32mI (313) MIC_INMP441: MIC reader task started[0m
+[0;32mI (313) MIC_INMP441: I2S microphone started: 16 kHz, raw 32-bit blocks of 256 samples[0m
+[0;32mI (323) SENSOR_HUB: Microphone task started[0m
+[0;32mI (323) BMI160_I2C: ========== BMI160 INITIALIZATION ==========[0m
+[0;32mI (333) BMI160_I2C: I2C bus created: SDA=8, SCL=9, FREQ=400000[0m
+[0;32mI (333) BMI160_I2C: Checking I2C address 0x68...[0m
+[0;32mI (343) BMI160_I2C: Address=0x68, CHIP_ID=0xD1[0m
+[0;32mI (343) BMI160_I2C: BMI160 detected successfully at 0x68[0m
+[0;32mI (353) BMI160_I2C: Sending soft reset...[0m
+[0;32mI (353) BMI160_I2C: Write SOFT_RESET OK[0m
+[0;32mI (383) BMI160_I2C: Enabling accelerometer...[0m
+[0;32mI (383) BMI160_I2C: Write ACCEL_NORMAL OK[0m
+[0;32mI (403) BMI160_I2C: Enabling gyroscope...[0m
+[0;32mI (403) BMI160_I2C: Write GYRO_NORMAL OK[0m
+[0;33mW (453) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (473) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (483) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;32mI (503) BMI160_I2C: Configuring accelerometer...[0m
+[0;32mI (503) BMI160_I2C: Write ACC_CONF OK[0m
+[0;32mI (503) BMI160_I2C: Write ACC_RANGE OK[0m
+[0;32mI (503) BMI160_I2C: Configuring gyroscope...[0m
+[0;32mI (503) BMI160_I2C: Write GYR_CONF OK[0m
+[0;33mW (503) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;32mI (503) BMI160_I2C: Write GYR_RANGE OK[0m
+[0;32mI (513) BMI160_I2C: ========== BMI160 INIT SUCCESS ==========[0m
+[0;33mW (523) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;32mI (523) BMI160_I2C: BMI160 reader task started[0m
+[0;32mI (523) BMI160_I2C: BMI160 task created successfully[0m
+[0;32mI (533) SENSOR_HUB: BMI160 task started[0m
+[0;33mW (533) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;32mI (543) SENSOR_HUB: All sensor tasks started[0m
+[0;32mI (553) MAIN_PRINT: System ready, printing preprocessed IMU & Audio values...[0m
+[0;33mW (553) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[711727 .. 1687727] us) ===
+MFCC[00]: -246.6630 -45.0836 -4.6356 -3.7593 -0.4639 -0.4645 0.1244 -0.1966 -0.0676 -0.2252 -0.0012 -0.1193 -0.0974
+MFCC[01]: -8.2275 -52.1998 -8.1826 -7.7834 -3.0504 -2.7663 -1.5374 -1.6253 -1.1875 -1.1984 -0.7934 -0.8044 -0.6519
+MFCC[02]: -24.8377 -53.4133 -9.2903 -8.7352 -3.8789 -3.4815 -2.1574 -2.1615 -1.6514 -1.5987 -1.1384 -1.1008 -0.9059
+MFCC[03]: -251.9954 -43.7901 -2.7582 -1.5439 0.7866 1.1065 1.2657 1.0567 1.0021 0.8821 1.0074 0.8775 0.8169
+MFCC[04]: -237.8329 -57.1985 -7.8582 5.1887 -0.0432 4.8065 -0.3755 2.5332 -0.6893 1.6895 -0.2291 1.4698 -0.0827
+MFCC[05]: -233.7074 -33.6348 -13.2261 -2.5753 -1.8533 -1.0812 0.5171 -0.7040 0.5889 -0.3899 0.5624 -0.0173 0.3676
+MFCC[06]: -250.8961 -39.8824 -9.3457 0.9968 -3.3859 2.4756 -1.5401 1.7618 -1.0623 1.2023 -0.5884 0.9742 -0.4483
+MFCC[07]: -254.9873 -37.1762 -8.8440 -1.7000 -1.5539 0.2476 -0.2009 0.1427 -0.1400 0.0132 0.0244 0.0580 -0.0275
+MFCC[08]: -220.2024 -38.9879 -10.2537 -7.3977 -0.2076 -3.5873 0.4862 -1.6476 -0.2061 -0.7888 -0.2886 -0.3319 -0.2911
+MFCC[09]: -135.9613 -56.1483 -9.1334 -7.0937 -3.9377 -2.6683 -1.9679 -1.6842 -1.4387 -1.2781 -0.9549 -0.8801 -0.7665
+MFCC[10]: -233.7888 -60.3842 -4.6987 0.7495 0.7940 1.5047 0.3089 0.3848 -0.1426 0.0592 0.0168 0.0928 -0.0483
+MFCC[11]: -259.6220 -51.6770 -3.5338 4.5538 -0.3140 2.4885 -1.0944 0.8703 -0.9560 0.5560 -0.4194 0.4751 -0.3673
+MFCC[12]: -195.1850 -48.4430 -7.0570 -6.9963 -1.7827 -2.1536 -0.7555 -1.1068 -0.6704 -0.8097 -0.4457 -0.5279 -0.4097
+MFCC[13]: -142.4719 -50.2759 -8.8903 -8.8718 -3.0037 -3.4078 -1.6851 -1.9537 -1.3549 -1.3983 -0.9218 -0.9333 -0.7394
+MFCC[14]: -261.2809 -42.4344 -3.0556 -3.0254 0.2978 -0.2572 0.3598 -0.1474 0.0091 -0.2073 0.0333 -0.1112 -0.0850
+MFCC[15]: -264.1964 -41.2572 -2.6260 -3.4336 0.7365 -0.4695 0.4992 -0.2157 0.0489 -0.2321 0.0475 -0.1231 -0.0777
+[0;33mW (2053) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[16]: -261.8256 -38.5460 -2.6403 -7.2855 2.9003 -2.2623 0.9831 -0.3718 -0.1235 -0.1330 -0.0539 -0.1321 -0.0625
+[0;33mW (2093) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[17]: -270.0048 -37.2751 -1.7868 -6.8128 3.3249 -2.1119 1.1131 -0.2980 -0.0848 -0.0645 0.0010 -0.0734 -0.0013W (2103) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+
+[0;33mW (2123) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[18]:W (2123) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+ -251.6557 -40.2826 -3.8708 -8.0539 2.2916 -2.5524 0.7670 -0.4997 -0.1905 -0.1905 -0.0813 -0.1506 -0.0714
+MFCC[19]: -226.0580 -36.7701 -5.8804 -15.3064 6.6728 -7.7280 0.8832 0.1284 -3.0806 1.3138 -1.3400 -0.7272 0.6099
+MFCC[20]: -221.0423 -38.3591 -14.4439 -1.6157 -5.3705 0.6113 -2.6246 0.4973 -1.7676 0.2395 -1.1330 0.2108 -0.8676
+MFCC[21]: -42.8352 -51.0339 -8.6709 -7.6008 -3.1224 -2.7293 -1.5531 -1.6120 -1.1928 -1.1923 -0.7965 -0.8004 -0.6535
+MFCC[22]: -59.2160 -52.2380 -9.7343 -8.5226 -3.9148 -3.4087 -2.1383 -2.1133 -1.6192 -1.5514 -1.0984 -1.0570 -0.8690
+MFCC[23]: -126.4755 -51.8478 -9.3069 -8.1706 -3.5931 -3.1311 -1.8900 -1.8965 -1.4301 -1.3903 -0.9604 -0.9366 -0.7650
+[0;33mW (2133) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[24]:W (2203) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+ -233.7225 -55.4239 -7.4060 1.8563 -1.3307 2.4311 -0.6022 1.3456 -0.5305 0.7986 -0.2117 0.6231 -0.1806W (2203) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+
+[0;33mW (2223) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[25]:W (2223) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+ -28.9461 -51.6858 -9.0995 -7.7451 -3.4745 -2.8872 -1.7758 -1.7547 -1.3468 -1.3058 -0.9079 -0.8881 -0.7361W (2233) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+
+[0;33mW (2253) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[26]: -119.5182 -52.5152 -9.7802 -8.2658 -3.9405 -3.2341 -2.0675 -1.9705 -1.5127 -1.4216 -0.9891 -0.9394 -0.7605
+[0;33mW (2263) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[27]: -192.3129 -46.8437 -7.6043 -6.7876 -1.6757 -2.0872 -0.6046 -1.0023 -0.5314 -0.6861 -0.3186 -0.4059 -0.2893
+[0;33mW (2283) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[28]: -139.9750 -48.3633 -9.3673 -8.8449 -2.7637 -3.4879 -1.5271 -1.9383 -1.2742 -1.3579 -0.8712 -0.8895 -0.6945
+MFCC[29]: -129.5612 -55.0129 -9.3842 -7.1890 -4.0247 -2.7273 -2.0357 -1.7371 -1.4943 -1.3256 -1.0023 -0.9204 -0.8056
+MFCC[30]: -136.0069 -51.4002 -8.8912 -7.8385 -3.3143 -2.9077 -1.7085 -1.7534 -1.3183 -1.3057 -0.8980 -0.8928 -0.7367
+MFCC[31]: -10.0551 -51.0365 -8.6791 -7.6057 -3.1273 -2.7327 -1.5565 -1.6144 -1.1942 -1.1923 -0.7958 -0.7999 -0.6527
+[0;33mW (2293) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (2333) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[32]:W (2343) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+ -26.5025 -52.2423 -9.7404 -8.5196 -3.9181 -3.4075 -2.1389 -2.1122 -1.6190 -1.5512 -1.0990 -1.0571 -0.8691W (2353) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+
+[0;33mW (2363) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[33]: -102.6562 -52.7882 -9.6677 -7.6658 -3.9435 -2.9289 -2.0133 -1.8183 -1.4736 -1.3498 -0.9743 -0.9104 -0.7663
+MFCC[34]: -230.6847 -37.0232 -11.9916 -0.4791 -3.2300 1.6710 -0.7868 1.5064 -0.1679 1.1971 0.2658 1.1012 0.3459
+MFCC[35]: -230.9744 -58.5283 -6.7638 2.8717 0.4325 3.3647 0.4634 1.8109 0.1561 1.1722 0.3925 1.0125 0.3685
+MFCC[36]: -242.4973 -33.4672 -13.4125 -0.1514 -3.4859 1.1802 -0.9657 0.8395 -0.4044 0.5300 -0.0312 0.4704 0.0228
+MFCC[37]: -254.6994 -35.3381 -9.9946 -2.1251 -1.2016 -0.2737 0.2907 -0.1314 0.2264 -0.0978 0.2794 0.0561 0.1517
+MFCC[38]: -256.3898 -49.0714 0.7887 -2.7080 1.0421 0.0900 0.7018 0.1001 0.2749 0.0248 0.2809 0.1027 0.1300
+MFCC[39]: -295.7620 -36.1351 4.6016 -0.7250 1.3452 -0.0601 0.4304 -0.0697 0.1688 -0.0271 0.2246 0.0569 0.0703
+[0;33mW (2373) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (2443) BMI160_I2C: Read sensor data failed: ESP_ERR_INVALID_STATE[0m
+[0;33mW (2443) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[40]: -241.6488 -36.5764 -4.6856 -12.8314 5.9900 -5.8465 1.3128 0.0964 -1.7019 0.9519 -0.6965 -0.2286 0.3867W (2453) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+
+[0;33mW (2473) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[41]:W (2483) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+ -153.4455 -52.8138 -9.0977 -6.2985 -3.5900 -2.1241 -1.6611 -1.3086 -1.1924 -1.0136 -0.7664 -0.6863 -0.6220W (2483) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+
+[0;33mW (2503) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[42]:W (2503) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+ -163.0029 -53.5946 -9.3186 -6.5978 -3.7276 -2.2495 -1.7081 -1.3367 -1.1560 -0.9450 -0.6585 -0.5796 -0.4966
+[0;33mW (2523) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[43]: -147.0954 -55.3176 -9.4097 -7.0726 -4.0335 -2.6646 -2.0177 -1.6891 -1.4728 -1.2984 -0.9944 -0.9068 -0.7984
+MFCC[44]: -125.1351 -47.7589 -9.6262 -8.5855 -2.8011 -3.4199 -1.5084 -1.9242 -1.2596 -1.3509 -0.8655 -0.8910 -0.6986W (2533) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+
+[0;33mW (2553) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[45]: -246.5534 -61.7375 2.9403 -0.0880 2.3650 0.2966 0.4420 -0.3012 -0.0432 -0.2085 0.1140 -0.0620 -0.0286
+MFCC[46]: -252.3953 -46.0373 -2.4925 -3.6038 0.1745 -0.3700 0.3025 -0.1874 -0.0195 -0.2330 0.0249 -0.1255 -0.0892
+MFCC[47]: -258.4106 -41.8261 -2.4414 -5.4137 1.3460 -1.1587 0.6115 -0.3312 0.0252 -0.2902 -0.0222 -0.2095 -0.1447
+[0;33mW (2563) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (2593) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (2603) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (2603) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (2613) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (2623) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (2623) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[48]: -243.7646 -34.7561W (2633) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+[0;33mW (2643) BMI160_I2C: Sample queue full, dropping sample[0m
+ -5.1315 -15.1839 8.2539 -8.0416 1.5774 0.7264 -3.4089 2.1475 -1.4461 -0.6218 1.1017
+[0;33mW (2643) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[49]: -232.0162 -43.2359 -11.5513 -0.5494 -4.8324W (2663) BMI160_I2C: Sample queue full, dropping sample
+[0;33mW (2663) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+ 1.5992 -2.4522 1.2142 -1.7275 0.7753 -1.1451 0.6101 -0.9122
+[0;33mW (2683) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (2683) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[50]: -226.2423 -58.3943 -7.4636 0.1200 -1.1930 1.3713 -0.4756 0.5851 -0.5024 0.1853 -0.2658 0.1147 -0.2766
+MFCC[51]: -158.6322 -54.4714 -8.5588 -6.2907 -3.4014 -2.0936 -1.5423 -1.2658 -1.1082 -0.9661 -0.6972 -0.6422 -0.5680
+MFCC[52]: -174.3667 -54.9953 -9.0519 -6.6900 -3.7116 -2.3410 -1.7347 -1.4136 -1.2151 -1.0449 -0.7562 -0.6882 -0.5963
+MFCC[53]: -241.5924 -56.7749 -7.8479 4.0659 -0.9561 3.4954 -1.2079 1.4931 -1.3446 0.8149 -0.8325 0.6671 -0.6628
+MFCC[54]: -295.6585 -35.9785 4.0086 -0.8389 1.1981 -0.1671 0.3030 -0.1921 0.0406 -0.1475 0.1064 -0.0531 -0.0359
+MFCC[55]: -138.8322 -53.4991 -9.5864 -6.5483 -3.9476 -2.3336 -1.9004 -1.4681 -1.3557 -1.1283 -0.8784 -0.7695 -0.7002
+[0;33mW (2693) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (2753) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (2753) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (2763) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (2763) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (2773) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (2783) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (2783) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (2793) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (2793) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (2803) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (2803) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (2813) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (2823) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (2823) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[56]:W (2833) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+[0;33mW (2843) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (2843) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+ -215.1965 -47.6569 -8.6982 -4.7369 -2.7146 -1.0972 -0.9919 -0.5923 -0.6811 -0.5281 -0.4350 -0.3868 -0.3923
+MFCC[57]: -254.3131 -34.2213 -13.1814 0.8055 -4.5702 2.0753 -2.2522 1.4322 -1.5959 0.9209 -1.0285 0.7229 -0.8184
+MFCC[58]: -224.0990 -42.1127 -10.7223 -4.0489 -2.9657 -0.9487 -1.0575 -0.5449 -0.7285 -0.5088 -0.4169 -0.3153 -0.3668
+MFCC[59]: -133.6527 -51.6044 -9.0582 -7.9734 -3.4188 -2.9874 -1.7671 -1.7947 -1.3450 -1.3205 -0.9029 -0.8898 -0.7276
+MFCC[60]: -136.6733 -52.7281 -9.3208 -6.9917 -3.7365 -2.5294 -1.8240 -1.5706 -1.3309 -1.1913 -0.8754 -0.8113 -0.7048
+MFCC[61]: -150.4742 -52.8111 -9.1355 -6.3928 -3.5973 -2.1561 -1.6584 -1.3136 -1.1686 -0.9828 -0.7188 -0.6462 -0.5750
+[0;33mW (2853) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (2913) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (2913) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+
+=== AUDIO MFCC READY (62x13=806 values, ts=[1207727 .. 3015727] us) ===
+MFCC[00]: -10.0551 -51.0365 -8.6791 -7.6057 -3.1273 -2.7327 -1.5565 -1.6144 -1.1942 -1.1923 -0.7958 -0.7999 -0.6527
+MFCC[01]: -26.5025 -52.2423 -9.7404 -8.5196 -3.9181 -3.4075 -2.1389 -2.1122 -1.6190 -1.5512 -1.0990 -1.0571 -0.8691
+MFCC[02]: -102.6562 -52.7882 -9.6677 -7.6658 -3.9435 -2.9289 -2.0133 -1.8183 -1.4736 -1.3498 -0.9743 -0.9104 -0.7663
+MFCC[03]: -230.6847 -37.0232 -11.9916 -0.4791 -3.2300 1.6710 -0.7868 1.5064 -0.1679 1.1971 0.2658 1.1012 0.3459
+MFCC[04]: -230.9744 -58.5283 -6.7638 2.8717 0.4325 3.3647 0.4634 1.8109 0.1561 1.1722 0.3925 1.0125 0.3685
+MFCC[05]: -242.4973 -33.4672 -13.4125 -0.1514 -3.4859 1.1802 -0.9657 0.8395 -0.4044 0.5300 -0.0312 0.4704 0.0228
+MFCC[06]: -254.6994 -35.3381 -9.9946 -2.1251 -1.2016 -0.2737 0.2907 -0.1314 0.2264 -0.0978 0.2794 0.0561 0.1517
+MFCC[07]: -256.3898 -49.0714 0.7887 -2.7080 1.0421 0.0900 0.7018 0.1001 0.2749 0.0248 0.2809 0.1027 0.1300
+MFCC[08]: -295.7620 -36.1351 4.6016 -0.7250 1.3452 -0.0601 0.4304 -0.0697 0.1688 -0.0271 0.2246 0.0569 0.0703
+MFCC[09]: -241.6488 -36.5764 -4.6856 -12.8314 5.9900 -5.8465 1.3128 0.0964 -1.7019 0.9519 -0.6965 -0.2286 0.3867
+MFCC[10]: -153.4455 -52.8138 -9.0977 -6.2985 -3.5900 -2.1241 -1.6611 -1.3086 -1.1924 -1.0136 -0.7664 -0.6863 -0.6220
+MFCC[11]: -163.0029 -53.5946 -9.3186 -6.5978 -3.7276 -2.2495 -1.7081 -1.3367 -1.1560 -0.9450 -0.6585 -0.5796 -0.4966
+MFCC[12]: -147.0954 -55.3176 -9.4097 -7.0726 -4.0335 -2.6646 -2.0177 -1.6891 -1.4728 -1.2984 -0.9944 -0.9068 -0.7984
+MFCC[13]: -125.1351 -47.7589 -9.6262 -8.5855 -2.8011 -3.4199 -1.5084 -1.9242 -1.2596 -1.3509 -0.8655 -0.8910 -0.6986
+[0;33mW (3383) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[14]: -246.5534 -61.7375 2.9403 -0.0880 2.3650 0.2966 0.4420 -0.3012 -0.0432 -0.2085 0.1140 -0.0620 -0.0286
+[0;33mW (3403) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[15]: -252.3953 -46.0373 -2.4925 -3.6038 0.1745 -0.3700 0.3025 -0.1874 -0.0195 -0.2330 0.0249 -0.1255 -0.0892
+[0;33mW (3413) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[16]: -258.4106 -41.8261 -2.4414 -5.4137 1.3460 -1.1587 0.6115 -0.3312 0.0252 -0.2902 -0.0222 -0.2095 -0.1447
+MFCC[17]: -243.7646 -34.7561 -5.1315 -15.1839 8.2539 -8.0416 1.5774 0.7264 -3.4089 2.1475 -1.4461 -0.6218 1.1017
+MFCC[18]: -232.0162 -43.2359 -11.5513 -0.5494 -4.8324 1.5992 -2.4522 1.2142 -1.7275 0.7753 -1.1451 0.6101 -0.9122
+MFCC[19]: -226.2423 -58.3943 -7.4636 0.1200 -1.1930 1.3713 -0.4756 0.5851 -0.5024 0.1853 -0.2658 0.1147 -0.2766
+MFCC[20]: -158.6322 -54.4714 -8.5588 -6.2907 -3.4014 -2.0936 -1.5423 -1.2658 -1.1082 -0.9661 -0.6972 -0.6422 -0.5680
+MFCC[21]: -174.3667 -54.9953 -9.0519 -6.6900 -3.7116 -2.3410 -1.7347 -1.4136 -1.2151 -1.0449 -0.7562W (3433) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+ -0.6882W (3493) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+ -0.5963W (3503) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+
+[0;33mW (3503) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[22]:W (3513) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+ -241.5924W (3523) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+ -56.7749 -7.8479 4.0659 -0.9561 3.4954 -1.2079 1.4931 -1.3446 0.8149 -0.8325 0.6671 -0.6628W (3523) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+
+MFCC[23]: -295.6585 -35.9785 4.0086 -0.8389 1.1981 -0.1671 0.3030 -0.1921 0.0406 -0.1475 0.1064 -0.0531 -0.0359
+[0;33mW (3543) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[24]: -138.8322 -53.4991 -9.5864 -6.5483 -3.9476 -2.3336 -1.9004 -1.4681 -1.3557 -1.1283 -0.8784 -0.7695 -0.7002
+[0;33mW (3563) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[25]: -215.1965 -47.6569 -8.6982 -4.7369 -2.7146 -1.0972 -0.9919 -0.5923 -0.6811 -0.5281 -0.4350 -0.3868 -0.3923
+MFCC[26]: -254.3131 -34.2213 -13.1814 0.8055 -4.5702 2.0753 -2.2522 1.4322 -1.5959 0.9209 -1.0285 0.7229 -0.8184
+MFCC[27]: -224.0990 -42.1127 -10.7223 -4.0489 -2.9657 -0.9487 -1.0575 -0.5449 -0.7285 -0.5088 -0.4169 -0.3153 -0.3668
+MFCC[28]: -133.6527 -51.6044 -9.0582 -7.9734 -3.4188 -2.9874 -1.7671 -1.7947 -1.3450 -1.3205 -0.9029 -0.8898 -0.7276
+MFCC[29]: -136.6733 -52.7281 -9.3208 -6.9917 -3.7365 -2.5294 -1.8240 -1.5706 -1.3309 -1.1913 -0.8754 -0.8113 -0.7048
+MFCC[30]: -150.4742 -52.8111 -9.1355 -6.3928 -3.5973 -2.1561 -1.6584 -1.3136 -1.1686 -0.9828 -0.7188 -0.6462 -0.5750
+MFCC[31]: -167.0494 -53.0890 -9.6680 -6.8147 -3.9308 -2.4484 -1.8953 -1.5229 -1.3540 -1.1509 -0.8609 -0.7578 -0.6662
+[0;33mW (3573) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (3643) BMI160_I2C: Read sensor data failed: ESP_ERR_INVALID_STATE[0m
+[0;33mW (3653) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[32]: -144.4167W (3663) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+ -50.1577W (3673) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+ -8.9097 -7.3494 -3.1024 -2.6245 -1.5070 -1.5443 -1.1625 -1.1749 -0.8132 -0.8161 -0.6749W (3673) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+
+[0;33mW (3693) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[33]:W (3693) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+ -20.4337W (3703) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+ -51.7324 -9.2240 -8.0959 -3.5443 -3.0917 -1.8651 -1.8802 -1.4235 -1.3901 -0.9661 -0.9457 -0.7776
+[0;33mW (3723) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[34]: -36.9696 -50.6062 -9.2944 -7.6949 -3.3813 -2.8604 -1.7039 -1.7125 -1.2897 -1.2614 -0.8592 -0.8452 -0.6928
+MFCC[35]: -103.7083 -51.2946 -9.3391 -7.9942 -3.5614 -3.0863 -1.8984 -1.9182 -1.4989 -1.4851 -1.0573 -1.0267 -0.8610
+MFCC[36]: -131.4491 -52.0951 -9.5957 -8.3613 -3.8124 -3.3021 -2.0615 -2.0424 -1.5682 -1.5194 -1.0871 -1.0571 -0.8723
+MFCC[37]: -143.7262 -49.6902 -9.5907 -6.9051 -3.4304 -2.4451 -1.6090 -1.4494 -1.1481 -1.0528 -0.7331 -0.6959 -0.5869
+MFCC[38]: -21.4373 -49.6298 -10.2216 -7.6550 -3.7456 -2.9809 -1.9171W (3733) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+ -1.8393W (3783) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+ -1.4400 -1.3695 -0.9725 -0.9319 -0.7793W (3783) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+
+[0;33mW (3793) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[39]:W (3803) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+ -358.6681 0.5342 0.5312 0.5263 0.5195 0.5108 0.5002 0.4878 0.4737 0.4578 0.4402 0.4210 0.4005
+[0;33mW (3813) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[40]: -66.5883 -50.5309 -8.1469 -7.5544 -3.0562 -2.4564 -1.5607 -1.4314 -1.1660 -1.0855 -0.7613 -0.7313 -0.6223
+[0;33mW (3833) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[41]: 11.2564 -50.6834 -6.8288 -6.7220 -4.4430 -6.1595 -6.0234 -1.1922 2.7082 -0.3998 -5.4100 1.2827 -2.7452
+MFCC[42]: -65.8625 -51.9345 -7.2551 -8.0401 -5.6011 -7.4117 -8.0293 -1.2496 3.2805 -0.3335 -7.0652 1.3137 -3.2288
+MFCC[43]: -230.0186 -45.9153 -4.2171 -3.4672 0.5331 0.5776 1.4321 1.1246 1.3265 1.1439 1.3688 1.2069 1.1983
+MFCC[44]: -354.3896 -1.3442 2.9575 0.6479 1.7251 1.1631 1.4278 1.2149 1.3001 1.1660 1.1937 1.0884 1.0698
+MFCC[45]: -351.6330 -4.1137 3.7529 -0.1180 1.5143 0.7592 1.1245 0.8598 0.9981 0.8378 0.9101 0.7966 0.8013
+MFCC[46]: -349.6711 -6.1003 4.1450 -0.5923 1.2536 0.4558 0.8506 0.5718 0.7360 0.5688 0.6664 0.5539 0.5722
+MFCC[47]: -350.7910 -5.6878 3.6529 -0.7687 1.0151 0.2322 0.6255 0.3591 0.5238 0.3692 0.4688 0.3683 0.3955
+[0;33mW (3843) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[48]:W (3913) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+ -354.2375W (3923) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+[0;33mW (3923) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (3923) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+ -3.3790 2.3738 -0.5987 0.7531 0.1048 0.4407 0.2221 0.3573 0.2376 0.3154 0.2385 0.2669W (3933) MIC_INMP441: Audio ring buffer full; dropping one I2S block
+[0;33mW (3943) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (3953) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (3963) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (3963) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+
+MFCC[49]: -356.0315 -2.1828 1.5818 -0.4464 0.5302 0.0386 0.3015 0.1317 0.2379 0.1476 0.2073 0.1501 0.1747
+MFCC[50]: -355.6594 -2.6130 1.6640 -0.5810 0.4668 -0.0447 0.2281 0.0548 0.1675 0.0754 0.1416 0.0852 0.1138
+MFCC[51]: -354.3174 -3.7506 2.1472 -0.8343 0.4898 -0.1275 0.1976 -0.0067 0.1306 0.0211 0.1054 0.0396 0.0758
+MFCC[52]: -359.1405 0.0401 0.0565 0.0461 0.0510 0.0470 0.0479 0.0455 0.0450 0.0429 0.0417 0.0395 0.0379
+MFCC[53]: -359.1667 0.0255 0.0335 0.0283 0.0306 0.0286 0.0289 0.0276 0.0272 0.0260 0.0252 0.0239 0.0230
+MFCC[54]: -359.1806 0.0149 0.0205 0.0169 0.0186 0.0172 0.0175 0.0167 0.0164 0.0157 0.0152 0.0144 0.0139
+MFCC[55]: -359.1826 0.0031 0.0160 0.0081 0.0123 0.0097 0.0109 0.0097 0.0100 0.0093 0.0093 0.0085 0.0084
+[0;33mW (3973) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (4033) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (4043) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (4053) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (4053) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (4063) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (4063) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (4073) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (4073) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (4083) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (4083) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (4093) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (4093) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (4103) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (4113) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (4123) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (4123) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+MFCC[56]: -359.1822 -0.0055 0.0142 0.0023 0.0088 0.0050 0.0070 0.0055 0.0062 0.0054 0.0057 0.0050 0.0051
+MFCC[57]: -359.1870 -0.0063 0.0104 0.0004 0.0058 0.0027 0.0044 0.0032 0.0038 0.0031 0.0035 0.0029 0.0031
+MFCC[58]: -359.1949 -0.0026 0.0055 0.0006 0.0033 0.0018 0.0026 0.0020 0.0023 0.0019 0.0021 0.0017 0.0019
+MFCC[59]: -359.1976 -0.0021 0.0036 0.0002 0.0021 0.0010 0.0016 0.0012 0.0014 0.0011 0.0013 0.0010 0.0012
+MFCC[60]: -359.1928 -0.0071 0.0059 -0.0019 0.0024 -0.0000 0.0013 0.0004 0.0010 0.0005 0.0009 0.0005 0.0008
+MFCC[61]: -359.1883 -0.0116 0.0081 -0.0037 0.0028 -0.0008 0.0013 -0.0001 0.0008 0.0001 0.0007 0.0002 0.0006
+[0;33mW (4133) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+[0;33mW (4183) BMI160_I2C: Sample queue full, dropping sample[0m
+[0;33mW (4193) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+
+=== IMU FEATURES READY (36 values, ts=3138990 us) ===
+[0;33mW (4203) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+ch   mean      std       min       max       rms       range
+[0;33mW (4213) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+ax    -0.1319    0.0016   -0.1354   -0.1277    0.1319    0.0077
+[0;33mW (4223) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+ay     2.0383    0.0012    2.0354    2.0410    2.0383    0.0056
+[0;33mW (4233) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+az    -2.7653    0.0021   -2.7721   -2.7564    2.7654    0.0157
+[0;33mW (4253) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+gx    -0.0050    0.0007   -0.0066   -0.0024    0.0051    0.0042
+[0;33mW (4263) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m
+gy     0.0095    0.0007    0.0079    0.0112    0.0095    0.0033
+gz    -0.0111    0.0015   -0.0216   -0.0088    0.0112    0.0128
+[0;33mW (4283) MIC_INMP441: Audio ring buffer full; dropping one I2S block[0m

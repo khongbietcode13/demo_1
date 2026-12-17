@@ -16,7 +16,7 @@ static TaskHandle_t s_task_handle = NULL;
 static volatile bool s_stop_requested = false;
 static volatile bool s_task_running = false;
 
-/* Làm tròn lên + 1 tick để đảm bảo vTaskDelay ngủ ít nhất đủ ms */
+/* Lam tron len + 1 tick de dam bao vTaskDelay ngu it nhat du ms */
 static TickType_t ms_to_ticks_min_delay(uint32_t ms)
 {
     if (ms == 0) {
@@ -26,7 +26,7 @@ static TickType_t ms_to_ticks_min_delay(uint32_t ms)
     return (TickType_t)(ticks + 1ULL);
 }
 
-/* Giải phóng tài nguyên I2C */
+/* Giai phong tai nguyen I2C */
 static void bmi160_hw_deinit(void)
 {
     if (s_dev_handle != NULL) {
@@ -40,7 +40,7 @@ static void bmi160_hw_deinit(void)
     }
 }
 
-/* Ghi 1 byte vào thanh ghi BMI160 */
+/* Ghi 1 byte vao thanh ghi BMI160 */
 static esp_err_t write_reg(uint8_t reg, uint8_t value)
 {
     uint8_t data[2] = {reg, value};
@@ -53,7 +53,7 @@ static esp_err_t write_reg(uint8_t reg, uint8_t value)
     );
 }
 
-/* Đọc dữ liệu từ thanh ghi BMI160 */
+/* Doc du lieu tu thanh ghi BMI160 */
 static esp_err_t read_reg(uint8_t reg, uint8_t *data, size_t len)
 {
     return i2c_master_transmit_receive(
@@ -66,7 +66,7 @@ static esp_err_t read_reg(uint8_t reg, uint8_t *data, size_t len)
     );
 }
 
-/* Ghi thanh ghi và in lỗi cụ thể nếu thất bại */
+/* Ghi thanh ghi va in loi cu the neu that bai */
 static bool write_reg_checked(const char *name, uint8_t reg, uint8_t value)
 {
     esp_err_t ret = write_reg(reg, value);
@@ -85,12 +85,12 @@ static bool write_reg_checked(const char *name, uint8_t reg, uint8_t value)
     return true;
 }
 
-/* Khởi tạo phần cứng BMI160 */
+/* Khoi tao phan cung BMI160 */
 static bool bmi160_hw_init(void)
 {
     ESP_LOGI(TAG, "========== BMI160 INITIALIZATION ==========");
 
-    /* Bước 1: Khởi tạo I2C bus (nên có thêm trở kéo lên ngoài 2.2-4.7 kOhm cho 400 kHz) */
+    /* Buoc 1: Khoi tao I2C bus (nen co them tro keo len ngoai 2.2-4.7 kOhm) */
     i2c_master_bus_config_t bus_cfg = {
         .clk_source = I2C_CLK_SRC_DEFAULT,
         .i2c_port = BMI160_I2C_PORT,
@@ -115,7 +115,10 @@ static bool bmi160_hw_init(void)
              BMI160_I2C_SCL_PIN,
              BMI160_I2C_FREQ_HZ);
 
-    /* Bước 2: Tìm BMI160 tại địa chỉ 0x68 hoặc 0x69 */
+    /* Cho bus I2C va nguon BMI160 on dinh */
+    vTaskDelay(ms_to_ticks_min_delay(20));
+
+    /* Buoc 2: Tim BMI160 tai dia chi 0x68 hoac 0x69 */
     const uint8_t addresses[] = {
         BMI160_ADDR_PRIMARY,
         BMI160_ADDR_SECONDARY
@@ -148,21 +151,28 @@ static bool bmi160_hw_init(void)
             continue;
         }
 
-        /* Đọc CHIP_ID tại thanh ghi 0x00 */
+        /* Thu doc CHIP_ID (thanh ghi 0x00) toi da 3 lan */
         uint8_t chip_id = 0x00;
+        for (int attempt = 0; attempt < 3; attempt++) {
+            vTaskDelay(ms_to_ticks_min_delay(10));
+            ret = read_reg(BMI160_REG_CHIP_ID, &chip_id, 1);
 
-        ret = read_reg(BMI160_REG_CHIP_ID, &chip_id, 1);
-
-        if (ret != ESP_OK) {
-            ESP_LOGE(TAG,
-                     "Read CHIP_ID at 0x%02X failed: %s",
-                     address,
-                     esp_err_to_name(ret));
-        } else {
-            ESP_LOGI(TAG,
-                     "Address=0x%02X, CHIP_ID=0x%02X",
-                     address,
-                     chip_id);
+            if (ret == ESP_OK) {
+                ESP_LOGI(TAG,
+                         "Address=0x%02X, try=%d, CHIP_ID=0x%02X",
+                         address,
+                         attempt + 1,
+                         chip_id);
+                if (chip_id == BMI160_CHIP_ID) {
+                    break;
+                }
+            } else {
+                ESP_LOGW(TAG,
+                         "Read CHIP_ID at 0x%02X failed (try=%d): %s",
+                         address,
+                         attempt + 1,
+                         esp_err_to_name(ret));
+            }
         }
 
         if (ret == ESP_OK && chip_id == BMI160_CHIP_ID) {
@@ -173,7 +183,7 @@ static bool bmi160_hw_init(void)
             break;
         }
 
-        /* Không đúng chip hoặc không đọc được: bỏ device này */
+        /* Khong dung chip hoac khong doc duoc: bo device nay */
         (void)i2c_master_bus_rm_device(s_dev_handle);
         s_dev_handle = NULL;
     }
@@ -184,7 +194,7 @@ static bool bmi160_hw_init(void)
         goto fail;
     }
 
-    /* Bước 3: Reset BMI160 */
+    /* Buoc 3: Reset BMI160 */
     ESP_LOGI(TAG, "Sending soft reset...");
 
     if (!write_reg_checked(
@@ -196,7 +206,7 @@ static bool bmi160_hw_init(void)
 
     vTaskDelay(ms_to_ticks_min_delay(15));
 
-    /* Bước 4: Bật accelerometer */
+    /* Buoc 4: Bat accelerometer */
     ESP_LOGI(TAG, "Enabling accelerometer...");
 
     if (!write_reg_checked(
@@ -208,7 +218,7 @@ static bool bmi160_hw_init(void)
 
     vTaskDelay(ms_to_ticks_min_delay(10));
 
-    /* Bước 5: Bật gyroscope */
+    /* Buoc 5: Bat gyroscope */
     ESP_LOGI(TAG, "Enabling gyroscope...");
 
     if (!write_reg_checked(
@@ -220,7 +230,7 @@ static bool bmi160_hw_init(void)
 
     vTaskDelay(ms_to_ticks_min_delay(85));
 
-    /* Bước 6: Cấu hình accelerometer (50 Hz, normal BWP, +-2g) */
+    /* Buoc 6: Cau hinh accelerometer (50 Hz, normal BWP, +-2g) */
     ESP_LOGI(TAG, "Configuring accelerometer...");
 
     if (!write_reg_checked(
@@ -237,7 +247,7 @@ static bool bmi160_hw_init(void)
         goto fail;
     }
 
-    /* Bước 7: Cấu hình gyroscope (50 Hz, normal BWP, +-2000 dps) */
+    /* Buoc 7: Cau hinh gyroscope (50 Hz, normal BWP, +-2000 dps) */
     ESP_LOGI(TAG, "Configuring gyroscope...");
 
     if (!write_reg_checked(
@@ -263,7 +273,7 @@ fail:
     return false;
 }
 
-/* Task đọc dữ liệu cảm biến */
+/* Task doc du lieu cam bien */
 static void bmi160_reader_task(void *arg)
 {
     (void)arg;
@@ -300,7 +310,7 @@ static void bmi160_reader_task(void *arg)
             int16_t ay = (int16_t)(((uint16_t)buf[9] << 8) | buf[8]);
             int16_t az = (int16_t)(((uint16_t)buf[11] << 8) | buf[10]);
 
-            /* Chuyển đổi raw sang đơn vị vật lý (accel: m/s^2, gyro: dps) */
+            /* Chuyen doi raw sang don vi vat ly (accel: m/s^2, gyro: dps) */
             bmi160_sample_t sample = {
                 .timestamp_us = esp_timer_get_time(),
                 .channels = {
@@ -313,7 +323,7 @@ static void bmi160_reader_task(void *arg)
                 }
             };
 
-            /* Gửi dữ liệu vào queue */
+            /* Gui du lieu vao queue */
             if (xQueueSend(s_sample_queue, &sample, 0) != pdTRUE) {
                 ESP_LOGW(TAG, "Sample queue full, dropping sample");
             }
@@ -332,7 +342,7 @@ static void bmi160_reader_task(void *arg)
     vTaskDelete(NULL);
 }
 
-/* Hàm khởi chạy BMI160 */
+/* Ham khoi chay BMI160 */
 bool bmi160_start_task(QueueHandle_t sample_queue)
 {
     if (sample_queue == NULL) {
@@ -347,7 +357,7 @@ bool bmi160_start_task(QueueHandle_t sample_queue)
 
     s_sample_queue = sample_queue;
 
-    /* Khởi tạo BMI160 */
+    /* Khoi tao BMI160 */
     if (!bmi160_hw_init()) {
         s_sample_queue = NULL;
         ESP_LOGE(TAG, "BMI160 hardware initialization failed");
@@ -357,7 +367,7 @@ bool bmi160_start_task(QueueHandle_t sample_queue)
     s_stop_requested = false;
     s_task_running = true;
 
-    /* Tạo FreeRTOS task */
+    /* Tao FreeRTOS task */
     BaseType_t task_ret = xTaskCreatePinnedToCore(
         bmi160_reader_task,
         "bmi160_task",
@@ -382,7 +392,7 @@ bool bmi160_start_task(QueueHandle_t sample_queue)
     return true;
 }
 
-/* Dừng task BMI160 và giải phóng I2C */
+/* Dung task BMI160 va giai phong I2C */
 void bmi160_stop(void)
 {
     if (!s_task_running && s_bus_handle == NULL && s_dev_handle == NULL) {
@@ -391,7 +401,7 @@ void bmi160_stop(void)
 
     s_stop_requested = true;
 
-    /* Ép tối thiểu 1 tick để không bị vTaskDelay(0) khi CONFIG_FREERTOS_HZ = 100 */
+    /* Ep toi thieu 1 tick de khong bi vTaskDelay(0) khi CONFIG_FREERTOS_HZ = 100 */
     TickType_t poll_ticks = pdMS_TO_TICKS(5);
     if (poll_ticks == 0) {
         poll_ticks = 1;

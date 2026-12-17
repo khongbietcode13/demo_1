@@ -23,7 +23,7 @@ static TaskHandle_t s_task_handle = NULL;
 static float s_imu_window[IMU_WINDOW_SIZE][IMU_CHANNELS];
 static float s_imu_features[IMU_FEATURES];
 
-static float s_audio_features[AUDIO_FEATURE_SIZE];
+static audio_feature_window_t s_audio_window;
 
 static void preprocess_task(void *arg)
 {
@@ -71,8 +71,7 @@ static void preprocess_task(void *arg)
                 );
 
                 /*
-                 * TODO: Chuyển s_imu_features sang ai_inference
-                 * khi module inference được tích hợp.
+                 * TODO: Chuyển s_imu_features + timestamp sang ai_inference / fusion.
                  */
             }
         }
@@ -98,33 +97,31 @@ static void preprocess_task(void *arg)
                     audio_preprocess_push_samples(
                         audio_block->samples,
                         MIC_BLOCK_SAMPLES,
+                        audio_block->timestamp_us,
                         &audio_window_ready
                     );
 
                 if (status == AUDIO_OK && audio_window_ready) {
-                    /*
-                     * Khi đã có mic_norm.h + mic_head.h, đổi sang gọi:
-                     * audio_preprocess_quantize(s_audio_q, MFCC_MEAN, MFCC_STD,
-                     *                           MIC_IN_SCALE, MIC_IN_ZP);
-                     */
-                    audio_preprocess_get_features(
-                        s_audio_features,
-                        AUDIO_FEATURE_SIZE
-                    );
-
-                    ESP_LOGI(
-                        TAG,
-                        "Audio feature window ready: %d values, ts=%lld us",
-                        AUDIO_FEATURE_SIZE,
-                        (long long)audio_block->timestamp_us
-                    );
-
-                    /*
-                     * TODO: Chuyển đặc trưng audio sang ai_inference
-                     * khi module inference được tích hợp.
-                     */
+                    if (audio_preprocess_get_latest_window(&s_audio_window)) {
+                        /*
+                         * Sau khi lấy bản chụp s_audio_window, có thể vừa đọc float
+                         * s_audio_window.mfcc vừa gọi audio_preprocess_quantize_window()
+                         * mà không bị mất cửa sổ hay data race:
+                         *
+                         * esp_err_t q_ret = audio_preprocess_quantize_window(
+                         *     &s_audio_window, s_audio_q,
+                         *     MFCC_MEAN, MFCC_STD, MIC_IN_SCALE, MIC_IN_ZP);
+                         */
+                        ESP_LOGI(
+                            TAG,
+                            "Audio feature window ready: %d values, ts=[%lld .. %lld] us",
+                            AUDIO_FEATURE_SIZE,
+                            (long long)s_audio_window.timestamp_start_us,
+                            (long long)s_audio_window.timestamp_end_us
+                        );
+                    }
                 } else if (status == AUDIO_ERR_MIC_DISCONNECTED) {
-                    /* audio_preprocess.c đã log cảnh báo mất mic; bỏ qua cửa sổ này */
+                    /* audio_preprocess.c đã log cảnh báo mất mic và reset buffer */
                 } else if (status != AUDIO_OK) {
                     ESP_LOGW(TAG,
                              "Audio preprocessing error: %d",

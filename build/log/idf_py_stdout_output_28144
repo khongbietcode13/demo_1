@@ -1,0 +1,25 @@
+[1/17] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D D:\nhom1_iot\code\demo_1\build\bootloader\esp-idf\esptool_py && C:\ESP32-env\python_env\idf5.4_py3.11_env\Scripts\python.exe C:/ESP32-env/frameworks/esp-idf-v5.4.4/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 D:/nhom1_iot/code/demo_1/build/bootloader/bootloader.bin"
+Bootloader binary size 0x51c0 bytes. 0x2e40 bytes (36%) free.
+[2/17] No install step for 'bootloader'
+[3/17] Building C object esp-idf/data_buffer/CMakeFiles/__idf_data_buffer.dir/data_buffer.c.obj
+[4/17] Building C object esp-idf/app_tasks/CMakeFiles/__idf_app_tasks.dir/app_tasks.c.obj
+[5/17] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/main.c.obj
+[6/17] Completed 'bootloader'
+[7/17] Building C object esp-idf/data_sensor/CMakeFiles/__idf_data_sensor.dir/sensor_hub.c.obj
+[8/17] Building C object esp-idf/bmi160/CMakeFiles/__idf_bmi160.dir/bmi160.c.obj
+[9/17] Linking C static library esp-idf\bmi160\libbmi160.a
+[10/17] Linking C static library esp-idf\data_buffer\libdata_buffer.a
+[11/17] Linking C static library esp-idf\data_sensor\libdata_sensor.a
+[12/17] Linking C static library esp-idf\app_tasks\libapp_tasks.a
+[13/17] Linking C static library esp-idf\main\libmain.a
+[14/17] Generating ld/sections.ld
+[15/17] Linking CXX executable demo_1.elf
+[16/17] Generating binary image from built executable
+esptool.py v4.11.0
+Creating esp32s3 image...
+Merged 2 ELF sections
+Successfully created esp32s3 image.
+Generated D:/nhom1_iot/code/demo_1/build/demo_1.bin
+[17/17] C:\WINDOWS\system32\cmd.exe /C "cd /D D:\nhom1_iot\code\demo_1\build\esp-idf\esptool_py && C:\ESP32-env\python_env\idf5.4_py3.11_env\Scripts\python.exe C:/ESP32-env/frameworks/esp-idf-v5.4.4/components/partition_table/check_sizes.py --offset 0x8000 partition --type app D:/nhom1_iot/code/demo_1/build/partition_table/partition-table.bin D:/nhom1_iot/code/demo_1/build/demo_1.bin"
+demo_1.bin binary size 0x43a80 bytes. Smallest app partition is 0x100000 bytes. 0xbc580 bytes (74%) free.
