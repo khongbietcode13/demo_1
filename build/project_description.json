@@ -1,7 +1,7 @@
 {
     "version":            "1.2",
     "project_name":       "demo_1",
-    "project_version":    "d740646-dirty",
+    "project_version":    "11832d9-dirty",
     "project_path":       "D:/nhom1_iot/code/demo_1",
     "idf_path":           "C:/ESP32-env/frameworks/esp-idf-v5.4.4",
     "build_dir":          "D:/nhom1_iot/code/demo_1/build",
