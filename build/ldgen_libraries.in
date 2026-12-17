@@ -87,6 +87,7 @@ $<TARGET_FILE:__idf_bmi160>
 $<TARGET_FILE:__idf_mic>
 $<TARGET_FILE:__idf_data_sensor>
 $<TARGET_FILE:__idf_espressif__esp-dsp>
-$<TARGET_FILE:__idf_main>
 $<TARGET_FILE:__idf_audio>
+$<TARGET_FILE:__idf_imu>
+$<TARGET_FILE:__idf_main>
 $<TARGET_FILE:__idf_espnn>

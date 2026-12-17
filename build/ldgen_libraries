@@ -87,6 +87,7 @@ D:/nhom1_iot/code/demo_1/build/esp-idf/bmi160/libbmi160.a
 D:/nhom1_iot/code/demo_1/build/esp-idf/mic/libmic.a
 D:/nhom1_iot/code/demo_1/build/esp-idf/data_sensor/libdata_sensor.a
 D:/nhom1_iot/code/demo_1/build/esp-idf/espressif__esp-dsp/libespressif__esp-dsp.a
-D:/nhom1_iot/code/demo_1/build/esp-idf/main/libmain.a
 D:/nhom1_iot/code/demo_1/build/esp-idf/audio/libaudio.a
+D:/nhom1_iot/code/demo_1/build/esp-idf/imu/libimu.a
+D:/nhom1_iot/code/demo_1/build/esp-idf/main/libmain.a
 D:/nhom1_iot/code/demo_1/build/esp-idf/espnn/libespnn.a

@@ -579,12 +579,17 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("D:/nhom1_iot/code/demo_1/build/esp-idf/main/cmake_install.cmake")
+  include("D:/nhom1_iot/code/demo_1/build/esp-idf/audio/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("D:/nhom1_iot/code/demo_1/build/esp-idf/audio/cmake_install.cmake")
+  include("D:/nhom1_iot/code/demo_1/build/esp-idf/imu/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("D:/nhom1_iot/code/demo_1/build/esp-idf/main/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
