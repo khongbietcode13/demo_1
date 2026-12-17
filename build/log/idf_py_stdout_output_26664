@@ -1,0 +1,343 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2810,len:0x1564
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xd24
+load:0x403cb700,len:0x2ed4
+entry 0x403c8928
+[0;32mI (27) boot: ESP-IDF v5.4.4-dirty 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 17 2026 11:40:42[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (28) boot: chip revision: v0.2[0m
+[0;32mI (30) boot: efuse block revision: v1.3[0m
+[0;32mI (34) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (38) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (42) boot.esp32s3: SPI Flash Size : 2MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (50) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (59) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (65) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (72) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (78) boot: End of partition table[0m
+[0;32mI (82) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=11a84h ( 72324) map[0m
+[0;32mI (102) esp_image: segment 1: paddr=00021aac vaddr=3fc93f00 size=02f60h ( 12128) load[0m
+[0;32mI (105) esp_image: segment 2: paddr=00024a14 vaddr=40374000 size=0b604h ( 46596) load[0m
+[0;32mI (116) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=1e530h (124208) map[0m
+[0;32mI (138) esp_image: segment 4: paddr=0004e558 vaddr=4037f604 size=04808h ( 18440) load[0m
+[0;32mI (142) esp_image: segment 5: paddr=00052d68 vaddr=50000000 size=0001ch (    28) load[0m
+[0;32mI (149) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (149) boot: Disabling RNG early entropy source...[0m
+[0;32mI (163) cpu_start: Multicore app[0m
+[0;32mI (172) cpu_start: GPIO 44 and 43 are used as console UART I/O pins[0m
+[0;32mI (173) cpu_start: Pro cpu start user code[0m
+[0;32mI (173) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (174) app_init: Application information:[0m
+[0;32mI (178) app_init: Project name:     demo_1[0m
+[0;32mI (182) app_init: App version:      391cd69-dirty[0m
+[0;32mI (186) app_init: Compile time:     Dec 17 2026 16:31:28[0m
+[0;32mI (191) app_init: ELF file SHA256:  0d8523845...[0m
+[0;32mI (196) app_init: ESP-IDF:          v5.4.4-dirty[0m
+[0;32mI (200) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (204) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (208) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (212) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (218) heap_init: At 3FCA3FB0 len 00045760 (277 KiB): RAM[0m
+[0;32mI (223) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (228) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (233) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (240) spi_flash: detected chip: boya[0m
+[0;32mI (242) spi_flash: flash io: dio[0m
+[0;33mW (245) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (257) i2s(legacy): legacy i2s driver is deprecated, please migrate to use driver/i2s_std.h, driver/i2s_pdm.h or driver/i2s_tdm.h[0m
+[0;32mI (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (275) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (282) main_task: Started on CPU0[0m
+[0;32mI (292) main_task: Calling app_main()[0m
+[0;32mI (292) MAIN: Starting sensor processing system[0m
+[0;32mI (292) AUDIO_DSP: Khởi tạo Audio DSP thành công (16kHz, 62x13 MFCC)[0m
+[0;32mI (302) DATA_BUFFER: Buffers initialized: IMU queue=32, audio=4288 bytes[0m
+[0;32mI (302) MIC_INMP441: I2S microphone started: 16 kHz, PCM16 blocks of 256 samples[0m
+[0;32mI (312) SENSOR_HUB: Microphone task started[0m
+[0;32mI (312) BMI160_I2C: ========== BMI160 INITIALIZATION ==========[0m
+[0;32mI (322) BMI160_I2C: I2C bus created: SDA=8, SCL=9, FREQ=400000[0m
+[0;32mI (332) BMI160_I2C: Checking I2C address 0x68...[0m
+[0;32mI (332) BMI160_I2C: Address=0x68, CHIP_ID=0xD1[0m
+[0;32mI (332) BMI160_I2C: BMI160 detected successfully at 0x68[0m
+[0;32mI (342) BMI160_I2C: Sending soft reset...[0m
+[0;32mI (342) BMI160_I2C: Write SOFT_RESET OK[0m
+[0;32mI (362) BMI160_I2C: Enabling accelerometer...[0m
+[0;32mI (362) BMI160_I2C: Write ACCEL_NORMAL OK[0m
+[0;32mI (372) BMI160_I2C: Enabling gyroscope...[0m
+[0;32mI (372) BMI160_I2C: Write GYRO_NORMAL OK[0m
+[0;32mI (452) BMI160_I2C: Configuring accelerometer...[0m
+[0;32mI (452) BMI160_I2C: Write ACC_CONF OK[0m
+[0;32mI (452) BMI160_I2C: Write ACC_RANGE OK[0m
+[0;32mI (452) BMI160_I2C: Configuring gyroscope...[0m
+[0;33mW (452) MIC_INMP441: Audio ring buffer full; dropping one PCM block[0m
+[0;32mI (452) BMI160_I2C: Write GYR_CONF OK[0m
+[0;32mI (462) BMI160_I2C: Write GYR_RANGE OK[0m
+[0;32mI (462) BMI160_I2C: ========== BMI160 INIT SUCCESS ==========[0m
+[0;33mW (462) MIC_INMP441: Audio ring buffer full; dropping one PCM block[0m
+[0;32mI (472) BMI160_I2C: BMI160 reader task started[0m
+[0;32mI (472) BMI160_I2C: BMI160 task created successfully[0m
+[0;33mW (482) MIC_INMP441: Audio ring buffer full; dropping one PCM block[0m
+[0;32mI (482) SENSOR_HUB: BMI160 task started[0m
+[0;32mI (492) SENSOR_HUB: All sensor tasks started[0m
+[0;32mI (502) APP_TASKS: Preprocessing task created[0m
+[0;33mW (502) MIC_INMP441: Audio ring buffer full; dropping one PCM block[0m
+[0;32mI (502) APP_TASKS: Preprocessing task started[0m
+[0;32mI (502) MAIN: System initialized successfully[0m
+[0;32mI (512) main_task: Returned from app_main()[0m
+[0;32mI (1362) APP_TASKS: Audio feature window ready: 806 values, ts=1123701 us[0m
+[0;32mI (1862) APP_TASKS: Audio feature window ready: 806 values, ts=1619701 us[0m
+[0;32mI (2352) APP_TASKS: Audio feature window ready: 806 values, ts=2115701 us[0m
+[0;32mI (2852) APP_TASKS: Audio feature window ready: 806 values, ts=2611701 us[0m
+[0;32mI (3012) APP_TASKS: IMU feature window ready: 36 features, ts=2768853 us[0m
+[0;32mI (3352) APP_TASKS: Audio feature window ready: 806 values, ts=3107701 us[0m
+[0;32mI (3842) APP_TASKS: Audio feature window ready: 806 values, ts=3603701 us[0m
+[0;32mI (4292) APP_TASKS: IMU feature window ready: 36 features, ts=4048855 us[0m
+[0;32mI (4342) APP_TASKS: Audio feature window ready: 806 values, ts=4099701 us[0m
+[0;32mI (4832) APP_TASKS: Audio feature window ready: 806 values, ts=4595701 us[0m
+[0;32mI (5332) APP_TASKS: Audio feature window ready: 806 values, ts=5091701 us[0m
+[0;32mI (5572) APP_TASKS: IMU feature window ready: 36 features, ts=5328855 us[0m
+[0;32mI (5832) APP_TASKS: Audio feature window ready: 806 values, ts=5587699 us[0m
+[0;32mI (6322) APP_TASKS: Audio feature window ready: 806 values, ts=6083701 us[0m
+[0;32mI (6822) APP_TASKS: Audio feature window ready: 806 values, ts=6579701 us[0m
+[0;32mI (6852) APP_TASKS: IMU feature window ready: 36 features, ts=6608892 us[0m
+[0;32mI (7312) APP_TASKS: Audio feature window ready: 806 values, ts=7075701 us[0m
+[0;32mI (7812) APP_TASKS: Audio feature window ready: 806 values, ts=7571701 us[0m
+[0;32mI (8132) APP_TASKS: IMU feature window ready: 36 features, ts=7888855 us[0m
+[0;32mI (8312) APP_TASKS: Audio feature window ready: 806 values, ts=8067701 us[0m
+[0;32mI (8802) APP_TASKS: Audio feature window ready: 806 values, ts=8563701 us[0m
+[0;32mI (9302) APP_TASKS: Audio feature window ready: 806 values, ts=9059701 us[0m
+[0;32mI (9412) APP_TASKS: IMU feature window ready: 36 features, ts=9168855 us[0m
+[0;32mI (9792) APP_TASKS: Audio feature window ready: 806 values, ts=9555701 us[0m
+[0;32mI (10292) APP_TASKS: Audio feature window ready: 806 values, ts=10051701 us[0m
+[0;32mI (10692) APP_TASKS: IMU feature window ready: 36 features, ts=10448855 us[0m
+[0;32mI (10792) APP_TASKS: Audio feature window ready: 806 values, ts=10547701 us[0m
+[0;32mI (11282) APP_TASKS: Audio feature window ready: 806 values, ts=11043701 us[0m
+[0;32mI (11782) APP_TASKS: Audio feature window ready: 806 values, ts=11539701 us[0m
+[0;32mI (11972) APP_TASKS: IMU feature window ready: 36 features, ts=11728855 us[0m
+[0;32mI (12272) APP_TASKS: Audio feature window ready: 806 values, ts=12035701 us[0m
+[0;32mI (12772) APP_TASKS: Audio feature window ready: 806 values, ts=12531701 us[0m
+[0;32mI (13252) APP_TASKS: IMU feature window ready: 36 features, ts=13008855 us[0m
+[0;32mI (13272) APP_TASKS: Audio feature window ready: 806 values, ts=13027703 us[0m
+[0;32mI (13762) APP_TASKS: Audio feature window ready: 806 values, ts=13523701 us[0m
+[0;32mI (14262) APP_TASKS: Audio feature window ready: 806 values, ts=14019701 us[0m
+[0;32mI (14532) APP_TASKS: IMU feature window ready: 36 features, ts=14288855 us[0m
+[0;32mI (14752) APP_TASKS: Audio feature window ready: 806 values, ts=14515701 us[0m
+[0;32mI (15252) APP_TASKS: Audio feature window ready: 806 values, ts=15011701 us[0m
+[0;32mI (15752) APP_TASKS: Audio feature window ready: 806 values, ts=15507701 us[0m
+[0;32mI (15812) APP_TASKS: IMU feature window ready: 36 features, ts=15568855 us[0m
+[0;32mI (16242) APP_TASKS: Audio feature window ready: 806 values, ts=16003701 us[0m
+[0;32mI (16742) APP_TASKS: Audio feature window ready: 806 values, ts=16499701 us[0m
+[0;32mI (17092) APP_TASKS: IMU feature window ready: 36 features, ts=16848855 us[0m
+[0;32mI (17232) APP_TASKS: Audio feature window ready: 806 values, ts=16995701 us[0m
+[0;32mI (17732) APP_TASKS: Audio feature window ready: 806 values, ts=17491701 us[0m
+[0;32mI (18232) APP_TASKS: Audio feature window ready: 806 values, ts=17987701 us[0m
+[0;32mI (18372) APP_TASKS: IMU feature window ready: 36 features, ts=18128855 us[0m
+[0;32mI (18722) APP_TASKS: Audio feature window ready: 806 values, ts=18483701 us[0m
+[0;32mI (19222) APP_TASKS: Audio feature window ready: 806 values, ts=18979701 us[0m
+[0;32mI (19652) APP_TASKS: IMU feature window ready: 36 features, ts=19408855 us[0m
+[0;32mI (19712) APP_TASKS: Audio feature window ready: 806 values, ts=19475701 us[0m
+[0;32mI (20212) APP_TASKS: Audio feature window ready: 806 values, ts=19971701 us[0m
+[0;32mI (20712) APP_TASKS: Audio feature window ready: 806 values, ts=20467701 us[0m
+[0;32mI (20932) APP_TASKS: IMU feature window ready: 36 features, ts=20688855 us[0m
+[0;32mI (21202) APP_TASKS: Audio feature window ready: 806 values, ts=20963701 us[0m
+[0;32mI (21702) APP_TASKS: Audio feature window ready: 806 values, ts=21459701 us[0m
+[0;32mI (22192) APP_TASKS: Audio feature window ready: 806 values, ts=21955701 us[0m
+[0;32mI (22212) APP_TASKS: IMU feature window ready: 36 features, ts=21968912 us[0m
+[0;32mI (22692) APP_TASKS: Audio feature window ready: 806 values, ts=22451699 us[0m
+[0;32mI (23192) APP_TASKS: Audio feature window ready: 806 values, ts=22947701 us[0m
+[0;32mI (23492) APP_TASKS: IMU feature window ready: 36 features, ts=23248855 us[0m
+[0;32mI (23682) APP_TASKS: Audio feature window ready: 806 values, ts=23443701 us[0m
+[0;32mI (24182) APP_TASKS: Audio feature window ready: 806 values, ts=23939701 us[0m
+[0;32mI (24672) APP_TASKS: Audio feature window ready: 806 values, ts=24435701 us[0m
+[0;32mI (24772) APP_TASKS: IMU feature window ready: 36 features, ts=24528855 us[0m
+[0;32mI (25172) APP_TASKS: Audio feature window ready: 806 values, ts=24931699 us[0m
+[0;32mI (25672) APP_TASKS: Audio feature window ready: 806 values, ts=25427701 us[0m
+[0;32mI (26052) APP_TASKS: IMU feature window ready: 36 features, ts=25808855 us[0m
+[0;32mI (26162) APP_TASKS: Audio feature window ready: 806 values, ts=25923701 us[0m
+[0;32mI (26662) APP_TASKS: Audio feature window ready: 806 values, ts=26419701 us[0m
+[0;32mI (27152) APP_TASKS: Audio feature window ready: 806 values, ts=26915701 us[0m
+[0;32mI (27332) APP_TASKS: IMU feature window ready: 36 features, ts=27088855 us[0m
+[0;32mI (27652) APP_TASKS: Audio feature window ready: 806 values, ts=27411699 us[0m
+[0;32mI (28152) APP_TASKS: Audio feature window ready: 806 values, ts=27907701 us[0m
+[0;32mI (28612) APP_TASKS: IMU feature window ready: 36 features, ts=28368855 us[0m
+[0;32mI (28642) APP_TASKS: Audio feature window ready: 806 values, ts=28403706 us[0m
+[0;32mI (29142) APP_TASKS: Audio feature window ready: 806 values, ts=28899701 us[0m
+[0;32mI (29632) APP_TASKS: Audio feature window ready: 806 values, ts=29395701 us[0m
+[0;32mI (29892) APP_TASKS: IMU feature window ready: 36 features, ts=29648855 us[0m
+[0;32mI (30132) APP_TASKS: Audio feature window ready: 806 values, ts=29891699 us[0m
+[0;32mI (30632) APP_TASKS: Audio feature window ready: 806 values, ts=30387701 us[0m
+[0;32mI (31122) APP_TASKS: Audio feature window ready: 806 values, ts=30883701 us[0m
+[0;32mI (31172) APP_TASKS: IMU feature window ready: 36 features, ts=30928855 us[0m
+[0;32mI (31622) APP_TASKS: Audio feature window ready: 806 values, ts=31379701 us[0m
+[0;32mI (32112) APP_TASKS: Audio feature window ready: 806 values, ts=31875701 us[0m
+[0;32mI (32452) APP_TASKS: IMU feature window ready: 36 features, ts=32208855 us[0m
+[0;32mI (32612) APP_TASKS: Audio feature window ready: 806 values, ts=32371699 us[0m
+[0;32mI (33112) APP_TASKS: Audio feature window ready: 806 values, ts=32867701 us[0m
+[0;32mI (33602) APP_TASKS: Audio feature window ready: 806 values, ts=33363701 us[0m
+[0;32mI (33732) APP_TASKS: IMU feature window ready: 36 features, ts=33488855 us[0m
+[0;32mI (34102) APP_TASKS: Audio feature window ready: 806 values, ts=33859701 us[0m
+[0;32mI (34592) APP_TASKS: Audio feature window ready: 806 values, ts=34355701 us[0m
+[0;32mI (35012) APP_TASKS: IMU feature window ready: 36 features, ts=34768855 us[0m
+[0;32mI (35092) APP_TASKS: Audio feature window ready: 806 values, ts=34851699 us[0m
+[0;32mI (35592) APP_TASKS: Audio feature window ready: 806 values, ts=35347701 us[0m
+[0;32mI (36082) APP_TASKS: Audio feature window ready: 806 values, ts=35843701 us[0m
+[0;32mI (36292) APP_TASKS: IMU feature window ready: 36 features, ts=36048855 us[0m
+[0;32mI (36582) APP_TASKS: Audio feature window ready: 806 values, ts=36339701 us[0m
+[0;32mI (37072) APP_TASKS: Audio feature window ready: 806 values, ts=36835701 us[0m
+[0;32mI (37572) APP_TASKS: Audio feature window ready: 806 values, ts=37331701 us[0m
+[0;32mI (37572) APP_TASKS: IMU feature window ready: 36 features, ts=37328855 us[0m
+[0;32mI (38072) APP_TASKS: Audio feature window ready: 806 values, ts=37827701 us[0m
+[0;32mI (38562) APP_TASKS: Audio feature window ready: 806 values, ts=38323701 us[0m
+[0;32mI (38852) APP_TASKS: IMU feature window ready: 36 features, ts=38608855 us[0m
+[0;32mI (39062) APP_TASKS: Audio feature window ready: 806 values, ts=38819701 us[0m
+[0;32mI (39552) APP_TASKS: Audio feature window ready: 806 values, ts=39315701 us[0m
+[0;32mI (40052) APP_TASKS: Audio feature window ready: 806 values, ts=39811701 us[0m
+[0;32mI (40132) APP_TASKS: IMU feature window ready: 36 features, ts=39888855 us[0m
+[0;32mI (40552) APP_TASKS: Audio feature window ready: 806 values, ts=40307701 us[0m
+[0;32mI (41042) APP_TASKS: Audio feature window ready: 806 values, ts=40803701 us[0m
+[0;32mI (41412) APP_TASKS: IMU feature window ready: 36 features, ts=41168855 us[0m
+[0;32mI (41542) APP_TASKS: Audio feature window ready: 806 values, ts=41299701 us[0m
+[0;32mI (42032) APP_TASKS: Audio feature window ready: 806 values, ts=41795701 us[0m
+[0;32mI (42532) APP_TASKS: Audio feature window ready: 806 values, ts=42291701 us[0m
+[0;32mI (42692) APP_TASKS: IMU feature window ready: 36 features, ts=42448855 us[0m
+[0;32mI (43032) APP_TASKS: Audio feature window ready: 806 values, ts=42787699 us[0m
+[0;32mI (43522) APP_TASKS: Audio feature window ready: 806 values, ts=43283701 us[0m
+[0;32mI (43972) APP_TASKS: IMU feature window ready: 36 features, ts=43728855 us[0m
+[0;32mI (44022) APP_TASKS: Audio feature window ready: 806 values, ts=43779701 us[0m
+[0;32mI (44512) APP_TASKS: Audio feature window ready: 806 values, ts=44275701 us[0m
+[0;32mI (45012) APP_TASKS: Audio feature window ready: 806 values, ts=44771701 us[0m
+[0;32mI (45252) APP_TASKS: IMU feature window ready: 36 features, ts=45008855 us[0m
+[0;32mI (45512) APP_TASKS: Audio feature window ready: 806 values, ts=45267701 us[0m
+[0;32mI (46002) APP_TASKS: Audio feature window ready: 806 values, ts=45763701 us[0m
+[0;32mI (46502) APP_TASKS: Audio feature window ready: 806 values, ts=46259701 us[0m
+[0;32mI (46532) APP_TASKS: IMU feature window ready: 36 features, ts=46288892 us[0m
+[0;32mI (46992) APP_TASKS: Audio feature window ready: 806 values, ts=46755701 us[0m
+[0;32mI (47492) APP_TASKS: Audio feature window ready: 806 values, ts=47251701 us[0m
+[0;32mI (47812) APP_TASKS: IMU feature window ready: 36 features, ts=47568855 us[0m
+[0;32mI (47992) APP_TASKS: Audio feature window ready: 806 values, ts=47747701 us[0m
+[0;32mI (48482) APP_TASKS: Audio feature window ready: 806 values, ts=48243701 us[0m
+[0;32mI (48982) APP_TASKS: Audio feature window ready: 806 values, ts=48739701 us[0m
+[0;32mI (49092) APP_TASKS: IMU feature window ready: 36 features, ts=48848855 us[0m
+[0;32mI (49472) APP_TASKS: Audio feature window ready: 806 values, ts=49235701 us[0m
+[0;32mI (49972) APP_TASKS: Audio feature window ready: 806 values, ts=49731701 us[0m
+[0;32mI (50372) APP_TASKS: IMU feature window ready: 36 features, ts=50128855 us[0m
+[0;32mI (50472) APP_TASKS: Audio feature window ready: 806 values, ts=50227701 us[0m
+[0;32mI (50962) APP_TASKS: Audio feature window ready: 806 values, ts=50723701 us[0m
+[0;32mI (51462) APP_TASKS: Audio feature window ready: 806 values, ts=51219701 us[0m
+[0;32mI (51652) APP_TASKS: IMU feature window ready: 36 features, ts=51408855 us[0m
+[0;32mI (51952) APP_TASKS: Audio feature window ready: 806 values, ts=51715701 us[0m
+[0;32mI (52452) APP_TASKS: Audio feature window ready: 806 values, ts=52211701 us[0m
+[0;32mI (52932) APP_TASKS: IMU feature window ready: 36 features, ts=52688855 us[0m
+[0;32mI (52952) APP_TASKS: Audio feature window ready: 806 values, ts=52707703 us[0m
+[0;32mI (53442) APP_TASKS: Audio feature window ready: 806 values, ts=53203701 us[0m
+[0;32mI (53942) APP_TASKS: Audio feature window ready: 806 values, ts=53699701 us[0m
+[0;32mI (54212) APP_TASKS: IMU feature window ready: 36 features, ts=53968855 us[0m
+[0;32mI (54432) APP_TASKS: Audio feature window ready: 806 values, ts=54195701 us[0m
+[0;32mI (54932) APP_TASKS: Audio feature window ready: 806 values, ts=54691701 us[0m
+[0;32mI (55432) APP_TASKS: Audio feature window ready: 806 values, ts=55187701 us[0m
+[0;32mI (55492) APP_TASKS: IMU feature window ready: 36 features, ts=55248855 us[0m
+[0;32mI (55922) APP_TASKS: Audio feature window ready: 806 values, ts=55683701 us[0m
+[0;32mI (56422) APP_TASKS: Audio feature window ready: 806 values, ts=56179701 us[0m
+[0;32mI (56772) APP_TASKS: IMU feature window ready: 36 features, ts=56528855 us[0m
+[0;32mI (56912) APP_TASKS: Audio feature window ready: 806 values, ts=56675701 us[0m
+[0;32mI (57412) APP_TASKS: Audio feature window ready: 806 values, ts=57171701 us[0m
+[0;32mI (57912) APP_TASKS: Audio feature window ready: 806 values, ts=57667701 us[0m
+[0;32mI (58052) APP_TASKS: IMU feature window ready: 36 features, ts=57808855 us[0m
+[0;32mI (58402) APP_TASKS: Audio feature window ready: 806 values, ts=58163701 us[0m
+[0;32mI (58902) APP_TASKS: Audio feature window ready: 806 values, ts=58659701 us[0m
+[0;32mI (59332) APP_TASKS: IMU feature window ready: 36 features, ts=59088855 us[0m
+[0;32mI (59392) APP_TASKS: Audio feature window ready: 806 values, ts=59155701 us[0m
+[0;32mI (59892) APP_TASKS: Audio feature window ready: 806 values, ts=59651701 us[0m
+[0;32mI (60392) APP_TASKS: Audio feature window ready: 806 values, ts=60147701 us[0m
+[0;32mI (60612) APP_TASKS: IMU feature window ready: 36 features, ts=60368855 us[0m
+[0;32mI (60882) APP_TASKS: Audio feature window ready: 806 values, ts=60643701 us[0m
+[0;32mI (61382) APP_TASKS: Audio feature window ready: 806 values, ts=61139701 us[0m
+[0;32mI (61872) APP_TASKS: Audio feature window ready: 806 values, ts=61635701 us[0m
+[0;32mI (61892) APP_TASKS: IMU feature window ready: 36 features, ts=61648905 us[0m
+[0;32mI (62372) APP_TASKS: Audio feature window ready: 806 values, ts=62131699 us[0m
+[0;32mI (62872) APP_TASKS: Audio feature window ready: 806 values, ts=62627701 us[0m
+[0;32mI (63172) APP_TASKS: IMU feature window ready: 36 features, ts=62928855 us[0m
+[0;32mI (63362) APP_TASKS: Audio feature window ready: 806 values, ts=63123701 us[0m
+[0;32mI (63862) APP_TASKS: Audio feature window ready: 806 values, ts=63619701 us[0m
+[0;32mI (64352) APP_TASKS: Audio feature window ready: 806 values, ts=64115701 us[0m
+[0;32mI (64452) APP_TASKS: IMU feature window ready: 36 features, ts=64208855 us[0m
+[0;32mI (64852) APP_TASKS: Audio feature window ready: 806 values, ts=64611699 us[0m
+[0;32mI (65352) APP_TASKS: Audio feature window ready: 806 values, ts=65107701 us[0m
+[0;32mI (65732) APP_TASKS: IMU feature window ready: 36 features, ts=65488855 us[0m
+[0;32mI (65842) APP_TASKS: Audio feature window ready: 806 values, ts=65603701 us[0m
+[0;32mI (66342) APP_TASKS: Audio feature window ready: 806 values, ts=66099701 us[0m
+[0;32mI (66832) APP_TASKS: Audio feature window ready: 806 values, ts=66595701 us[0m
+[0;32mI (67012) APP_TASKS: IMU feature window ready: 36 features, ts=66768855 us[0m
+[0;32mI (67332) APP_TASKS: Audio feature window ready: 806 values, ts=67091699 us[0m
+[0;32mI (67832) APP_TASKS: Audio feature window ready: 806 values, ts=67587701 us[0m
+[0;32mI (68292) APP_TASKS: IMU feature window ready: 36 features, ts=68048855 us[0m
+[0;32mI (68322) APP_TASKS: Audio feature window ready: 806 values, ts=68083706 us[0m
+[0;32mI (68822) APP_TASKS: Audio feature window ready: 806 values, ts=68579701 us[0m
+[0;32mI (69312) APP_TASKS: Audio feature window ready: 806 values, ts=69075701 us[0m
+[0;32mI (69572) APP_TASKS: IMU feature window ready: 36 features, ts=69328855 us[0m
+[0;32mI (69812) APP_TASKS: Audio feature window ready: 806 values, ts=69571699 us[0m
+[0;32mI (70312) APP_TASKS: Audio feature window ready: 806 values, ts=70067701 us[0m
+[0;32mI (70802) APP_TASKS: Audio feature window ready: 806 values, ts=70563701 us[0m
+[0;32mI (70852) APP_TASKS: IMU feature window ready: 36 features, ts=70608855 us[0m
+[0;32mI (71302) APP_TASKS: Audio feature window ready: 806 values, ts=71059701 us[0m
+[0;32mI (71792) APP_TASKS: Audio feature window ready: 806 values, ts=71555701 us[0m
+[0;32mI (72132) APP_TASKS: IMU feature window ready: 36 features, ts=71888855 us[0m
+[0;32mI (72292) APP_TASKS: Audio feature window ready: 806 values, ts=72051699 us[0m
+[0;32mI (72792) APP_TASKS: Audio feature window ready: 806 values, ts=72547701 us[0m
+[0;32mI (73282) APP_TASKS: Audio feature window ready: 806 values, ts=73043701 us[0m
+[0;32mI (73412) APP_TASKS: IMU feature window ready: 36 features, ts=73168855 us[0m
+[0;32mI (73782) APP_TASKS: Audio feature window ready: 806 values, ts=73539701 us[0m
+[0;32mI (74272) APP_TASKS: Audio feature window ready: 806 values, ts=74035701 us[0m
+[0;32mI (74692) APP_TASKS: IMU feature window ready: 36 features, ts=74448855 us[0m
+[0;32mI (74772) APP_TASKS: Audio feature window ready: 806 values, ts=74531699 us[0m
+[0;32mI (75272) APP_TASKS: Audio feature window ready: 806 values, ts=75027701 us[0m
+[0;32mI (75762) APP_TASKS: Audio feature window ready: 806 values, ts=75523701 us[0m
+[0;32mI (75972) APP_TASKS: IMU feature window ready: 36 features, ts=75728855 us[0m
+[0;32mI (76262) APP_TASKS: Audio feature window ready: 806 values, ts=76019701 us[0m
+[0;32mI (76752) APP_TASKS: Audio feature window ready: 806 values, ts=76515701 us[0m
+[0;32mI (77252) APP_TASKS: Audio feature window ready: 806 values, ts=77011701 us[0m
+[0;32mI (77252) APP_TASKS: IMU feature window ready: 36 features, ts=77008855 us[0m
+[0;32mI (77752) APP_TASKS: Audio feature window ready: 806 values, ts=77507701 us[0m
+[0;32mI (78242) APP_TASKS: Audio feature window ready: 806 values, ts=78003701 us[0m
+[0;32mI (78532) APP_TASKS: IMU feature window ready: 36 features, ts=78288855 us[0m
+[0;32mI (78742) APP_TASKS: Audio feature window ready: 806 values, ts=78499701 us[0m
+[0;32mI (79232) APP_TASKS: Audio feature window ready: 806 values, ts=78995701 us[0m
+[0;32mI (79732) APP_TASKS: Audio feature window ready: 806 values, ts=79491701 us[0m
+[0;32mI (79812) APP_TASKS: IMU feature window ready: 36 features, ts=79568855 us[0m
+[0;32mI (80232) APP_TASKS: Audio feature window ready: 806 values, ts=79987701 us[0m
+[0;32mI (80722) APP_TASKS: Audio feature window ready: 806 values, ts=80483701 us[0m
+[0;32mI (81092) APP_TASKS: IMU feature window ready: 36 features, ts=80848855 us[0m
+[0;32mI (81222) APP_TASKS: Audio feature window ready: 806 values, ts=80979701 us[0m
+[0;32mI (81712) APP_TASKS: Audio feature window ready: 806 values, ts=81475701 us[0m
+[0;32mI (82212) APP_TASKS: Audio feature window ready: 806 values, ts=81971701 us[0m
+[0;32mI (82372) APP_TASKS: IMU feature window ready: 36 features, ts=82128855 us[0m
+[0;32mI (82712) APP_TASKS: Audio feature window ready: 806 values, ts=82467701 us[0m
+[0;32mI (83202) APP_TASKS: Audio feature window ready: 806 values, ts=82963701 us[0m
+[0;32mI (83652) APP_TASKS: IMU feature window ready: 36 features, ts=83408855 us[0m
+[0;32mI (83702) APP_TASKS: Audio feature window ready: 806 values, ts=83459701 us[0m
+[0;32mI (84192) APP_TASKS: Audio feature window ready: 806 values, ts=83955701 us[0m
+[0;32mI (84692) APP_TASKS: Audio feature window ready: 806 values, ts=84451701 us[0m
+[0;32mI (84932) APP_TASKS: IMU feature window ready: 36 features, ts=84688855 us[0m
+[0;32mI (85192) APP_TASKS: Audio feature window ready: 806 values, ts=84947701 us[0m
+[0;32mI (85682) APP_TASKS: Audio feature window ready: 806 values, ts=85443701 us[0m
+[0;32mI (86182) APP_TASKS: Audio feature window ready: 806 values, ts=85939701 us[0m
+[0;32mI (86212) APP_TASKS: IMU feature window ready: 36 features, ts=85968892 us[0m
+[0;32mI (86672) APP_TASKS: Audio feature window ready: 806 values, ts=86435701 us[0m
+[0;32mI (87172) APP_TASKS: Audio feature window ready: 806 values, ts=86931701 us[0m
+[0;32mI (87492) APP_TASKS: IMU feature window ready: 36 features, ts=87248855 us[0m
+[0;32mI (87672) APP_TASKS: Audio feature window ready: 806 values, ts=87427701 us[0m
+[0;32mI (88162) APP_TASKS: Audio feature window ready: 806 values, ts=87923701 us[0m
+[0;32mI (88662) APP_TASKS: Audio feature window ready: 806 values, ts=88419701 us[0m
+[0;32mI (88772) APP_TASKS: IMU feature window ready: 36 features, ts=88528855 us[0m
+[0;32mI (89152) APP_TASKS: Audio feature window ready: 806 values, ts=88915701 us[0m
+[0;32mI (89652) APP_TASKS: Audio feature window ready: 806 values, ts=89411701 us[0m
+[0;32mI (90052) APP_TASKS: IMU feature window ready: 36 features, ts=89808855 us[0m
+[0;32mI (90152) APP_TASKS: Audio feature window ready: 806 values, ts=89907701 us[0m

@@ -14,4 +14,4 @@ esp_err_t app_tasks_start(data_buffer_t *buf);
 }
 #endif
 
-#endif // APP_TASKS_H
+#endif

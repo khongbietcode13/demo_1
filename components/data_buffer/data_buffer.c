@@ -1,3 +1,5 @@
+#include <string.h>
+
 #include "data_buffer.h"
 #include "esp_log.h"
 
@@ -9,18 +11,42 @@ esp_err_t data_buffer_init(data_buffer_t *buf)
         return ESP_ERR_INVALID_ARG;
     }
 
-    buf->imu_queue = xQueueCreate(IMU_QUEUE_LENGTH, sizeof(bmi160_sample_t));
-    buf->audio_ring_buffer = xRingbufferCreate(AUDIO_RING_BUFFER_BYTES, RINGBUF_TYPE_NOSPLIT);
+    memset(buf, 0, sizeof(*buf));
 
-    if (buf->imu_queue == NULL || buf->audio_ring_buffer == NULL) {
-        ESP_LOGE(TAG, "Cannot create sensor buffers");
-        data_buffer_deinit(buf);
-        return ESP_ERR_NO_MEM;
+    /* Queue chứa mẫu BMI160 */
+    buf->imu_queue = xQueueCreate(
+        IMU_QUEUE_LENGTH,
+        sizeof(bmi160_sample_t)
+    );
+
+    if (buf->imu_queue == NULL) {
+        ESP_LOGE(TAG, "Cannot create IMU queue");
+        goto fail;
     }
 
-    ESP_LOGI(TAG, "Data buffers initialized (IMU queue=%d, Audio ring=%u bytes)",
-             IMU_QUEUE_LENGTH, (unsigned)AUDIO_RING_BUFFER_BYTES);
+    /* Ring buffer chứa các block âm thanh */
+    buf->audio_ring_buffer = xRingbufferCreate(
+        AUDIO_RING_BUFFER_BYTES,
+        RINGBUF_TYPE_NOSPLIT
+    );
+
+    if (buf->audio_ring_buffer == NULL) {
+        ESP_LOGE(TAG, "Cannot create audio ring buffer");
+        goto fail;
+    }
+
+    buf->initialized = true;
+
+    ESP_LOGI(TAG,
+             "Buffers initialized: IMU queue=%d, audio=%u bytes",
+             IMU_QUEUE_LENGTH,
+             (unsigned int)AUDIO_RING_BUFFER_BYTES);
+
     return ESP_OK;
+
+fail:
+    data_buffer_deinit(buf);
+    return ESP_ERR_NO_MEM;
 }
 
 void data_buffer_deinit(data_buffer_t *buf)
@@ -38,4 +64,8 @@ void data_buffer_deinit(data_buffer_t *buf)
         vRingbufferDelete(buf->audio_ring_buffer);
         buf->audio_ring_buffer = NULL;
     }
+
+    buf->initialized = false;
+
+    ESP_LOGI(TAG, "Buffers released");
 }

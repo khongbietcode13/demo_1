@@ -4,25 +4,20 @@
 idf_component_register(
     SRCS "main.c"
     INCLUDE_DIRS "."
-    REQUIRES data_sensor bmi160 mic audio imu esp-dsp
+    REQUIRES data_buffer data_sensor app_tasks audio imu esp-dsp log
 )
 
 ===== D:\nhom1_iot\code\demo_1\main\main.c =====
 
-#include <stdio.h>
-#include "freertos/FreeRTOS.h"
-#include "freertos/task.h"
-#include "freertos/ringbuf.h"
 #include "esp_log.h"
+#include "data_buffer.h"
 #include "sensor_hub.h"
 #include "audio_preprocess.h"
 #include "imu_preprocess.h"
+#include "app_tasks.h"
 
 static const char *TAG = "MAIN";
-static sensor_data_t s_sensors;
-static float s_imu_window[IMU_WINDOW_SIZE][IMU_CHANNELS];
-static float s_imu_features[IMU_FEATURES];
-static float s_audio_features[AUDIO_FEATURE_SIZE];
+static data_buffer_t s_data_buffer;
 
 void app_main(void)
 {
@@ -32,25 +27,60 @@ void app_main(void)
     }
     imu_preprocess_init();
 
-    if (sensor_hub_start(&s_sensors) != ESP_OK) {
+    if (data_buffer_init(&s_data_buffer) != ESP_OK) {
+        ESP_LOGE(TAG, "Data buffer init failed");
+        return;
+    }
+
+    if (sensor_hub_start(&s_data_buffer) != ESP_OK) {
         ESP_LOGE(TAG, "Sensor hub init failed");
         return;
     }
 
+    if (app_tasks_start(&s_data_buffer) != ESP_OK) {
+        ESP_LOGE(TAG, "App tasks start failed");
+        return;
+    }
+
+    ESP_LOGI(TAG, "System initialized successfully");
+}
+
+===== D:\nhom1_iot\code\demo_1\components\app_tasks\app_tasks.c =====
+
+#include "app_tasks.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "freertos/ringbuf.h"
+#include "esp_log.h"
+#include "audio_preprocess.h"
+#include "imu_preprocess.h"
+
+static const char *TAG = "APP_TASKS";
+
+static data_buffer_t *s_buf = NULL;
+static float s_imu_window[IMU_WINDOW_SIZE][IMU_CHANNELS];
+static float s_imu_features[IMU_FEATURES];
+static float s_audio_features[AUDIO_FEATURE_SIZE];
+
+static void preprocess_and_infer_task(void *arg)
+{
+    (void)arg;
+    ESP_LOGI(TAG, "Preprocess task started");
+
     while (1) {
         bmi160_sample_t imu_sample;
-        while (xQueueReceive(s_sensors.imu_queue, &imu_sample, 0) == pdTRUE) {
+        while (xQueueReceive(s_buf->imu_queue, &imu_sample, 0) == pdTRUE) {
             if (imu_preprocess_push(imu_sample.channels, s_imu_window)) {
                 imu_extract_features(s_imu_window, s_imu_features);
-                ESP_LOGI(TAG, "IMU window ready: 36 features, timestamp=%lld us",
-                         (long long)imu_sample.timestamp_us);
-                /* Pass s_imu_features to the model input tensor here. */
+                ESP_LOGI(TAG, "IMU window ready: %d features, timestamp=%lld us",
+                         IMU_FEATURES, (long long)imu_sample.timestamp_us);
             }
         }
 
         size_t item_size = 0;
         mic_audio_block_t *audio_block = (mic_audio_block_t *)
-            xRingbufferReceive(s_sensors.audio_ring_buffer, &item_size, 0);
+            xRingbufferReceive(s_buf->audio_ring_buffer, &item_size, 0);
+
         if (audio_block != NULL) {
             bool audio_window_ready = false;
             audio_status_t status = audio_preprocess_push_samples(
@@ -60,16 +90,70 @@ void app_main(void)
                 audio_preprocess_get_features(s_audio_features, AUDIO_FEATURE_SIZE);
                 ESP_LOGI(TAG, "Audio window ready: %d MFCC, timestamp=%lld us",
                          AUDIO_FEATURE_SIZE, (long long)audio_block->timestamp_us);
-                /* Pass s_audio_features to the model input tensor here. */
             } else if (status != AUDIO_OK) {
                 ESP_LOGW(TAG, "Audio preprocessing status: %d", status);
             }
-            vRingbufferReturnItem(s_sensors.audio_ring_buffer, audio_block);
+
+            vRingbufferReturnItem(s_buf->audio_ring_buffer, audio_block);
         } else {
             vTaskDelay(pdMS_TO_TICKS(2));
         }
     }
 }
+
+esp_err_t app_tasks_start(data_buffer_t *buf)
+{
+    if (buf == NULL || buf->imu_queue == NULL || buf->audio_ring_buffer == NULL) {
+        return ESP_ERR_INVALID_ARG;
+    }
+
+    s_buf = buf;
+
+    BaseType_t ret = xTaskCreatePinnedToCore(
+        preprocess_and_infer_task,
+        "app_infer_task",
+        6144,
+        NULL,
+        5,
+        NULL,
+        1
+    );
+
+    if (ret != pdPASS) {
+        ESP_LOGE(TAG, "Failed to create preprocess_and_infer_task");
+        return ESP_FAIL;
+    }
+
+    return ESP_OK;
+}
+
+===== D:\nhom1_iot\code\demo_1\components\app_tasks\app_tasks.h =====
+
+#ifndef APP_TASKS_H
+#define APP_TASKS_H
+
+#include "esp_err.h"
+#include "data_buffer.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+esp_err_t app_tasks_start(data_buffer_t *buf);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif // APP_TASKS_H
+
+===== D:\nhom1_iot\code\demo_1\components\app_tasks\CMakeLists.txt =====
+
+idf_component_register(
+    SRCS "app_tasks.c"
+    INCLUDE_DIRS "."
+    REQUIRES data_buffer bmi160 mic audio imu freertos log
+)
 
 ===== D:\nhom1_iot\code\demo_1\components\audio\audio_preprocess.c =====
 
@@ -765,50 +849,63 @@ idf_component_register(SRCS "bmi160.c"
                     INCLUDE_DIRS "."
                     REQUIRES driver esp_driver_gpio esp_timer freertos log)
 
-===== D:\nhom1_iot\code\demo_1\components\data_sensor\CMakeLists.txt =====
+===== D:\nhom1_iot\code\demo_1\components\data_buffer\CMakeLists.txt =====
 
 idf_component_register(
-    SRCS "sensor_hub.c"
+    SRCS "data_buffer.c"
     INCLUDE_DIRS "."
-    REQUIRES bmi160 mic freertos
+    REQUIRES bmi160 mic freertos log
 )
 
-===== D:\nhom1_iot\code\demo_1\components\data_sensor\sensor_hub.c =====
+===== D:\nhom1_iot\code\demo_1\components\data_buffer\data_buffer.c =====
 
-#include "sensor_hub.h"
+#include "data_buffer.h"
 #include "esp_log.h"
 
-static const char *TAG = "SENSOR_HUB";
+static const char *TAG = "DATA_BUFFER";
 
-esp_err_t sensor_hub_start(sensor_data_t *data)
+esp_err_t data_buffer_init(data_buffer_t *buf)
 {
-    if (data == NULL) return ESP_ERR_INVALID_ARG;
+    if (buf == NULL) {
+        return ESP_ERR_INVALID_ARG;
+    }
 
-    data->imu_queue = xQueueCreate(IMU_QUEUE_LENGTH, sizeof(bmi160_sample_t));
-    data->audio_ring_buffer = xRingbufferCreate(AUDIO_RING_BUFFER_BYTES, RINGBUF_TYPE_NOSPLIT);
-    if (data->imu_queue == NULL || data->audio_ring_buffer == NULL) {
+    buf->imu_queue = xQueueCreate(IMU_QUEUE_LENGTH, sizeof(bmi160_sample_t));
+    buf->audio_ring_buffer = xRingbufferCreate(AUDIO_RING_BUFFER_BYTES, RINGBUF_TYPE_NOSPLIT);
+
+    if (buf->imu_queue == NULL || buf->audio_ring_buffer == NULL) {
         ESP_LOGE(TAG, "Cannot create sensor buffers");
+        data_buffer_deinit(buf);
         return ESP_ERR_NO_MEM;
     }
 
-    if (!mic_start_task(data->audio_ring_buffer)) {
-        ESP_LOGE(TAG, "Microphone initialization failed");
-        return ESP_FAIL;
-    }
-    if (!bmi160_start_task(data->imu_queue)) {
-        ESP_LOGE(TAG, "BMI160 initialization failed");
-        mic_stop();
-        return ESP_FAIL;
-    }
-
-    ESP_LOGI(TAG, "Sensor queues and tasks started");
+    ESP_LOGI(TAG, "Data buffers initialized (IMU queue=%d, Audio ring=%u bytes)",
+             IMU_QUEUE_LENGTH, (unsigned)AUDIO_RING_BUFFER_BYTES);
     return ESP_OK;
 }
 
-===== D:\nhom1_iot\code\demo_1\components\data_sensor\sensor_hub.h =====
+void data_buffer_deinit(data_buffer_t *buf)
+{
+    if (buf == NULL) {
+        return;
+    }
 
-#ifndef SENSOR_HUB_H
-#define SENSOR_HUB_H
+    if (buf->imu_queue != NULL) {
+        vQueueDelete(buf->imu_queue);
+        buf->imu_queue = NULL;
+    }
+
+    if (buf->audio_ring_buffer != NULL) {
+        vRingbufferDelete(buf->audio_ring_buffer);
+        buf->audio_ring_buffer = NULL;
+    }
+}
+
+===== D:\nhom1_iot\code\demo_1\components\data_buffer\data_buffer.h =====
+
+#ifndef DATA_BUFFER_H
+#define DATA_BUFFER_H
+
 #include "esp_err.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
@@ -816,17 +913,84 @@ esp_err_t sensor_hub_start(sensor_data_t *data)
 #include "bmi160.h"
 #include "mic.h"
 
-#define IMU_QUEUE_LENGTH 32
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define IMU_QUEUE_LENGTH        32
 #define AUDIO_RING_BUFFER_BYTES (MIC_RING_BUFFER_BLOCKS * sizeof(mic_audio_block_t))
 
 typedef struct {
     QueueHandle_t imu_queue;
     RingbufHandle_t audio_ring_buffer;
-} sensor_data_t;
+} data_buffer_t;
 
-esp_err_t sensor_hub_start(sensor_data_t *data);
+esp_err_t data_buffer_init(data_buffer_t *buf);
+void data_buffer_deinit(data_buffer_t *buf);
 
+#ifdef __cplusplus
+}
 #endif
+
+#endif // DATA_BUFFER_H
+
+===== D:\nhom1_iot\code\demo_1\components\data_sensor\CMakeLists.txt =====
+
+idf_component_register(
+    SRCS "sensor_hub.c"
+    INCLUDE_DIRS "."
+    REQUIRES data_buffer bmi160 mic freertos log
+)
+
+===== D:\nhom1_iot\code\demo_1\components\data_sensor\sensor_hub.c =====
+
+#include "sensor_hub.h"
+#include "bmi160.h"
+#include "mic.h"
+#include "esp_log.h"
+
+static const char *TAG = "SENSOR_HUB";
+
+esp_err_t sensor_hub_start(data_buffer_t *buf)
+{
+    if (buf == NULL || buf->imu_queue == NULL || buf->audio_ring_buffer == NULL) {
+        return ESP_ERR_INVALID_ARG;
+    }
+
+    if (!mic_start_task(buf->audio_ring_buffer)) {
+        ESP_LOGE(TAG, "Microphone initialization failed");
+        return ESP_FAIL;
+    }
+
+    if (!bmi160_start_task(buf->imu_queue)) {
+        ESP_LOGE(TAG, "BMI160 initialization failed");
+        mic_stop();
+        return ESP_FAIL;
+    }
+
+    ESP_LOGI(TAG, "Sensor tasks started");
+    return ESP_OK;
+}
+
+===== D:\nhom1_iot\code\demo_1\components\data_sensor\sensor_hub.h =====
+
+#ifndef SENSOR_HUB_H
+#define SENSOR_HUB_H
+
+#include "esp_err.h"
+#include "data_buffer.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+esp_err_t sensor_hub_start(data_buffer_t *buf);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif // SENSOR_HUB_H
 
 ===== D:\nhom1_iot\code\demo_1\components\espnn\include\esp_nn.h =====
 

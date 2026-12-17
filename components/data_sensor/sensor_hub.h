@@ -9,9 +9,10 @@ extern "C" {
 #endif
 
 esp_err_t sensor_hub_start(data_buffer_t *buf);
+void sensor_hub_stop(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif // SENSOR_HUB_H
+#endif
